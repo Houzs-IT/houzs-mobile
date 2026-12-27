@@ -26,12 +26,32 @@ final class Shots: XCTestCase {
     private func host(_ command: String) {
         let path = "\(out)/.command"
         try? command.write(toFile: path, atomically: true, encoding: .utf8)
-        for _ in 0..<60 where FileManager.default.fileExists(atPath: path) { wait(0.5) }
+        for _ in 0..<240 where FileManager.default.fileExists(atPath: path) { wait(0.5) }
         XCTAssertFalse(FileManager.default.fileExists(atPath: path), "the script did not run \(command)")
     }
 
     private var agree: XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'I agree'")).firstMatch }
     private var unlock: XCUIElement { app.buttons["Unlock / 解锁"] }
+
+    /// The simulator counts as having a passcode, so every launch after the first is locked.
+    private func passLock() {
+        guard unlock.waitForExistence(timeout: 8) else { return }
+        host("enroll")
+        for _ in 0..<3 where unlock.exists {
+            // A sheet asking for the passcode may be up; the cover's button asks again, now with a face.
+            for source in [app, board] where source.buttons["Cancel"].exists { source.buttons["Cancel"].tap(); wait(1) }
+            if unlock.exists && unlock.isHittable { unlock.tap(); wait(2) }
+            host("match")
+            _ = unlock.waitForNonExistence(timeout: 8)
+        }
+        XCTAssertFalse(unlock.exists, "still locked")
+    }
+
+    private func turn(_ orientation: UIDeviceOrientation, _ name: String) {
+        XCUIDevice.shared.orientation = orientation
+        // On the Duo that alone did not turn the app, so the script asks the simulator too.
+        if env["BOTH"] == "1" { host("turn \(name)") }
+    }
 
     /// The notice, then the sign-in page, upright and on its side.
     func testPictures() {
@@ -45,10 +65,10 @@ final class Shots: XCTestCase {
         wait(8)
         XCTAssertFalse(agree.exists, "the notice stayed")
         shot("portrait")
-        XCUIDevice.shared.orientation = .landscapeLeft
+        turn(.landscapeLeft, "landscapeLeft")
         wait(4)
         shot("landscape")
-        XCUIDevice.shared.orientation = .portrait
+        turn(.portrait, "portrait")
         wait(2)
         XCTAssertEqual(target.state, .runningForeground)
         target.terminate()
@@ -57,7 +77,8 @@ final class Shots: XCTestCase {
     /// Run after testPictures has agreed once.
     func testNoticeOnce() {
         app.launch()
-        wait(10)
+        passLock()
+        wait(8)
         XCTAssertFalse(agree.exists, "the notice came back")
         shot("second-launch")
         app.terminate()
@@ -66,7 +87,6 @@ final class Shots: XCTestCase {
     func testLock() {
         host("enroll")
         app.terminate()
-        host("record")
         app.launch()
         XCTAssertTrue(unlock.waitForExistence(timeout: 20), "no lock on a cold start")
         wait(3)
@@ -75,7 +95,6 @@ final class Shots: XCTestCase {
         wait(3)
         shot("lock-wrong-face")
         XCTAssertTrue(unlock.exists, "a wrong face unlocked")
-        host("stop-record")
         // The sheet after a wrong face offers Cancel; the cover's button asks again.
         let cancel = board.buttons["Cancel"]
         if cancel.waitForExistence(timeout: 3) { cancel.tap() }
@@ -125,34 +144,52 @@ final class Shots: XCTestCase {
         app.terminate()
     }
 
-    /// The same with Precise switched off: the app's own message in three languages, once.
+    /// Precise switched off in Settings (this simulator's question has no switch for it), then the
+    /// app's own message in three languages.
     func testApproximateLocation() {
         app.launch()
         let allow = alertButton(["Allow While Using App"])
         XCTAssertNotNil(allow, "no location question")
-        let precise = board.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Precise'")).firstMatch
-        if precise.exists { precise.tap(); wait(2) } else { XCTFail("no Precise switch in the question") }
-        shot("approximate-question")
         allow?.tap()
+        wait(5)
+        app.terminate()
+
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.terminate()
+        settings.launch()
+        for label in ["Apps", env["APP_NAME"]!, "Location"] {
+            let row = settings.staticTexts[label].firstMatch
+            for _ in 0..<12 where !(row.exists && row.isHittable) { settings.swipeUp() }
+            guard row.exists else {
+                print(settings.debugDescription)
+                return XCTFail("no \(label) in Settings")
+            }
+            row.tap()
+            wait(2)
+        }
+        let precise = settings.switches["Precise Location"].firstMatch
+        guard precise.waitForExistence(timeout: 10) else { return XCTFail("no Precise Location switch") }
+        precise.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        wait(2)
+        shot("settings")
+        settings.terminate()
+
+        app.launch()
+        passLock()
         wait(8)
-        shot("approximate-message")
+        shot("message")
         app.terminate()
     }
 
+    /// A simulator has no camera: WebKit gives a made-up one and may not ask at all.
     func testCamera() {
         app.launch()
         if let allow = alertButton(["Allow", "OK"]) {
             shot("camera-question")
             allow.tap()
-        } else {
-            XCTFail("no camera question")
-        }
-        wait(4)
-        // WebKit can ask once more on the page's behalf.
-        if let again = alertButton(["Allow"]) {
-            shot("camera-question-web")
-            again.tap()
             wait(4)
+        } else {
+            print("SHOT note: no camera question on this simulator")
         }
         shot("camera-result")
         app.terminate()
@@ -162,7 +199,8 @@ final class Shots: XCTestCase {
     func testShellPages() {
         for step in ["download", "window", "print", "frame"] {
             app.launch()
-            wait(9)
+            passLock()
+            wait(15)
             shot("page-\(step)")
             app.terminate()
         }

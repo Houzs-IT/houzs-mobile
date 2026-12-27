@@ -21,6 +21,9 @@ class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         guard let webView = bridge?.webView else { return }
         webView.allowsBackForwardNavigationGestures = true
+        // Keeps the page clear of what sits beside it: the camera cut-out on a phone held sideways, the
+        // clock of a closed iPhone Duo. The page's own background still runs to the edges.
+        webView.scrollView.contentInsetAdjustmentBehavior = .always
         bridge?.registerPluginInstance(ShellPlugin())
         for name in ["shell", "geolocation-shim"] {
             guard let url = Bundle.main.url(forResource: name, withExtension: "js", subdirectory: "public"),

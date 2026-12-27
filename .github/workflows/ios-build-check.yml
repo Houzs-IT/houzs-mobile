@@ -87,11 +87,12 @@ jobs:
     needs: [plan, compile]
     if: inputs.pictures
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         app: ${{ fromJSON(needs.plan.outputs.apps) }}
+        device: [iphone, duo, ipad]
     defaults:
       run:
         shell: bash
@@ -105,11 +106,11 @@ jobs:
           name: app-${{ matrix.app }}
           path: ${{ runner.temp }}
       - run: ditto -x -k "$RUNNER_TEMP/${{ matrix.app }}.zip" "$RUNNER_TEMP/built"
-      - run: ci/ios-shots.sh pictures "${{ matrix.app }}" "$RUNNER_TEMP/built/App.app"
+      - run: ci/ios-shots.sh pictures "${{ matrix.app }}" "$RUNNER_TEMP/built/App.app" "${{ matrix.device }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-${{ matrix.app }}
+          name: shots-${{ matrix.app }}-${{ matrix.device }}
           path: shots
           if-no-files-found: ignore
   depth:
