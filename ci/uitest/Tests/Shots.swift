@@ -211,7 +211,7 @@ final class Shots: XCTestCase {
 
     /// ci/shell-test.html runs its next step on every launch.
     func testShellPages() {
-        for step in ["download", "window", "print", "frame"] {
+        for step in ["download", "window", "print", "pageprint", "frame"] {
             open()
             passLock()
             // Started by hand, so that no step runs behind the lock.
@@ -220,6 +220,10 @@ final class Shots: XCTestCase {
             run.tap()
             wait(15)
             shot("page-\(step)")
+            if step == "window" {
+                let print = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Print'")).firstMatch
+                if print.exists { print.tap(); wait(12); shot("page-window-print-button") } else { XCTFail("no print button") }
+            }
             app.terminate()
         }
     }

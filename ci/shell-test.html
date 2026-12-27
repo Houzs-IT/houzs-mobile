@@ -30,6 +30,7 @@
       var w = window.open("", "_blank");
       w.document.write("<title>Payslip</title><h1>Print OK</h1>"); w.document.close(); w.print(); w.close();
     },
+    pageprint: function () { window.print(); say("print asked"); },
     frame: function () { var f = document.createElement("iframe"); f.src = URL.createObjectURL(pdf()); document.body.appendChild(f); }
   };
   var names = Object.keys(steps), n = Number(localStorage.getItem("n") || 0);
