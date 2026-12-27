@@ -1,0 +1,12 @@
+{
+  "appId": "com.hookka.worker",
+  "appName": "Hookka Worker",
+  "webDir": "www",
+  "server": {
+    "url": "https://erp.hookka.com/worker",
+    "allowNavigation": ["erp.hookka.com"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "com.houzscentury.hr",
+  "appName": "Houzs HR",
+  "webDir": "www",
+  "server": { "url": "https://hrms.houzscentury.com", "allowNavigation": ["hrms.houzscentury.com"] }
+}

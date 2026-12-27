@@ -1,0 +1,6 @@
+{
+  "appId": "com.hookka.erp",
+  "appName": "Hookka ERP",
+  "webDir": "www",
+  "server": { "url": "https://erp.hookka.com", "allowNavigation": ["erp.hookka.com"] }
+}

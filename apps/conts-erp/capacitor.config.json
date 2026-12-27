@@ -1,0 +1,6 @@
+{
+  "appId": "com.theconts.erp",
+  "appName": "The Conts ERP",
+  "webDir": "www",
+  "server": { "url": "https://erp.theconts.com", "allowNavigation": ["erp.theconts.com"] }
+}

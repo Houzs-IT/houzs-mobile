@@ -1,0 +1,6 @@
+{
+  "appId": "com.houzscentury.erp",
+  "appName": "Houzs ERP",
+  "webDir": "www",
+  "server": { "url": "https://erp.houzscentury.com", "allowNavigation": ["erp.houzscentury.com"] }
+}

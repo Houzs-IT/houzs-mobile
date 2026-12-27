@@ -1,0 +1,6 @@
+{
+  "appId": "com.houzscentury.connect",
+  "appName": "Connects",
+  "webDir": "www",
+  "server": { "url": "https://chat.houzscentury.com", "allowNavigation": ["chat.houzscentury.com"] }
+}
