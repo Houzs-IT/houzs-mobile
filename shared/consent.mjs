@@ -28,9 +28,9 @@ const TRIP = {
 const APPS = {
   "hookka-worker": {
     data: {
-      en: "It uses your sign-in details and work records; the camera, for your clock-in selfie and to scan job card QR codes; and your location when you clock in or out." + CLOSED.en,
-      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda; kamera, untuk swafoto daftar masuk dan mengimbas kod QR kad kerja; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
-      zh: "本应用会使用您的登录资料和工作记录；相机（打卡自拍和扫描工卡二维码）；以及上下班打卡时的位置。" + CLOSED.zh,
+      en: "It uses your sign-in details, work records and payslips with your bank account; the camera, for your clock-in selfie and to scan job card QR codes; and your location when you clock in or out." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk, rekod kerja dan slip gaji anda berserta akaun bank; kamera, untuk swafoto daftar masuk dan mengimbas kod QR kad kerja; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料、工作记录以及包含银行账户的工资单；相机（打卡自拍和扫描工卡二维码）；以及上下班打卡时的位置。" + CLOSED.zh,
     },
     ai: {
       en: "Company announcements may be translated by an AI service, Anthropic in the United States. " + ASKED.en + "that service.",
@@ -40,25 +40,25 @@ const APPS = {
   },
   "hookka-erp": {
     data: {
-      en: "It uses your sign-in details and work records, including customer and supplier contacts; and the camera, to scan QR codes and take photos of quality issues, deliveries and supplier documents.",
-      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; serta kamera, untuk mengimbas kod QR dan mengambil gambar isu kualiti, penghantaran dan dokumen pembekal.",
-      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；以及相机（扫描二维码，拍摄质量问题、送货和供应商文件）。",
+      en: "It uses your sign-in details and work records, including customer and supplier contacts; email in the mail screen; payroll records and bank account details your role allows; and the camera, to scan QR codes and take photos of quality issues, deliveries and supplier documents.",
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; e-mel dalam skrin mel; rekod gaji dan butiran akaun bank yang dibenarkan oleh peranan anda; serta kamera, untuk mengimbas kod QR dan mengambil gambar isu kualiti, penghantaran dan dokumen pembekal.",
+      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；邮件页面中的电子邮件；您的职务允许查看的薪资记录和银行账户资料；以及相机（扫描二维码，拍摄质量问题、送货和供应商文件）。",
     },
     ai: AI,
   },
   "houzs-erp": {
     data: {
-      en: "It uses your sign-in details and work records, including customer and supplier contacts; the camera, for clock-in selfies, delivery, service and document photos and QR codes; and your location when you clock in or out, when you arrive at a delivery stop, while the clock-in screen is open, and " + TRIP.en + "." + CLOSED.en,
-      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; kamera, untuk swafoto daftar masuk, gambar penghantaran, servis dan dokumen serta kod QR; dan lokasi anda semasa daftar masuk atau keluar kerja, apabila tiba di tempat penghantaran, semasa skrin daftar masuk dibuka, dan " + TRIP.ms + "." + CLOSED.ms,
-      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；相机（打卡自拍，拍摄送货、服务和文件照片，扫描二维码）；以及您的位置：上下班打卡时、到达送货点时、打卡页面打开时，" + TRIP.zh + "。" + CLOSED.zh,
+      en: "It uses your sign-in details and work records, including customer and supplier contacts; email in the mail screen; payslips and bank account details; the camera, for clock-in selfies, delivery, service and document photos and QR codes; and your location when you clock in or out, when you arrive at a delivery stop, while the clock-in screen is open, and " + TRIP.en + "." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; e-mel dalam skrin mel; slip gaji dan butiran akaun bank; kamera, untuk swafoto daftar masuk, gambar penghantaran, servis dan dokumen serta kod QR; dan lokasi anda semasa daftar masuk atau keluar kerja, apabila tiba di tempat penghantaran, semasa skrin daftar masuk dibuka, dan " + TRIP.ms + "." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；邮件页面中的电子邮件；工资单和银行账户资料；相机（打卡自拍，拍摄送货、服务和文件照片，扫描二维码）；以及您的位置：上下班打卡时、到达送货点时、打卡页面打开时，" + TRIP.zh + "。" + CLOSED.zh,
     },
     ai: AI,
   },
   "conts-erp": {
     data: {
-      en: "It uses your sign-in details and work records, including guest and unit owner contacts; the camera, for photos of jobs, deliveries, documents and meter readings and QR codes; and your location when you arrive at a job or delivery stop, and " + TRIP.en + "." + CLOSED.en,
-      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan tetamu dan pemilik unit; kamera, untuk gambar kerja, penghantaran, dokumen dan bacaan meter serta kod QR; dan lokasi anda apabila tiba di tempat kerja atau tempat penghantaran, dan " + TRIP.ms + "." + CLOSED.ms,
-      zh: "本应用会使用您的登录资料和工作记录（包括住客和单位业主的联系方式）；相机（拍摄工作、送货、文件和电表读数，扫描二维码）；以及您的位置：到达工作地点或送货点时，" + TRIP.zh + "。" + CLOSED.zh,
+      en: "It uses your sign-in details and work records, including guest, unit owner and supplier contacts; email in the mail screen; payslips and bank account details; the camera and files, for your clock-in selfie and photos, videos and files of jobs, deliveries, receipts and documents; and, for cleaners and technicians, your location when you clock in or out with a selfie." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan tetamu, pemilik unit dan pembekal; e-mel dalam skrin mel; slip gaji dan butiran akaun bank; kamera dan fail, untuk swafoto daftar masuk serta gambar, video dan fail kerja, penghantaran, resit dan dokumen; dan, bagi pekerja pembersihan dan juruteknik, lokasi anda semasa daftar masuk atau keluar kerja dengan swafoto." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料和工作记录（包括住客、单位业主和供应商的联系方式）；邮件页面中的电子邮件；工资单和银行账户资料；相机和文件（打卡自拍，以及工作、送货、收据和文件的照片、视频和文件）；清洁人员和技术员打卡自拍上下班时，还会使用您的位置。" + CLOSED.zh,
     },
     ai: AI,
   },
