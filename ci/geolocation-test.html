@@ -1,10 +1,16 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="font:20px -apple-system;padding:80px 20px">
-<h2>Location test</h2><p id="shim"></p><p id="once">once: waiting</p><p id="watch">watch: waiting</p>
+<h2>Location test</h2><button id="go" style="font:inherit;padding:10px 20px" hidden>Run step</button><p id="shim"></p><p id="once">once: waiting</p><p id="watch">watch: waiting</p>
 <script>
   var d = function (i, t) { document.getElementById(i).textContent = t; };
   d("shim", "native route: " + Object.prototype.hasOwnProperty.call(navigator.geolocation, "getCurrentPosition"));
   var fail = function (i) { return function (e) { d(i, i + ": FAILED " + e.code + " " + e.message); }; };
-  navigator.geolocation.getCurrentPosition(function (p) { d("once", "once: " + p.coords.latitude + ", " + p.coords.longitude); }, fail("once"), { enableHighAccuracy: true, timeout: 15000 });
-  var id = navigator.geolocation.watchPosition(function (p) { d("watch", "watch: " + p.coords.latitude + ", " + p.coords.longitude); navigator.geolocation.clearWatch(id); }, fail("watch"), { timeout: 15000 });
+  function ask() {
+    navigator.geolocation.getCurrentPosition(function (p) { d("once", "once: " + p.coords.latitude + ", " + p.coords.longitude); }, fail("once"), { enableHighAccuracy: true, timeout: 15000 });
+    var id = navigator.geolocation.watchPosition(function (p) { d("watch", "watch: " + p.coords.latitude + ", " + p.coords.longitude); navigator.geolocation.clearWatch(id); }, fail("watch"), { timeout: 15000 });
+  }
+  // The first launch asks by itself. A later one waits for the button: the test tool answers very
+  // slowly while the shim's message is up, so it gets past the lock before the page asks.
+  if (localStorage.getItem("opened")) { var go = document.getElementById("go"); go.hidden = false; go.onclick = ask; }
+  else { localStorage.setItem("opened", "1"); ask(); }
 </script></body></html>

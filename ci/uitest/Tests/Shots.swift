@@ -14,10 +14,12 @@ final class Shots: XCTestCase {
 
     private func wait(_ seconds: Double) { Thread.sleep(forTimeInterval: seconds) }
 
-    private func shot(_ name: String) {
+    /// countWindows is off where the page shows a message: asking the app anything then takes minutes.
+    private func shot(_ name: String, countWindows: Bool = true) {
         let png = XCUIScreen.main.screenshot().pngRepresentation
         XCTAssertNoThrow(try png.write(to: URL(fileURLWithPath: "\(out)/\(prefix)-\(name).png")))
-        print("SHOT \(prefix)-\(name) windows=\(app.state == .runningForeground ? app.windows.count : 0)")
+        let windows = countWindows ? " windows=\(app.state == .runningForeground ? app.windows.count : 0)" : ""
+        print("SHOT \(prefix)-\(name)\(windows)")
         // The Duo has two screens; the script outside takes each of them too.
         if env["BOTH"] == "1" { host("screens \(prefix)-\(name)") }
     }
@@ -187,8 +189,11 @@ final class Shots: XCTestCase {
 
         open()
         passLock()
+        let ask = app.webViews.buttons["Run step"]
+        XCTAssertTrue(ask.waitForExistence(timeout: 20), "no Run step button")
+        ask.tap()
         wait(8)
-        shot("message")
+        shot("message", countWindows: false)
         app.terminate()
     }
 
