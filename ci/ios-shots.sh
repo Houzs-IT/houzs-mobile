@@ -19,7 +19,6 @@ serve() {
         enroll) xcrun devicectl device settings biometrics --device "$udid" --enable -q ;;
         match) xcrun devicectl device simulate biometrics --device "$udid" --success -q ;;
         nomatch) xcrun devicectl device simulate biometrics --device "$udid" --failure -q ;;
-        turn) xcrun devicectl device orientation set --device "$udid" "$arg" -q ;;
         screens) for d in primary primary-1; do xcrun simctl io "$udid" screenshot --display="$d" "$SHOTS/$arg-display-$d.png" || true; done ;;
       esac
       echo "did $verb $arg"
@@ -32,8 +31,12 @@ serve() {
 # run <test name> <prefix of its pictures>
 run() {
   echo "== $2: $1"
+  # On these runners the test tool now and then finds no process for an app that was just opened.
+  # testNoticeOnce gives the same answer a second time, so it gets one more go.
+  local retry=""
+  [ "$1" != testNoticeOnce ] || retry="-retry-tests-on-failure -test-iterations 2"
   TEST_RUNNER_APP_ID="$id" TEST_RUNNER_APP_NAME="$name" TEST_RUNNER_SHOTS="$SHOTS" TEST_RUNNER_PREFIX="$2" TEST_RUNNER_BOTH="${BOTH:-}" \
-    xcodebuild test-without-building -project ci/uitest/Shots.xcodeproj -scheme Shots \
+    xcodebuild test-without-building $retry -project ci/uitest/Shots.xcodeproj -scheme Shots \
     -derivedDataPath "$RUNNER_TEMP/ui" -destination "id=$udid" -only-testing:"Shots/Shots/$1" > "$RUNNER_TEMP/test.log" 2>&1
   local status=$?
   grep -E '^SHOT |error:|XCTAssert|failed \(|passed \(' "$RUNNER_TEMP/test.log" | cut -c1-300

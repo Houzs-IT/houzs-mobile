@@ -64,12 +64,6 @@ final class Shots: XCTestCase {
         }
     }
 
-    private func turn(_ orientation: UIDeviceOrientation, _ name: String) {
-        XCUIDevice.shared.orientation = orientation
-        // On the Duo that alone did not turn the app, so the script asks the simulator too.
-        if env["BOTH"] == "1" { host("turn \(name)") }
-    }
-
     /// The notice, then the sign-in page, upright and on its side.
     func testPictures() {
         let target = app
@@ -82,10 +76,10 @@ final class Shots: XCTestCase {
         wait(8)
         XCTAssertFalse(agree.exists, "the notice stayed")
         shot("portrait")
-        turn(.landscapeLeft, "landscapeLeft")
+        XCUIDevice.shared.orientation = .landscapeLeft
         wait(4)
         shot("landscape")
-        turn(.portrait, "portrait")
+        XCUIDevice.shared.orientation = .portrait
         wait(2)
         XCTAssertEqual(target.state, .runningForeground)
         target.terminate()

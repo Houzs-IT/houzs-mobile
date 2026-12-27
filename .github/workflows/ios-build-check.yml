@@ -94,6 +94,8 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      # More than this waiting at once, and GitHub gave up on finding some of them a runner.
+      max-parallel: 4
       matrix:
         app: ${{ fromJSON(needs.plan.outputs.apps) }}
         device: [iphone, duo, ipad]
