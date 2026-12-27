@@ -26,7 +26,8 @@ final class Shots: XCTestCase {
     private func host(_ command: String) {
         let path = "\(out)/.command"
         try? command.write(toFile: path, atomically: true, encoding: .utf8)
-        for _ in 0..<240 where FileManager.default.fileExists(atPath: path) { wait(0.5) }
+        // Five minutes: on a runner the two pictures of the Duo's screens have taken over two.
+        for _ in 0..<600 where FileManager.default.fileExists(atPath: path) { wait(0.5) }
         XCTAssertFalse(FileManager.default.fileExists(atPath: path), "the script did not run \(command)")
     }
 

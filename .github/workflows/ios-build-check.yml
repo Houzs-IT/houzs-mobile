@@ -39,6 +39,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      # GitHub has few of these machines and gives up on a job that waits 15 minutes for one, so
+      # only a few jobs ask for a machine at once.
+      max-parallel: 2
       matrix:
         app: ${{ fromJSON(needs.plan.outputs.apps) }}
     defaults:
@@ -95,8 +98,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      # More than this waiting at once, and GitHub gave up on finding some of them a runner.
-      max-parallel: 3
+      max-parallel: 1
       matrix:
         app: ${{ fromJSON(needs.plan.outputs.apps) }}
     defaults:
@@ -120,7 +122,8 @@ jobs:
           path: shots
           if-no-files-found: ignore
   depth:
-    needs: [plan, compile]
+    # After the pictures, so as not to wait for a machine beside them. It runs even if they failed.
+    needs: [plan, compile, pictures]
     if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.pictures && contains(fromJSON(needs.plan.outputs.apps), 'hookka-worker') }}
     runs-on: xcode-27
     timeout-minutes: 75
