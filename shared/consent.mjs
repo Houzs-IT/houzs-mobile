@@ -28,9 +28,9 @@ const TRIP = {
 const APPS = {
   "hookka-worker": {
     data: {
-      en: "It uses your sign-in details, phone number, work records and payslips with your bank account; the camera, for your clock-in selfie and to scan job card QR codes; and your location when you clock in or out." + CLOSED.en,
-      ms: "Ia menggunakan butiran log masuk, nombor telefon, rekod kerja dan slip gaji anda berserta akaun bank; kamera, untuk swafoto daftar masuk dan mengimbas kod QR kad kerja; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
-      zh: "本应用会使用您的登录资料、电话号码、工作记录以及包含银行账户的工资单；相机（打卡自拍和扫描工卡二维码）；以及上下班打卡时的位置。" + CLOSED.zh,
+      en: "It uses your sign-in details, phone number, work records and payslips with your bank account; your leave applications and their reasons, which for medical leave can be health information; the camera, for your clock-in selfie, photos of work problems and quality checks, and job card QR codes; and your location when you clock in or out." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk, nombor telefon, rekod kerja dan slip gaji anda berserta akaun bank; permohonan cuti anda dan sebabnya, yang bagi cuti sakit boleh merupakan maklumat kesihatan; kamera, untuk swafoto daftar masuk, gambar masalah kerja dan pemeriksaan kualiti serta kod QR kad kerja; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料、电话号码、工作记录以及包含银行账户的工资单；您的请假申请和原因（病假的原因可能属于健康信息）；相机（打卡自拍、工作问题和质量检查照片、扫描工卡二维码）；以及上下班打卡时的位置。" + CLOSED.zh,
     },
     ai: {
       en: "Company announcements may be translated by an AI service, Anthropic in the United States. " + ASKED.en + "that service.",
@@ -48,9 +48,9 @@ const APPS = {
   },
   "houzs-erp": {
     data: {
-      en: "It uses your sign-in details and work records, including customer and supplier contacts; email in the mail screen; payslips, identity card or passport numbers and bank account details; medical certificates and medical or dental claim receipts you submit; the camera, for clock-in selfies, delivery, service and document photos and videos and QR codes; the microphone, for the sound when you record a video; and your location when you clock in or out, when you arrive at a delivery stop, while the clock-in screen is open, and " + TRIP.en + "." + CLOSED.en,
-      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; e-mel dalam skrin mel; slip gaji, nombor kad pengenalan atau pasport dan butiran akaun bank; sijil cuti sakit dan resit tuntutan perubatan atau pergigian yang anda hantar; kamera, untuk swafoto daftar masuk, gambar dan video penghantaran, servis dan dokumen serta kod QR; mikrofon, untuk bunyi apabila anda merakam video; dan lokasi anda semasa daftar masuk atau keluar kerja, apabila tiba di tempat penghantaran, semasa skrin daftar masuk dibuka, dan " + TRIP.ms + "." + CLOSED.ms,
-      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；邮件页面中的电子邮件；工资单、身份证或护照号码和银行账户资料；您提交的病假单和医疗或牙科报销收据；相机（打卡自拍，拍摄送货、服务和文件的照片和视频，扫描二维码）；麦克风（录制视频时录音）；以及您的位置：上下班打卡时、到达送货点时、打卡页面打开时，" + TRIP.zh + "。" + CLOSED.zh,
+      en: "It uses your sign-in details and work records, including customer and supplier contacts; email in the mail screen; messages you write in project chats; payslips, identity card or passport numbers and bank account details; medical certificates and medical or dental claim receipts you submit; the camera, for clock-in selfies, delivery, service and document photos and videos and QR codes; the microphone, for the sound when you record a video; and your location when you clock in or out, when you arrive at a delivery stop, when you report a vehicle breakdown, while the clock-in screen is open, and " + TRIP.en + "." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; e-mel dalam skrin mel; mesej yang anda tulis dalam sembang projek; slip gaji, nombor kad pengenalan atau pasport dan butiran akaun bank; sijil cuti sakit dan resit tuntutan perubatan atau pergigian yang anda hantar; kamera, untuk swafoto daftar masuk, gambar dan video penghantaran, servis dan dokumen serta kod QR; mikrofon, untuk bunyi apabila anda merakam video; dan lokasi anda semasa daftar masuk atau keluar kerja, apabila tiba di tempat penghantaran, apabila anda melaporkan kerosakan kenderaan, semasa skrin daftar masuk dibuka, dan " + TRIP.ms + "." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；邮件页面中的电子邮件；您在项目聊天中写的信息；工资单、身份证或护照号码和银行账户资料；您提交的病假单和医疗或牙科报销收据；相机（打卡自拍，拍摄送货、服务和文件的照片和视频，扫描二维码）；麦克风（录制视频时录音）；以及您的位置：上下班打卡时、到达送货点时、报告车辆故障时、打卡页面打开时，" + TRIP.zh + "。" + CLOSED.zh,
     },
     ai: AI,
   },
@@ -72,9 +72,9 @@ const APPS = {
   },
   connects: {
     data: {
-      en: "It uses your sign-in details; the customer contacts and delivery addresses, conversations, attachments and payment slips you work on; the camera and files, to attach to a conversation; and the microphone, only while you record a voice message.",
-      ms: "Ia menggunakan butiran log masuk anda; maklumat hubungan dan alamat penghantaran pelanggan, perbualan, lampiran dan slip bayaran yang anda uruskan; kamera dan fail, untuk dilampirkan pada perbualan; serta mikrofon, hanya semasa anda merakam mesej suara.",
-      zh: "本应用会使用您的登录资料；您处理的客户联系方式和送货地址、对话、附件和付款单；相机和文件（添加到对话中）；以及麦克风（仅在您录制语音信息时）。",
+      en: "It uses your sign-in details; your profile photo if you add one; when you are online, when you were last seen and which page of the app you are on, which colleagues can see; the customer contacts and delivery addresses, conversations, attachments and payment slips you work on; the camera and files, to attach to a conversation; and the microphone, only while you record a voice message.",
+      ms: "Ia menggunakan butiran log masuk anda; gambar profil anda jika anda menambahnya; bila anda dalam talian, bila kali terakhir anda dilihat dan halaman aplikasi yang anda buka, yang boleh dilihat oleh rakan sekerja; maklumat hubungan dan alamat penghantaran pelanggan, perbualan, lampiran dan slip bayaran yang anda uruskan; kamera dan fail, untuk dilampirkan pada perbualan; serta mikrofon, hanya semasa anda merakam mesej suara.",
+      zh: "本应用会使用您的登录资料；您添加的头像；您是否在线、最后上线时间和您正在查看的应用页面（同事可以看到）；您处理的客户联系方式和送货地址、对话、附件和付款单；相机和文件（添加到对话中）；以及麦克风（仅在您录制语音信息时）。",
     },
     ai: AI,
   },

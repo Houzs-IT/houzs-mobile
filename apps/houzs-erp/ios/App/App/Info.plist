@@ -63,13 +63,13 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Takes your clock-in selfie, delivery and service photos, and scans QR codes.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Records where you are when you clock in or out, arrive at a delivery stop or start a trip.</string>
+	<string>Records where you are when you clock in or out, arrive at a delivery stop, start a trip or report a vehicle breakdown.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Records the sound when you record a video to attach.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves a picture to your photos when you choose Save Image.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Opens the app with Face ID instead of typing your password.</string>
+	<string>Unlocks the app with Face ID when you open it or come back to it.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

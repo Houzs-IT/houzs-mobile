@@ -33,7 +33,7 @@ It is for Hookka employees only. The company creates each account; there is no p
 
 With your employee number and PIN you can:
 - clock in and out with a selfie and your location
-- scan job card QR codes
+- scan job card QR codes with the Scan job card button inside the app
 - see your job cards, piece records and attendance history
 - see your pay and save your payslip as a PDF
 - read company announcements
@@ -133,7 +133,9 @@ Office staff sign in with their work email to work on:
 - units, buildings and owners
 - reservations and guests
 - cleaning and maintenance jobs, with photos
-- owner statements and expenses
+- owners and each owner's statement
+
+The finance screens, such as expenses and a whole month of owner statements and payouts, are on a tablet or computer, not in the phone menu. Staff who are given access also find supply and renovation screens under the name Dream Crafter.
 
 Field staff (cleaners, technicians and renovation workers) sign in with their employee ID and PIN to clock in with a selfie and save their payslip as a PDF. Cleaners and technicians also see their jobs.
 
@@ -169,6 +171,8 @@ Sign in with your email and password to:
 - read your payslips and save them as PDF
 - see approvals waiting for you, if you approve for others
 
+What you see depends on what your company has switched on for you.
+
 You can lock the app with your phone's own fingerprint, face or passcode.
 ```
 
@@ -180,7 +184,7 @@ Google full description: the Apple description above.
 
 - Name: Connects
 - Subtitle: Customer service team inbox
-- Promotional text: The customer service workspace for Houzs staff. Answer customer chats, keep contacts and follow up. Your company creates your account.
+- Promotional text: The customer service workspace for Houzs group staff. Answer customer chats, keep contacts and follow up. Your company creates your account.
 - Keywords: customer,service,inbox,contacts,followup,support,campaigns,dashboard,messaging,staff
 - Marketing URL: https://houzscentury.com
 - Copyright: 2026 Houzs Century Sdn. Bhd.
@@ -191,9 +195,9 @@ If the name "Connects" is already taken in App Store Connect or looks too genera
 Apple description:
 
 ```text
-Connects is the customer service workspace of Houzs Century Sdn. Bhd.
+Connects (shown as Houzs Connect inside the app) is the customer service workspace of Houzs Century Sdn. Bhd.
 
-It is for Houzs staff only. The company creates each account; there is no public sign-up and nothing is sold in the app. Customers do not use this app: they write to the company on WhatsApp, and staff answer from here.
+It is for staff of Houzs Century Sdn. Bhd. and its related companies only. The company creates each account; there is no public sign-up and nothing is sold in the app. Customers do not use this app: they write to the company on WhatsApp, and staff answer from here.
 
 Sign in with your staff email to:
 - answer customer conversations in a shared inbox
@@ -206,6 +210,6 @@ Sign in with your staff email to:
 You can lock the app with your phone's own fingerprint, face or passcode.
 ```
 
-Google short description: For Houzs staff: customer service inbox, contacts and follow-ups.
+Google short description: For Houzs group staff: customer service inbox, contacts and follow-ups.
 
 Google full description: the Apple description above.

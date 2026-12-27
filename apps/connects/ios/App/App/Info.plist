@@ -65,7 +65,7 @@
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves a picture to your photos when you choose Save Image.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Opens the app with Face ID instead of typing your password.</string>
+	<string>Unlocks the app with Face ID when you open it or come back to it.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>

@@ -36,11 +36,14 @@ const staffOf = {
 const APPS = {
   'hookka-worker': {
     removal: { en: 'on the Me screen', ms: 'pada skrin Me' },
+    attendance: true,
     name: 'Hookka Worker', url: 'https://erp.hookka.com/worker', who: staffOf.hookka, permission: ['camera and location', 'kamera dan lokasi'],
     items: [
       { en: ['Account data', 'Your name, employee number and PIN, to sign you in, and your phone number, which you can change on the Me screen. Its last 4 digits are asked for when you reset a forgotten PIN.'], ms: ['Data akaun', 'Nama, nombor pekerja dan PIN anda, untuk log masuk, serta nombor telefon anda, yang boleh anda ubah pada skrin Me. 4 digit terakhirnya diminta apabila anda menetapkan semula PIN yang terlupa.'] },
       { en: ['Work records', 'Attendance records, job cards, piece records and payslips, with the bank account your pay is sent to.'], ms: ['Rekod kerja', 'Rekod kehadiran, kad kerja, rekod kerja borongan dan slip gaji, dengan akaun bank tempat gaji anda dibayar.'] },
-      { en: ['Camera', 'Takes your selfie when you clock in or out, and scans job card QR codes. Selfies are uploaded to the company system; QR scans are read on the phone.'], ms: ['Kamera', 'Mengambil swafoto anda semasa daftar masuk atau keluar kerja, dan mengimbas kod QR kad kerja. Swafoto dimuat naik ke sistem syarikat; kod QR dibaca pada telefon.'] },
+      { en: ['Leave applications', 'The type, dates and any reason you write. For medical leave the reason can be health information. It is used only to process your leave.'], ms: ['Permohonan cuti', 'Jenis, tarikh dan sebarang sebab yang anda tulis. Bagi cuti sakit, sebab itu boleh merupakan maklumat kesihatan. Ia digunakan hanya untuk memproses cuti anda.'] },
+      { en: ['Problem reports and quality checks', 'What you write and the photos you take when you report a problem or do a quality check.'], ms: ['Laporan masalah dan pemeriksaan kualiti', 'Apa yang anda tulis dan gambar yang anda ambil apabila anda melaporkan masalah atau membuat pemeriksaan kualiti.'] },
+      { en: ['Camera', 'Takes your selfie when you clock in or out, takes photos for problem reports and quality checks, and scans job card QR codes. Selfies and photos are uploaded to the company system; QR scans are read on the phone.'], ms: ['Kamera', 'Mengambil swafoto anda semasa daftar masuk atau keluar kerja, mengambil gambar untuk laporan masalah dan pemeriksaan kualiti, dan mengimbas kod QR kad kerja. Swafoto dan gambar dimuat naik ke sistem syarikat; kod QR dibaca pada telefon.'] },
       { en: ['Location', `Recorded when you clock in or out, to confirm that you are at the factory. ${noBg.en}`], ms: ['Lokasi', `Direkodkan semasa anda daftar masuk atau keluar kerja, untuk mengesahkan anda berada di kilang. ${noBg.ms}`] },
     ],
     ai: { en: 'Company announcements may be translated by an AI service.', ms: 'Pengumuman syarikat mungkin diterjemahkan oleh perkhidmatan AI.' },
@@ -51,7 +54,7 @@ const APPS = {
     items: [
       account,
       { en: ['Work records', `The orders, production, warehouse, delivery and supplier records you work on, ${contactsEn} customers and suppliers in them.`], ms: ['Rekod kerja', `Rekod pesanan, pengeluaran, gudang, penghantaran dan pembekal yang anda uruskan, ${contactsMs} pelanggan dan pembekal di dalamnya.`] },
-      { en: ['Payroll records and bank accounts', 'If your role includes HR or payroll, employees\u2019 payroll records, including their bank account numbers, identity card or passport numbers and nationality. If the company pays you through this system, your own record and bank account are among them.'], ms: ['Rekod gaji dan akaun bank', 'Jika peranan anda merangkumi HR atau gaji, rekod gaji pekerja, termasuk nombor akaun bank, nombor kad pengenalan atau pasport dan kewarganegaraan mereka. Jika syarikat membayar gaji anda melalui sistem ini, rekod dan akaun bank anda sendiri termasuk di dalamnya.'] },
+      { en: ['Payroll records and bank accounts', 'If your role includes HR or payroll, employees\u2019 payroll records, including their bank account numbers, identity card or passport numbers and nationality, and attendance records, with clock-in photos and locations. If the company pays you through this system, your own record and bank account are among them.'], ms: ['Rekod gaji dan akaun bank', 'Jika peranan anda merangkumi HR atau gaji, rekod gaji pekerja, termasuk nombor akaun bank, nombor kad pengenalan atau pasport dan kewarganegaraan mereka, serta rekod kehadiran dengan gambar dan lokasi daftar masuk. Jika syarikat membayar gaji anda melalui sistem ini, rekod dan akaun bank anda sendiri termasuk di dalamnya.'] },
       mailItem,
       { en: ['Camera', 'Scans QR codes and takes photos of quality issues, deliveries and supplier documents, and records videos you attach. They are uploaded to the company system. The microphone records sound only while you record a video.'], ms: ['Kamera', 'Mengimbas kod QR, mengambil gambar isu kualiti, penghantaran dan dokumen pembekal, serta merakam video yang anda lampirkan. Semuanya dimuat naik ke sistem syarikat. Mikrofon merakam bunyi hanya semasa anda merakam video.'] },
     ],
@@ -59,6 +62,7 @@ const APPS = {
   },
   'houzs-erp': {
     removal: { en: 'in your profile', ms: 'dalam profil anda' },
+    attendance: true,
     name: 'Houzs ERP', url: 'https://erp.houzscentury.com', who: staffOf.houzs, permission: ['camera, microphone and location', 'kamera, mikrofon dan lokasi'],
     items: [
       { en: ['Account data', 'Your name, work email and password, or staff code and PIN, to sign you in.'], ms: ['Data akaun', 'Nama, e-mel kerja dan kata laluan anda, atau kod kakitangan dan PIN, untuk log masuk.'] },
@@ -66,18 +70,20 @@ const APPS = {
       { en: ['Pay, bank account and ID', 'Your payslips, with the bank account your pay is sent to, and your identity card or passport number and nationality. If your role includes HR, payroll or finance, the same details of other people.'], ms: ['Gaji, akaun bank dan pengenalan', 'Slip gaji anda, dengan akaun bank tempat gaji anda dibayar, serta nombor kad pengenalan atau pasport dan kewarganegaraan anda. Jika peranan anda merangkumi HR, gaji atau kewangan, butiran yang sama bagi orang lain.'] },
       { en: ['Health information', 'Medical certificates and medical or dental claim receipts you submit, only to process your leave or claim. If your role approves them, those of other people.'], ms: ['Maklumat kesihatan', 'Sijil cuti sakit dan resit tuntutan perubatan atau pergigian yang anda hantar, hanya untuk memproses cuti atau tuntutan anda. Jika peranan anda meluluskannya, dokumen orang lain juga.'] },
       mailItem,
+      { en: ['Messages in the app', 'What you write in a project chat. Other staff who can open the project can read it.'], ms: ['Mesej dalam aplikasi', 'Apa yang anda tulis dalam sembang projek. Kakitangan lain yang boleh membuka projek itu boleh membacanya.'] },
       { en: ['Camera', 'Takes your selfie when you clock in or out, takes delivery, service and document photos and videos, and scans QR codes. Photos and videos are uploaded to the company system. The microphone records sound only while you record a video.'], ms: ['Kamera', 'Mengambil swafoto anda semasa daftar masuk atau keluar kerja, mengambil gambar dan video penghantaran, servis dan dokumen, serta mengimbas kod QR. Gambar dan video dimuat naik ke sistem syarikat. Mikrofon merakam bunyi hanya semasa anda merakam video.'] },
-      { en: ['Location', `Recorded when you clock in or out and when you arrive at a delivery stop. The clock-in screen also reads your location while it is open, to show how far you are from the work site. ${tripEn} ${noBg.en}`], ms: ['Lokasi', `Direkodkan semasa anda daftar masuk atau keluar kerja dan apabila anda tiba di tempat penghantaran. Skrin daftar masuk juga membaca lokasi anda semasa ia dibuka, untuk menunjukkan jarak anda dari tempat kerja. ${tripMs} ${noBg.ms}`] },
+      { en: ['Location', `Recorded when you clock in or out, when you arrive at a delivery stop and when you report a vehicle breakdown. The clock-in screen also reads your location while it is open, to show how far you are from the work site. ${tripEn} ${noBg.en}`], ms: ['Lokasi', `Direkodkan semasa anda daftar masuk atau keluar kerja, apabila anda tiba di tempat penghantaran dan apabila anda melaporkan kerosakan kenderaan. Skrin daftar masuk juga membaca lokasi anda semasa ia dibuka, untuk menunjukkan jarak anda dari tempat kerja. ${tripMs} ${noBg.ms}`] },
     ],
     ai: { en: 'Payment slips, bills and order documents you choose to scan are read by an AI service, which returns the text and figures on them. Announcements may be translated by it.', ms: 'Slip bayaran, bil dan dokumen pesanan yang anda pilih untuk diimbas dibaca oleh perkhidmatan AI, yang memulangkan teks dan angka di dalamnya. Pengumuman juga mungkin diterjemahkan olehnya.' },
     extra: { en: 'Delivery addresses are sent to map services to plan routes.', ms: 'Alamat penghantaran dihantar kepada perkhidmatan peta untuk merancang laluan.' },
   },
   'conts-erp': {
     removal: { en: 'in My account (field staff: tap the Settings gear, then My account)', ms: 'dalam My account (kakitangan lapangan: ketik gear Tetapan, kemudian My account)' },
+    attendance: true,
     name: 'The Conts ERP', url: 'https://erp.theconts.com', who: staffOf.other(CONTS), permission: ['camera, microphone and location', 'kamera, mikrofon dan lokasi'],
     items: [
       { en: ['Account data', 'Your name, work email and password, or employee ID and PIN, to sign you in.'], ms: ['Data akaun', 'Nama, e-mel kerja dan kata laluan anda, atau ID pekerja dan PIN, untuk log masuk.'] },
-      { en: ['Work records', `Attendance records and the units, reservations, cleaning, maintenance and supply records you work on, ${contactsEn} guests, unit owners and suppliers in them, and guests\u2019 identity card or passport numbers, dates of birth and nationality.`], ms: ['Rekod kerja', `Rekod kehadiran serta rekod unit, tempahan, pembersihan, penyelenggaraan dan bekalan yang anda uruskan, ${contactsMs} tetamu, pemilik unit dan pembekal di dalamnya, serta nombor kad pengenalan atau pasport, tarikh lahir dan kewarganegaraan tetamu.`] },
+      { en: ['Work records', `Attendance records and the units, reservations, cleaning, maintenance and supply records you work on, ${contactsEn} guests, unit owners and suppliers in them, and guests\u2019 identity card or passport numbers, dates of birth and nationality. The supply and renovation screens in the app carry the name Dream Crafter.`], ms: ['Rekod kerja', `Rekod kehadiran serta rekod unit, tempahan, pembersihan, penyelenggaraan dan bekalan yang anda uruskan, ${contactsMs} tetamu, pemilik unit dan pembekal di dalamnya, serta nombor kad pengenalan atau pasport, tarikh lahir dan kewarganegaraan tetamu. Skrin bekalan dan pengubahsuaian dalam aplikasi menggunakan nama Dream Crafter.`] },
       { en: ['Pay, bank account and ID', 'Your payslips, with the bank account your pay is sent to, and the bank account your claims are paid to, and your identity card or passport number and nationality. If your role includes HR or finance, the same details of other people.'], ms: ['Gaji, akaun bank dan pengenalan', 'Slip gaji anda, dengan akaun bank tempat gaji anda dibayar, dan akaun bank tempat tuntutan anda dibayar, serta nombor kad pengenalan atau pasport dan kewarganegaraan anda. Jika peranan anda merangkumi HR atau kewangan, butiran yang sama bagi orang lain.'] },
       mailItem,
       { en: ['Camera and files', 'Takes your selfie when you clock in or out, and takes or attaches photos, videos and files of jobs, deliveries, receipts and documents. They are uploaded to the company system. The microphone records sound only while you record a video.'], ms: ['Kamera dan fail', 'Mengambil swafoto anda semasa daftar masuk atau keluar kerja, serta mengambil atau melampirkan gambar, video dan fail kerja, penghantaran, resit dan dokumen. Semuanya dimuat naik ke sistem syarikat. Mikrofon merakam bunyi hanya semasa anda merakam video.'] },
@@ -87,6 +93,7 @@ const APPS = {
   },
   'houzs-hr': {
     removal: { en: 'in Settings', ms: 'dalam Settings', toHr: true },
+    attendance: true,
     name: 'Houzs HR', url: 'https://hrms.houzscentury.com', who: staffOf.houzs, permission: ['camera and location', 'kamera dan lokasi'],
     items: [
       account,
@@ -103,6 +110,8 @@ const APPS = {
     name: 'Connects', url: 'https://chat.houzscentury.com', who: staffOf.houzs, permission: ['camera and microphone', 'kamera dan mikrofon'],
     items: [
       account,
+      { en: ['Asking for access', 'If you ask for access on the sign-in page: your name, work email, phone number, department, any note and your internet address, so that the company can decide.'], ms: ['Memohon akses', 'Jika anda memohon akses pada halaman log masuk: nama, e-mel kerja, nombor telefon, jabatan, sebarang nota dan alamat internet anda, supaya syarikat boleh membuat keputusan.'] },
+      { en: ['Profile photo and online status', 'A profile photo if you add one. Colleagues can see whether you are online, when you were last seen and which page of the app you are on.'], ms: ['Gambar profil dan status dalam talian', 'Gambar profil jika anda menambahnya. Rakan sekerja boleh melihat sama ada anda dalam talian, bila kali terakhir anda dilihat dan halaman aplikasi yang anda buka.'] },
       { en: ['Work records', 'Customer names, phone numbers, delivery addresses, conversations, attachments and payment slips you work on.'], ms: ['Rekod kerja', 'Nama, nombor telefon dan alamat penghantaran pelanggan, perbualan, lampiran dan slip bayaran yang anda uruskan.'] },
       { en: ['Camera and files', 'Used when you take a photo or choose a file to attach to a customer conversation.'], ms: ['Kamera dan fail', 'Digunakan apabila anda mengambil gambar atau memilih fail untuk dilampirkan pada perbualan pelanggan.'] },
       { en: ['Microphone', 'Used only while you record a voice message for a customer. The recording is sent when you send the message.'], ms: ['Mikrofon', 'Digunakan hanya semasa anda merakam mesej suara untuk pelanggan. Rakaman dihantar apabila anda menghantar mesej itu.'] },
@@ -122,7 +131,7 @@ const TEXT = {
 <p><strong>${a.name}</strong> is ${a.who.en}. It opens the company system at ${a.url}. Accounts are created and removed by the company; there is no public sign-up.</p>
 <h2>What the app collects, and why</h2>
 ${list([...a.items, logs].map((i) => i.en))}
-<p>This data comes from you, from the company and from the work you do in the app. Account data and attendance records are needed to use the app; without them the company cannot give you access or record your work. Other photos, files and recordings are sent only when you choose to add them.</p>
+<p>This data comes from you, from the company and from the work you do in the app. ${a.attendance ? 'Account data and attendance records are needed to use the app; without them the company cannot give you access or record your work.' : 'Account data is needed to use the app; without it the company cannot give you access.'} Other photos, files and recordings are sent only when you choose to add them.</p>
 <h2>Who receives it</h2>
 <p>Data is used only to run company operations. It is not sold and is not used for advertising or tracking. Staff of the company and its related companies see what their role allows. These service providers handle data for us:</p>
 <ul>
@@ -143,7 +152,7 @@ ${a.note ? `<p>${a.note.en}</p>\n` : ''}<h2>Children</h2>
 <p><strong>${a.name}</strong> ialah ${a.who.ms}. Ia membuka sistem syarikat di ${a.url}. Akaun dibuka dan ditutup oleh syarikat; tiada pendaftaran awam.</p>
 <h2>Data yang dikumpul, dan sebabnya</h2>
 ${list([...a.items, logs].map((i) => i.ms))}
-<p>Data ini datang daripada anda, daripada syarikat dan daripada kerja yang anda lakukan dalam aplikasi. Data akaun dan rekod kehadiran diperlukan untuk menggunakan aplikasi; tanpanya syarikat tidak dapat memberi anda akses atau merekodkan kerja anda. Gambar, fail dan rakaman lain dihantar hanya apabila anda memilih untuk menambahnya.</p>
+<p>Data ini datang daripada anda, daripada syarikat dan daripada kerja yang anda lakukan dalam aplikasi. ${a.attendance ? 'Data akaun dan rekod kehadiran diperlukan untuk menggunakan aplikasi; tanpanya syarikat tidak dapat memberi anda akses atau merekodkan kerja anda.' : 'Data akaun diperlukan untuk menggunakan aplikasi; tanpanya syarikat tidak dapat memberi anda akses.'} Gambar, fail dan rakaman lain dihantar hanya apabila anda memilih untuk menambahnya.</p>
 <h2>Siapa yang menerimanya</h2>
 <p>Data digunakan hanya untuk menjalankan operasi syarikat. Data tidak dijual dan tidak digunakan untuk pengiklanan atau penjejakan. Kakitangan syarikat dan syarikat berkaitannya melihat apa yang dibenarkan oleh peranan mereka. Pembekal perkhidmatan ini mengendalikan data bagi pihak kami:</p>
 <ul>

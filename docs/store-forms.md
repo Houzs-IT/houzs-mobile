@@ -34,13 +34,13 @@ Second account, where the block asks for one (console only): user name _________
 ```text
 Used by factory workers of Hookka Industries Sdn Bhd and Hookka Manufacturing Sdn Bhd. Published by their related company, Houzs Century Sdn. Bhd., with their permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
-It is a separate app and system from our other apps: it is the shop-floor portal for factory workers, who sign in with an employee number and PIN and do not use the office app (Hookka ERP).
+Hookka Worker and Hookka ERP are two apps for two different groups at the same company, and they use the same company system. Hookka Worker is the shop-floor app: factory workers sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
 
 Sign-in: enter the employee number and 6-digit PIN.
 
 - Selfie and location clock-in: Home > Clock in. The front camera opens for a selfie, then location is read. Both are needed. Being away from the factory does not stop the clock-in; it is marked for the office.
-- QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________
+- QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________ (scan with this button in the app; the phone's own camera opens a web browser instead).
 - Document: Pay > Save payslip as PDF (on a finalised month) opens the payslip inside the app.
 - Print: on that payslip tap "Print, save" at the top to open the phone's print sheet.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
@@ -75,7 +75,7 @@ The camera and microphone prompts appear the first time a function needs them (t
 ```text
 Used by employees of Houzs Century Sdn. Bhd. and its related companies: office staff, drivers and helpers.
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
-It is a separate app and system from our other apps: the retail business system of Houzs Century, with its own database and its own users.
+It is a separate app and system from our other apps: the retail business system of Houzs Century, with its own database and its own screens.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
 
 Sign-in: office staff use email and password. Drivers and helpers tap "Driver or helper? Sign in with staff code and PIN" (second account).
@@ -83,6 +83,7 @@ Sign-in: office staff use email and password. Drivers and helpers tap "Driver or
 - Selfie and location clock-in (on a phone): menu > Punch In / Out > take a selfie. The location is saved with the record when the phone gives it.
 - QR scan: Goods Received > open the sample note > on a line, choose the rack with Scan, and point at the attached rack QR: ______________
 - Trip location: sign in with the driver account and open the delivery screen. With a trip in progress it shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
+- Vehicle breakdown: when a driver reports a breakdown, the location is sent with the report.
 - Document download and print: Sales Orders > open an order > Print > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
@@ -96,7 +97,7 @@ The camera, location and microphone prompts appear the first time a function nee
 ```text
 Used by staff of The Conts Sdn Bhd, which manages short-stay rental units: office staff and field staff (cleaners, technicians and renovation workers). Published by its related company, Houzs Century Sdn. Bhd., with its permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
-It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and its own users.
+It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and its own users. The app also has supply and renovation screens (sales orders, purchasing, stock, transport and renovation projects) that carry the name and logo Dream Crafter; only staff given access see them.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
 
 Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID and 6-digit PIN (second account).
@@ -104,7 +105,7 @@ Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID a
 - Selfie and location clock-in: sign in as Worker > Clock > Clock in with a selfie. The location is saved when the phone gives it.
 - Camera: open a cleaning or maintenance job and add a proof photo.
 - Document download: Worker > Pay > Save payslip as PDF (or Save estimate as PDF).
-- Print: sign in as Office > an owner statement report > Download PDF opens the phone's print sheet.
+- Print: sign in as Office > Menu > Owners > open an owner > "Statement PDF" (or "Generate statement") > "Download PDF" opens the phone's print sheet.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -122,6 +123,8 @@ Anyone can find and download the app, but using it needs an account that the com
 
 Sign-in: email and password.
 
+The review account is an ordinary employee with four functions: clock in, leave, claims and payslips. Overtime and attendance history appear for employees the company switches them on for, and approvals only for people who approve for others, so the review account does not show them.
+
 - Selfie and location clock-in: Home > Clock in > "Take selfie and clock in". The demo company has no office location, so it works from anywhere.
 - Camera: Claims > new claim > take a photo of a receipt.
 - Document download: Payslips > choose a month > Download PDF. It opens in the phone's viewer, where it can be shared or printed.
@@ -135,9 +138,9 @@ The camera and location prompts appear the first time a function needs them. The
 ### Connects
 
 ```text
-Used by customer service staff of Houzs Century Sdn. Bhd. Customers do not use this app.
+Used by customer service staff of Houzs Century Sdn. Bhd. and its related companies. Customers do not use this app.
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
-It is a separate app and system from our other apps: the customer service messaging platform. Staff use the same company sign-in as Houzs ERP, but the screens, data and users' tasks are different.
+It is a separate app from our other apps: the customer service messaging platform, with its own screens. Staff sign in with their company's ERP account (for Houzs staff the same email and password as Houzs ERP), but the screens and the work are different. The "request access" form on the sign-in page only sends a request for the company to approve; it does not create an account.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
 
 Sign-in: staff email and password. No code is asked for the review account.
@@ -179,7 +182,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | Shared location | Yes for Hookka Worker, Houzs ERP, The Conts ERP, Houzs HR (the company sees clock-in or trip location); No for Hookka ERP and Connects |
 | Advertising | No |
 | Profanity or crude humour; horror or fear; alcohol, tobacco or drugs; dating | None |
-| Medical or treatment information; health or wellness topics | None (Houzs HR and Houzs ERP only store leave and claim documents) |
+| Medical or treatment information; health or wellness topics | None (Hookka Worker, Houzs HR and Houzs ERP only store leave and claim details) |
 | Mature or suggestive themes; sexual content or nudity | None |
 | Violence of any kind; guns or other weapons | None |
 | Gambling; simulated gambling; contests; loot boxes | None / No |
@@ -210,9 +213,9 @@ Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-s
 | Precise Location | yes | no | yes | yes | yes | no |
 | Payment Info (bank account) | yes | yes | yes | yes | yes | no |
 | Other Financial Info | yes | yes | yes | yes | yes | yes |
-| Health | no | no | yes | no | yes | no |
+| Health | yes | no | yes | no | yes | no |
 | Sensitive Info (race, religion) | no | no | no | no | yes | no |
-| Other User Content | no | yes | yes | yes | yes | yes |
+| Other User Content | yes | yes | yes | yes | yes | yes |
 | Other Data Types (identity card or passport number, date of birth and the like) | no | yes | yes | yes | yes | no |
 | Crash Data | yes | yes | yes | yes | yes | yes |
 | Performance Data | yes | yes | yes | yes | yes | yes |
@@ -232,23 +235,23 @@ For all six: data is collected; it is encrypted in transit; none is "shared" (ho
 | Personal info: other info (identity card, date of birth, family) | no | yes | yes | yes | yes | no |
 | Financial info: user payment info (bank account) | yes | yes | yes | yes | yes | no |
 | Financial info: other financial info (payslips, business records, payment slips) | yes | yes | yes | yes | yes | yes |
-| Health and fitness: health info (medical certificates and claims) | no | no | yes | no | yes | no |
+| Health and fitness: health info (medical certificates, claims and leave reasons) | yes | no | yes | no | yes | no |
 | Location: approximate and precise | yes | no | yes | yes | yes | no |
 | Messages: emails | no | yes | yes | yes | no | no |
-| Messages: other in-app messages | no | no | no | no | no | yes |
+| Messages: other in-app messages | no | no | yes | no | no | yes |
 | Photos and videos: photos | yes | yes | yes | yes | yes | yes |
 | Photos and videos: videos | no | yes | yes | yes | no | yes |
 | Audio files: voice or sound recordings | no | yes | yes | yes | no | yes |
 | Files and docs | no | yes | yes | yes | yes | yes |
 | Contacts | no | no | no | no | no | no |
-| App activity: other user-generated content | no | yes | yes | yes | yes | yes |
+| App activity: other user-generated content | yes | yes | yes | yes | yes | yes |
 | App info and performance: crash logs, diagnostics | yes | yes | yes | yes | yes | yes |
 
 Required or optional: name, sign-in data and diagnostics are required; files, photos, videos, messages and recordings are optional (sent only when added). Clock-in selfie: required in Hookka Worker, Houzs HR, Houzs ERP and The Conts. Clock-in location: required in Hookka Worker and Houzs HR; saved when available in Houzs ERP and The Conts.
 
 Account creation: the company creates the accounts; an invited person only chooses a password. Answer the data deletion questions and give the `#delete` link of the app's privacy page.
 
-Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Houzs HR and Houzs ERP only store leave and claim documents).
+Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Hookka Worker, Houzs HR and Houzs ERP only store leave and claim details).
 
 ## Google Play: financial features
 
@@ -283,7 +286,10 @@ If Apple still refuses, ask the owner before anything else. Only with the owner'
 (Name only what that app has.)
 
 **Apple 4.3 (spam, similar apps)**
-> Thank you. Our apps are different systems for different people: APP is used by WHO to do WHAT, with its own COMPANY / DATABASE / SIGN-IN and screens. The others do DIFFERENT THING. They share only our app frame (app lock, printing, downloads). We are glad to discuss this in an App Review consultation.
+> Thank you. Our apps are for different people doing different work: APP is used by WHO to do WHAT, with its own SIGN-IN and screens. The others do DIFFERENT THING. They share our app frame (app lock, printing, downloads). We are glad to discuss this in an App Review consultation.
+
+For Hookka Worker and Hookka ERP do not say they are different systems. Use:
+> Thank you. Hookka Worker and Hookka ERP are two apps for two different groups at the same company and they use the same company system. Hookka Worker is for factory workers, who sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse. We are glad to discuss this in an App Review consultation.
 
 If it is refused again for Hookka Worker against Hookka ERP: join them into one app with two sign-in doors.
 
@@ -304,7 +310,7 @@ WHERE and TEAM: Hookka Worker: Me screen, IT. Hookka ERP: Change password screen
 > APP is our own company's system, shown by the company that operates it (or with the written permission of its related company, attached). It is not for affiliate traffic. It adds app lock, printing, file viewing and an offline page, and uses the camera, location or microphone where the work needs it.
 
 **Google: repetitive content**
-> APP and our other apps serve different companies or different staff, with different data and functions. APP is used by WHO to do WHAT.
+> APP and our other apps serve different companies or different staff, with different screens and functions. APP is used by WHO to do WHAT.
 
 **Google: app access (could not sign in or see a feature)**
 > We have checked the sign-in in App access: it is reusable, needs no code and works from any country. Please use "STEPS". A sample QR picture is attached where a scan is needed.
