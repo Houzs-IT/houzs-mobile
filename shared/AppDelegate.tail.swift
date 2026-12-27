@@ -34,7 +34,7 @@ class MainViewController: CAPBridgeViewController {
 
 /// Printing, which an iPhone web view does not have.
 @objc(ShellPlugin)
-class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
+class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "ShellPlugin"
     let jsName = "Shell"
     let pluginMethods: [CAPPluginMethod] = [
@@ -82,12 +82,12 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
             if let html = html {
                 self.paper?.removeFromSuperview()
                 let page = WKWebView(frame: CGRect(x: -5000, y: 0, width: 794, height: 1123))
-                page.navigationDelegate = self
                 // Kept off to the side of the screen while it loads.
                 self.bridge?.webView?.superview?.insertSubview(page, at: 0)
                 Logger.shell.notice("SHELLPRINT html asked \(html.count, privacy: .public)")
                 self.paper = page
                 page.loadHTMLString(html, baseURL: self.bridge?.webView?.url)
+                self.showWhenLoaded(page, checksLeft: 50)
             } else if let web = self.bridge?.webView {
                 self.show(web)
             }
@@ -95,17 +95,17 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
         }
     }
 
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        Logger.shell.notice("SHELLPRINT page loaded")
-        show(webView)
-    }
-
-    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-        Logger.shell.notice("SHELLPRINT failed \(error.localizedDescription, privacy: .public)")
-    }
-
-    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        Logger.shell.notice("SHELLPRINT failed early \(error.localizedDescription, privacy: .public)")
+    /// Looks every fifth of a second: the web view's "did finish" call never came for this page.
+    private func showWhenLoaded(_ page: WKWebView, checksLeft: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            guard let self = self, page === self.paper else { return }
+            if page.isLoading && checksLeft > 0 {
+                self.showWhenLoaded(page, checksLeft: checksLeft - 1)
+            } else {
+                Logger.shell.notice("SHELLPRINT page loading \(page.isLoading, privacy: .public), checks left \(checksLeft, privacy: .public)")
+                self.show(page)
+            }
+        }
     }
 
     private func show(_ web: WKWebView) {
