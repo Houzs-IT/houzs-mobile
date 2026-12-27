@@ -27,20 +27,14 @@ jobs:
         run: echo "apps=$(node -p 'JSON.stringify(process.env.APPS.trim().split(/\s+/))')" >> "$GITHUB_OUTPUT"
   probe:
     runs-on: xcode-27
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - run: |
-          D="$(xcode-select -p)/Platforms/iPhoneSimulator.platform/Developer/Library"
-          for f in "$D/Frameworks/XCUIAutomation.framework/XCUIAutomation" "$D/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport"; do
-            echo "-- $f"; strings "$f" | grep -iE 'hinge|posture|foldstate' | sort -u | head -60
-            echo "-- symbols"; nm -gU "$f" 2>/dev/null | grep -iE 'hinge|posture|fold' | head -30
-          done
-          ls "$D/Frameworks/XCUIAutomation.framework" "$D/Frameworks/XCUIAutomation.framework/Headers" "$D/Frameworks/XCUIAutomation.framework/Modules"/* 2>/dev/null
-          grep -rniE 'hinge|posture' "$D/Frameworks/XCUIAutomation.framework/Headers" "$D/Frameworks/XCUIAutomation.framework/Modules" 2>/dev/null | cut -c1-300 | head -30
-          xcrun devicectl device --help | sed -n '/SUBCOMMANDS/,$p'
-          xcrun devicectl help | sed -n '/SUBCOMMANDS/,$p'
-          H="$(dirname "$(xcode-select -p)")/Applications/DeviceHub.app"
-          grep -rilE 'hinge' "$H" 2>/dev/null | head; find "$H" -type f -perm +111 | head
+          for c in "orientation" "simulate" "appResize" "settings"; do echo "== $c"; xcrun devicectl help device $c 2>&1 | sed -n '/USAGE/p;/SUBCOMMANDS/,$p;/OPTIONS:/,+0p'; done
+          for c in $(xcrun devicectl help device simulate 2>&1 | sed -n '/SUBCOMMANDS/,/See/p' | awk '/^  [a-z]/{print $1}'); do echo "== simulate $c"; xcrun devicectl help device simulate $c 2>&1 | sed -n '/OVERVIEW/,/OUTPUT OPTIONS/p;/ARGUMENTS/,/USAGE_END/p' | grep -vE 'json|verbose|quiet|log-output|timeout' | head -30; done
+          udid=$(xcrun simctl create duo com.apple.CoreSimulator.SimDeviceType.iPhone-Duo)
+          xcrun simctl boot "$udid"; perl -e 'alarm 240; exec @ARGV' xcrun simctl bootstatus "$udid" | tail -2
+          xcrun devicectl list devices 2>&1 | head
   compile:
     needs: plan
     runs-on: xcode-27
