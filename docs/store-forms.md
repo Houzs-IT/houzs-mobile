@@ -231,7 +231,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | Shared location | Yes for Hookka Worker, Houzs ERP, The Conts ERP, Houzs HR (the company sees clock-in or trip location); No for Hookka ERP and Connects |
 | Advertising | No |
 | Profanity or crude humour; horror or fear; alcohol, tobacco or drugs; dating | None |
-| Medical or treatment information; health or wellness topics | None (Hookka Worker, Houzs HR and Houzs ERP only store leave and claim details) |
+| Medical or treatment information; health or wellness topics | None (Hookka Worker, Houzs HR, Houzs ERP and The Conts ERP only store leave and claim details) |
 | Mature or suggestive themes; sexual content or nudity | None |
 | Violence of any kind; guns or other weapons | None |
 | Gambling; simulated gambling; contests; loot boxes | None / No |
@@ -262,7 +262,7 @@ Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-s
 | Precise Location | yes | no | yes | yes | yes | no |
 | Payment Info (bank account) | yes | yes | yes | yes | yes | no |
 | Other Financial Info | yes | yes | yes | yes | yes | yes |
-| Health | yes | no | yes | no | yes | no |
+| Health | yes | no | yes | yes | yes | no |
 | Sensitive Info (race, religion) | no | no | no | no | yes | no |
 | Other User Content | yes | yes | yes | yes | yes | yes |
 | Other Data Types (identity card or passport number, date of birth and the like) | no | yes | yes | yes | yes | no |
@@ -284,7 +284,7 @@ For all six: data is collected; it is encrypted in transit; none is "shared" (ho
 | Personal info: other info (identity card, date of birth, family) | no | yes | yes | yes | yes | no |
 | Financial info: user payment info (bank account) | yes | yes | yes | yes | yes | no |
 | Financial info: other financial info (payslips, business records, payment slips) | yes | yes | yes | yes | yes | yes |
-| Health and fitness: health info (medical certificates, claims and leave reasons) | yes | no | yes | no | yes | no |
+| Health and fitness: health info (medical certificates, claims and leave reasons) | yes | no | yes | yes | yes | no |
 | Location: approximate and precise | yes | no | yes | yes | yes | no |
 | Messages: emails | no | yes | yes | yes | no | no |
 | Messages: other in-app messages | no | no | yes | no | no | yes |
@@ -300,7 +300,7 @@ Required or optional: name, sign-in data and diagnostics are required; files, ph
 
 Account creation: the company creates the accounts; an invited person only chooses a password. Answer the data deletion questions and give the `#delete` link of the app's privacy page.
 
-Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Hookka Worker, Houzs HR and Houzs ERP only store leave and claim details).
+Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Hookka Worker, Houzs HR, Houzs ERP and The Conts ERP only store leave and claim details).
 
 ## Google Play: financial features
 

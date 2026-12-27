@@ -127,6 +127,11 @@ test("Hookka Worker: leave reasons and problem photos are declared", () => {
   has(notice("hookka-worker"), "leave applications", "photos of work problems", "请假申请");
 });
 
+test("The Conts ERP: field staff leave reasons are declared", () => {
+  has(page("conts-erp"), "Leave applications", "For medical leave the reason can be health information", "Permohonan cuti");
+  has(notice("conts-erp"), "leave applications", "permohonan cuti", "请假申请");
+});
+
 test("Hookka ERP: workers' clock-in photos and locations are declared", () => {
   has(page("hookka-erp"), "clock-in photos and locations", "gambar dan lokasi daftar masuk");
 });
