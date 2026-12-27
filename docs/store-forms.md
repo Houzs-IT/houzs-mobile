@@ -55,7 +55,7 @@ Opt out of both for all six: in each app's Pricing and Availability, clear "Make
 
 | App | Why approximate location is not enough |
 | --- | --- |
-| Hookka Worker | Factory workers clock in and out in the app, and the company checks whether that was at the factory, within 150 metres. Approximate location covers about 3 square kilometres, so it cannot tell. Location is never read in the background. |
+| Hookka Worker | Factory workers clock in and out in the app, and the company checks whether that was at the factory, within 200 metres. Approximate location covers about 3 square kilometres, so it cannot tell. Location is never read in the background. |
 | Houzs ERP | Staff clock in and out and are compared with their work site (200 metres by default), drivers record arrival at a delivery stop and report where a lorry broke down, and during a delivery trip the dispatch team follows the lorry while the app is open. Each needs the street, not the district. Location is never read in the background. |
 | The Conts ERP | Cleaners, technicians and renovation workers clock in at rental buildings, and the record is compared with the building, within 200 metres by default. Approximate location cannot tell one building from another. Location is never read in the background. |
 | Houzs HR | Employees clock in and out, and the company accepts it only within a set distance of an office, often a few hundred metres. Approximate location cannot show that. Location is never read in the background. |
