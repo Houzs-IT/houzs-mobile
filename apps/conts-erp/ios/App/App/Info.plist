@@ -61,9 +61,11 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Takes photos of jobs, deliveries and meter readings, and scans QR codes.</string>
+	<string>Takes your clock-in selfie and photos of jobs, deliveries, receipts and documents.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Records where you are when you arrive at a job or delivery stop, or start a trip.</string>
+	<string>Records where you are when you clock in or out with a selfie.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Records the sound when you record a video to attach.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves a picture to your photos when you choose Save Image.</string>
 	<key>NSFaceIDUsageDescription</key>

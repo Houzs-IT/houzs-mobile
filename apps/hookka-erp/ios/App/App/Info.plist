@@ -62,6 +62,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Scans QR codes and takes photos of quality issues, deliveries and supplier documents.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Records the sound when you record a video to attach.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves a picture to your photos when you choose Save Image.</string>
 	<key>NSFaceIDUsageDescription</key>
