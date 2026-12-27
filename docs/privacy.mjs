@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs'
 const DATE = { en: '27 December 2026', ms: '27 Disember 2026' }
 const HOUZS = 'Houzs Century Sdn. Bhd. (202201031135)'
 const HOOKKA = 'Hookka Industries Sdn Bhd (202501060540)'
+const HOOKKA_FACTORY = 'Hookka Manufacturing Sdn Bhd (202501018549)'
 const CONTS = 'The Conts Sdn Bhd (202301027399)'
 
 const account = {
@@ -22,11 +23,12 @@ const noBg = { en: 'The app does not read your location when it is closed or in 
 const staffOf = {
   houzs: { en: `an internal business application operated by ${HOUZS} for its staff and the staff of its related companies`, ms: `aplikasi perniagaan dalaman yang dikendalikan oleh ${HOUZS} untuk kakitangannya dan kakitangan syarikat berkaitannya` },
   other: (c) => ({ en: `an internal business application of ${c} for its own staff. The app is published by its related company, ${HOUZS}`, ms: `aplikasi perniagaan dalaman ${c} untuk kakitangannya sendiri. Aplikasi ini diterbitkan oleh syarikat berkaitannya, ${HOUZS}` }),
+  hookka: { en: `an internal business application of ${HOOKKA} for its own staff and the staff of its related company ${HOOKKA_FACTORY}. The app is published by their related company, ${HOUZS}`, ms: `aplikasi perniagaan dalaman ${HOOKKA} untuk kakitangannya sendiri dan kakitangan syarikat berkaitannya ${HOOKKA_FACTORY}. Aplikasi ini diterbitkan oleh syarikat berkaitan mereka, ${HOUZS}` },
 }
 
 const APPS = {
   'hookka-worker': {
-    name: 'Hookka Worker', url: 'https://erp.hookka.com/worker', who: staffOf.other(HOOKKA), permission: ['camera and location', 'kamera dan lokasi'],
+    name: 'Hookka Worker', url: 'https://erp.hookka.com/worker', who: staffOf.hookka, permission: ['camera and location', 'kamera dan lokasi'],
     items: [
       { en: ['Account data', 'Your name, employee number and PIN, to sign you in.'], ms: ['Data akaun', 'Nama, nombor pekerja dan PIN anda, untuk log masuk.'] },
       { en: ['Work records', 'Attendance records, job cards, piece records and payslips.'], ms: ['Rekod kerja', 'Rekod kehadiran, kad kerja, rekod kerja borongan dan slip gaji.'] },
@@ -36,7 +38,7 @@ const APPS = {
     ai: { en: 'Company announcements may be translated by an AI service.', ms: 'Pengumuman syarikat mungkin diterjemahkan oleh perkhidmatan AI.' },
   },
   'hookka-erp': {
-    name: 'Hookka ERP', url: 'https://erp.hookka.com/m', who: staffOf.other(HOOKKA), permission: ['camera', 'kamera'],
+    name: 'Hookka ERP', url: 'https://erp.hookka.com/m', who: staffOf.hookka, permission: ['camera', 'kamera'],
     items: [
       account,
       { en: ['Work records', 'The orders, production, warehouse, delivery and supplier records you work on, including the contact details of customers and suppliers in them.'], ms: ['Rekod kerja', 'Rekod pesanan, pengeluaran, gudang, penghantaran dan pembekal yang anda uruskan, termasuk maklumat hubungan pelanggan dan pembekal di dalamnya.'] },
