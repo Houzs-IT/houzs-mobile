@@ -18,6 +18,8 @@ for (const app of ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "hou
   put(base + "www/shell.js", read("shared/shell.js"));
   if (located.includes(app)) put(base + "www/geolocation-shim.js", read("shared/geolocation-shim.js"));
   put(base + "android/app/src/main/java/com/houzscentury/shell/ShellPlugin.java", read("shared/ShellPlugin.java"));
+  put(base + "android/app/src/main/java/com/houzscentury/shell/AppLock.java", read("shared/AppLock.java"));
+  put(base + "android/app/src/main/res/xml/data_extraction_rules.xml", read("shared/data_extraction_rules.xml"));
   const delegate = base + "ios/App/App/AppDelegate.swift";
   const swift = read(delegate);
   put(delegate, swift.slice(0, swift.indexOf("class MainViewController")) + read("shared/AppDelegate.tail.swift"));

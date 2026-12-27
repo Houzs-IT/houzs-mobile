@@ -49,6 +49,8 @@
 	<string>Takes your clock-in selfie, delivery and service photos, and scans QR codes.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Records where you are when you clock in or out, arrive at a delivery stop or start a trip.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Opens the app with Face ID instead of typing your password.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

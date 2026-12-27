@@ -47,6 +47,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Scans QR codes and takes photos of quality issues, deliveries and supplier documents.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Opens the app with Face ID instead of typing your password.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

@@ -47,6 +47,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Takes photos that you attach to a customer conversation.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Opens the app with Face ID instead of typing your password.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
