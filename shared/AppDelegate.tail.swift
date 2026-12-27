@@ -81,9 +81,10 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
             self.title = title
             if let html = html {
                 self.paper?.removeFromSuperview()
-                let page = WKWebView(frame: CGRect(x: -5000, y: 0, width: 794, height: 1123))
-                // Kept off to the side of the screen while it loads.
-                self.bridge?.webView?.superview?.insertSubview(page, at: 0)
+                let shown = self.bridge?.webView
+                let page = WKWebView(frame: shown?.frame ?? CGRect(x: 0, y: 0, width: 794, height: 1123))
+                // Exactly under the visible page: a web view in no window, or off the screen, printed blank.
+                if let web = shown { web.superview?.insertSubview(page, belowSubview: web) }
                 Logger.shell.notice("SHELLPRINT html asked \(html.count, privacy: .public)")
                 self.paper = page
                 page.loadHTMLString(html, baseURL: self.bridge?.webView?.url)
