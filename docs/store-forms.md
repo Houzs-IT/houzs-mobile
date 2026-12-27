@@ -49,7 +49,7 @@ Sign-in: enter the employee number and 6-digit PIN.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages or questions are processed by an AI service (Anthropic), as the privacy policy says.
+The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. Company announcements may be translated by an AI service, Anthropic in the United States. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to that service.
 ```
 
 ### Hookka ERP
@@ -69,7 +69,7 @@ Sign-in: work email and password.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages or questions are processed by an AI service (Anthropic), as the privacy policy says.
+The camera prompt appears the first time a function needs it. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### Houzs ERP
@@ -90,7 +90,7 @@ Sign-in: office staff use email and password. Drivers and helpers tap "Driver or
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages or questions are processed by an AI service (Anthropic), as the privacy policy says.
+The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### The Conts ERP
@@ -111,7 +111,7 @@ Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID a
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages or questions are processed by an AI service (Anthropic), as the privacy policy says.
+The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### Houzs HR
@@ -131,7 +131,7 @@ Sign-in: email and password.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages or questions are processed by an AI service (Anthropic), as the privacy policy says.
+The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to an AI service, Anthropic in the United States.
 ```
 
 ### Connects
@@ -151,7 +151,7 @@ Sign-in: staff email and password. No code is asked for the review account.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages or questions are processed by an AI service (Anthropic), as the privacy policy says.
+The camera and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ## App access (Google)
@@ -208,6 +208,7 @@ For all six: data is collected; every item is linked to the user; none is used f
 | Audio Data | no | no | no | no | no | yes |
 | Emails or Text Messages | no | no | no | no | no | yes |
 | Precise Location | yes | no | yes | yes | yes | no |
+| Payment Info (bank account) | no | no | no | no | yes | no |
 | Other Financial Info | yes | yes | yes | yes | yes | yes |
 | Health | no | no | no | no | yes | no |
 | Sensitive Info (race, religion) | no | no | no | no | yes | no |
