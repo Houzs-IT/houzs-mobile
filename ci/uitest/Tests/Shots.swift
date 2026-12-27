@@ -39,12 +39,19 @@ final class Shots: XCTestCase {
         host("enroll")
         for _ in 0..<3 where unlock.exists {
             // A sheet asking for the passcode may be up; the cover's button asks again, now with a face.
-            for source in [app, board] where source.buttons["Cancel"].exists { source.buttons["Cancel"].tap(); wait(1) }
+            cancelSheet()
             if unlock.exists && unlock.isHittable { unlock.tap(); wait(2) }
             host("match")
             _ = unlock.waitForNonExistence(timeout: 8)
         }
         XCTAssertFalse(unlock.exists, "still locked")
+    }
+
+    private func cancelSheet() {
+        for source in [app, board] {
+            let cancel = source.buttons["Cancel"].firstMatch
+            if cancel.exists && cancel.isHittable { cancel.tap(); wait(1) }
+        }
     }
 
     private func turn(_ orientation: UIDeviceOrientation, _ name: String) {
@@ -96,8 +103,7 @@ final class Shots: XCTestCase {
         shot("lock-wrong-face")
         XCTAssertTrue(unlock.exists, "a wrong face unlocked")
         // The sheet after a wrong face offers Cancel; the cover's button asks again.
-        let cancel = board.buttons["Cancel"]
-        if cancel.waitForExistence(timeout: 3) { cancel.tap() }
+        cancelSheet()
         if unlock.waitForExistence(timeout: 5) { unlock.tap() }
         wait(2)
         host("match")
@@ -200,6 +206,10 @@ final class Shots: XCTestCase {
         for step in ["download", "window", "print", "frame"] {
             app.launch()
             passLock()
+            // Started by hand, so that no step runs behind the lock.
+            let run = app.webViews.buttons["Run step"]
+            XCTAssertTrue(run.waitForExistence(timeout: 20), "no Run step button")
+            run.tap()
             wait(15)
             shot("page-\(step)")
             app.terminate()

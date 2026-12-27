@@ -104,4 +104,12 @@ else
 fi
 
 rm -f "$SHOTS/.command"
+# A crash of the app leaves a report on the runner.
+for report in "$HOME"/Library/Logs/DiagnosticReports/App-*.ips; do
+  [ -f "$report" ] || continue
+  cp "$report" "$SHOTS/"
+  echo "== crash report: $(basename "$report")"
+  grep -m12 -E '"(type|signal|indicator|reasons|symbol)"' "$report"
+  failed="$failed crash"
+done
 [ -z "$failed" ] || { echo "::error::failed tests:$failed"; exit 1; }

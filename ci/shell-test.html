@@ -1,7 +1,8 @@
 <!DOCTYPE html><html><head><title>Shell test</title><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="font:20px sans-serif;padding:80px 20px"><h2 id="t"></h2><p id="r"></p>
+<body style="font:20px sans-serif;padding:80px 20px"><h2 id="t"></h2><button id="go" style="font:inherit;padding:10px 20px">Run step</button>
+<p id="r"></p>
 <script>
-  // Each launch runs the next step, because a simulator in CI cannot be tapped.
+  // Each launch offers the next step, run by the button once nothing covers the page.
   var say = function (s) { document.getElementById("r").textContent += s + " | "; };
   window.alert = function (m) { say("ALERT " + m); };
   window.onerror = function (m) { say("ERROR " + m); };
@@ -35,5 +36,5 @@
   localStorage.setItem("n", n + 1);
   var name = names[n % names.length];
   document.getElementById("t").textContent = "Step: " + name + (window.__shell ? "" : " (NO SHELL)");
-  setTimeout(steps[name], 1500);
+  document.getElementById("go").onclick = steps[name];
 </script></body></html>

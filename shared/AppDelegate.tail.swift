@@ -2,6 +2,7 @@ class MainViewController: CAPBridgeViewController {
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
     /// The web view starts below the clock, as on Android: not every page of every site leaves room for it.
+    /// The sides too: a closed iPhone Duo has its clock there, a phone held sideways its camera.
     override func viewDidLoad() {
         super.viewDidLoad()
         guard let web = bridge?.webView else { return }
@@ -12,8 +13,8 @@ class MainViewController: CAPBridgeViewController {
         web.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             web.topAnchor.constraint(equalTo: root.safeAreaLayoutGuide.topAnchor),
-            web.leadingAnchor.constraint(equalTo: root.leadingAnchor),
-            web.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+            web.leadingAnchor.constraint(equalTo: root.safeAreaLayoutGuide.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: root.safeAreaLayoutGuide.trailingAnchor),
             web.bottomAnchor.constraint(equalTo: root.bottomAnchor)
         ])
     }
@@ -21,9 +22,6 @@ class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         guard let webView = bridge?.webView else { return }
         webView.allowsBackForwardNavigationGestures = true
-        // Keeps the page clear of what sits beside it: the camera cut-out on a phone held sideways, the
-        // clock of a closed iPhone Duo. The page's own background still runs to the edges.
-        webView.scrollView.contentInsetAdjustmentBehavior = .always
         bridge?.registerPluginInstance(ShellPlugin())
         for name in ["shell", "geolocation-shim"] {
             guard let url = Bundle.main.url(forResource: name, withExtension: "js", subdirectory: "public"),
