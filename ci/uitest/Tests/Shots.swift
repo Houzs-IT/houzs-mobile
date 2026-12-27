@@ -36,6 +36,8 @@ final class Shots: XCTestCase {
         app.terminate()
         host("open")
         wait(3)
+        // Attaches the test tool to an app it did not start itself.
+        app.activate()
     }
 
     private var agree: XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'I agree'")).firstMatch }
