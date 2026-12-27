@@ -5,3 +5,4 @@ apps/*/android/build/
 apps/*/android/app/build/
 apps/*/android/capacitor-cordova-android-plugins/build/
 .DS_Store
+apps/*/ios/App/Pods/

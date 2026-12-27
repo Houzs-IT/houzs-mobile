@@ -1,0 +1,23 @@
+name: iOS build check
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "app folder (hookka-worker, hookka-erp, houzs-erp, conts-erp, houzs-hr, connects) or all"
+        default: "all"
+jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [hookka-worker, hookka-erp, houzs-erp, conts-erp, houzs-hr, connects]
+    steps:
+      - uses: actions/checkout@v4
+      - if: ${{ inputs.app == 'all' || inputs.app == matrix.app }}
+        run: |
+          cd "apps/${{ matrix.app }}/ios/App"
+          pod install
+          xcodebuild -workspace App.xcworkspace -scheme App \
+            -sdk iphonesimulator -configuration Release \
+            CODE_SIGNING_ALLOWED=NO build | tail -5
