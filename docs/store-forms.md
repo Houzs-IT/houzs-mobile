@@ -12,11 +12,10 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 ## Before submitting
 
 - A review account per app, with invented data only, that stays active for later reviews: no forced password change, no two-step sign-in. Its name and password go only into App Store Connect and Play Console, never into this file or the repository.
-- Houzs ERP: an office account linked to an employee record (for Punch In / Out) and a driver account with one trip in progress.
+- Houzs ERP: one email account, the one `setup-store-review-demo.mjs` makes (ERP repository, `docs/modules/store-review-lock.md`). It has no PIN. The script makes no employee record, and without an active one in the demo company Punch In / Out only says the account is not linked: add and link one first. The demo delivery is dated the day the script runs: the delivery screen lists it under Today that day, under History for the rest of that month, and not at all after that.
 - The Conts: an office account and a worker account (employee ID and PIN).
 - Hookka Worker: a worker with a finalised payslip, and a sample job card QR picture.
 - Hookka ERP: a rack QR picture (made on the Warehouse screen).
-- Houzs ERP: a goods-received note with an open rack line, and that rack's QR picture.
 - Houzs HR: a demo company with no office location, so clocking in works from anywhere.
 - Connects: a demo company with invented conversations and no WhatsApp number connected, so that nothing is sent. Check that the sign-in robot check passes inside the app on a phone outside Malaysia.
 - Try every line of each review note on a real iPhone, an iPad and an Android phone with the review account. None of the notes has been tried on a device yet.
@@ -37,7 +36,7 @@ The company creates and removes every account. There is no public sign-up. Nothi
 Hookka Worker and Hookka ERP are two apps for two different groups at the same company, and they use the same company system. Hookka Worker is the shop-floor app: factory workers sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
 
-Sign-in: enter the employee number and 6-digit PIN.
+Sign-in: enter the employee number and 6-digit PIN. A forgotten PIN is reset from "Forgot PIN?" with the employee number and the last 4 digits of the registered phone; review does not need this.
 
 - Selfie and location clock-in: Home > Clock in. The front camera opens for a selfie, then location is read. Both are needed. Being away from the factory does not stop the clock-in; it is marked for the office.
 - QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________ (scan with this button in the app; the phone's own camera opens a web browser instead).
@@ -47,7 +46,7 @@ Sign-in: enter the employee number and 6-digit PIN.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. Company announcements may be translated by an AI service, Anthropic in the United States. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to that service.
+The location prompt appears when the home screen first opens, and the camera prompt when Clock in is tapped (or Scan job card, if used first). The app has no ads and no tracking. Company announcements may be translated by an AI service, Anthropic in the United States. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to that service.
 ```
 
 ### Hookka ERP
@@ -78,13 +77,15 @@ The company creates and removes every account. There is no public sign-up. Nothi
 It is a separate app and system from our other apps: the retail business system of Houzs Century, with its own database and its own screens.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
 
-Sign-in: office staff use email and password. Drivers and helpers tap "Driver or helper? Sign in with staff code and PIN" (second account).
+Sign-in: email and password. One review account covers everything below; no second account or PIN is needed. (Drivers and helpers of the company normally sign in with a staff code and PIN.)
 
-- Selfie and location clock-in (on a phone): menu > Punch In / Out > take a selfie. The location is saved with the record when the phone gives it.
-- QR scan: Goods Received > open the sample note > on a line, choose the rack with Scan, and point at the attached rack QR: ______________
-- Trip location: sign in with the driver account and open the delivery screen. With a trip in progress it shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
-- Vehicle breakdown: when a driver reports a breakdown, the location is sent with the report.
-- Document download and print: Sales Orders > open an order > Print > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
+The review account is locked to a demo company with invented data. It can open the delivery run, Punch In / Out, one demo sales order, a demo service case and the calendar; other functions are closed to it.
+
+- Delivery run and trip location: round Menu button > Last Mile Delivery (Driver). The demo stop is under Today or History. A trip is in progress, so the screen asks for location, then shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
+- Selfie and location clock-in: round Menu button > Punch In / Out > Clock in (take a selfie). The location is saved with the record when the phone gives it.
+- Demo order: Orders > DEMO-SO-1.
+- Document download: on that order tap PDF > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
+- Service case: the Service tab. Calendar: the Calendar tab, "Demo Furniture Fair".
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -163,7 +164,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | --- | --- |
 | Hookka Worker | Staff only; accounts are made by the company. Enter the employee number and 6-digit PIN. No code is sent. Home: Clock in (selfie and location), Scan job card (sample QR picture supplied). Pay: payslip PDF. |
 | Hookka ERP | Staff only; accounts are made by the company. Sign in with email and password. No code is sent. More > Warehouse > Scan rack QR (sample QR picture supplied). |
-| Houzs ERP | Staff only. Office: email and password. Driver: tap "Driver or helper" and use staff code and PIN. No code is sent. Menu > Punch In / Out. Driver: the delivery screen shows trip location sharing. |
+| Houzs ERP | Staff only. One account: email and password. No code is sent. Menu: Last Mile Delivery (Driver) (trip location sharing) and Punch In / Out. Orders: DEMO-SO-1 > PDF. Tabs: Service, Calendar. |
 | The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (payslip PDF). |
 | Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
 | Connects | Staff only. Sign in with email and password. No code is sent. The demo conversations are invented and nothing is sent to real people. |
