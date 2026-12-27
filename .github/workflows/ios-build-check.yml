@@ -121,7 +121,7 @@ jobs:
     needs: [plan, compile]
     if: inputs.pictures && contains(fromJSON(needs.plan.outputs.apps), 'hookka-worker')
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         shell: bash
