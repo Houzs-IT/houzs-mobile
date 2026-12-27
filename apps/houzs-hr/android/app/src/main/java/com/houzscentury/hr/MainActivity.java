@@ -1,5 +1,44 @@
 package com.houzscentury.hr;
 
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
-public class MainActivity extends BridgeActivity {}
+public class MainActivity extends BridgeActivity {
+
+    /**
+     * Android 15 and later draw apps under the system bars and no longer shrink them for the
+     * keyboard. Capacitor's own margin option leaves out the keyboard, which then covers the
+     * field being typed in.
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        View web = getBridge().getWebView();
+        ((View) web.getParent()).setBackgroundColor(Color.rgb(0x16, 0x18, 0x1c));
+
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), web);
+        bars.setAppearanceLightStatusBars(false);
+        bars.setAppearanceLightNavigationBars(false);
+
+        ViewCompat.setOnApplyWindowInsetsListener(web, (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime()
+            );
+            ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            margins.setMargins(insets.left, insets.top, insets.right, insets.bottom);
+            view.setLayoutParams(margins);
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+}
