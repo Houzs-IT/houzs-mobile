@@ -1,0 +1,15 @@
+// Nothing in this repository deploys this Worker. The owner does, by hand; see README.md.
+// Until the secrets are set it refuses every call.
+{
+  "name": "houzs-push",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Traces would record the address of each request to Apple, which holds a phone's token.
+  "observability": { "enabled": true, "traces": { "enabled": false } },
+  "vars": { "DAILY_LIMIT": "5000" },
+  "durable_objects": { "bindings": [{ "name": "DAILY_COUNTER", "class_name": "DailyCounter" }] },
+  // REVERSAL: delete the Worker in the Cloudflare dashboard. The counter holds only a day and a number.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyCounter"] }]
+}

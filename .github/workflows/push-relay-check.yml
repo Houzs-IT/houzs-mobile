@@ -1,0 +1,21 @@
+name: Push relay tests
+on:
+  pull_request:
+    paths: ["push-relay/**", "apps.tsv", ".github/workflows/push-relay-check.yml"]
+  push:
+    branches: [main]
+    paths: ["push-relay/**", "apps.tsv", ".github/workflows/push-relay-check.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Stand-ins for Google and Apple; no keys, no network, nothing to install.
+      - run: npm test
+        working-directory: push-relay
