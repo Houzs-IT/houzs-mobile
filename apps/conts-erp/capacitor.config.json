@@ -2,5 +2,16 @@
   "appId": "com.theconts.erp",
   "appName": "The Conts ERP",
   "webDir": "www",
-  "server": { "url": "https://erp.theconts.com", "allowNavigation": ["erp.theconts.com"] }
+  "server": {
+    "url": "https://erp.theconts.com",
+    "allowNavigation": [
+      "erp.theconts.com"
+    ],
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto",
+    "includePlugins": []
+  }
 }

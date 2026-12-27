@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import WebKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -46,4 +47,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+/// WKWebView asks for location again on every launch, on top of the iOS
+/// permission. Routing navigator.geolocation through the native plugin leaves
+/// only the iOS permission, which is asked once and remembered.
+class MainViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        guard let webView = bridge?.webView else { return }
+        webView.allowsBackForwardNavigationGestures = true
+        guard let url = Bundle.main.url(forResource: "geolocation-shim", withExtension: "js", subdirectory: "public"),
+              let source = try? String(contentsOf: url, encoding: .utf8) else { return }
+        webView.configuration.userContentController.addUserScript(
+            WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
 }

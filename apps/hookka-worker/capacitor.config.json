@@ -4,9 +4,14 @@
   "webDir": "www",
   "server": {
     "url": "https://erp.hookka.com/worker",
-    "allowNavigation": ["erp.hookka.com"]
+    "allowNavigation": [
+      "erp.hookka.com"
+    ],
+    "errorPath": "index.html"
   },
   "android": {
-    "allowMixedContent": false
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto",
+    "includePlugins": []
   }
 }

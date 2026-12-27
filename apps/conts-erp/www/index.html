@@ -1,1 +1,30 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Conts ERP</title></head><body><p style="font-family:sans-serif;text-align:center;margin-top:40vh">Loading…</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Conts ERP</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: -apple-system, Roboto, sans-serif; background: #16181c; color: #fff; text-align: center; }
+  main { padding: 24px; max-width: 320px; }
+  h1 { font-size: 22px; }
+  p { color: #b8bcc4; line-height: 1.5; }
+  a { display: block; margin-top: 24px; padding: 16px; border-radius: 12px; background: #fff; color: #16181c; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Conts ERP</h1>
+  <p>Cannot reach the server. Check your Wi-Fi or mobile data, then try again.</p>
+  <p>连不上网络。请检查 Wi-Fi 或手机网络，再试一次。</p>
+  <a href="https://erp.theconts.com">Try again / 再试一次</a>
+</main>
+<script>
+  // iOS also opens this page when a page load is merely cancelled, so go back as soon as the server answers.
+  function check() {
+    fetch("https://erp.theconts.com", { mode: "no-cors", cache: "no-store" }).then(function () { location.replace("https://erp.theconts.com"); }, function () { setTimeout(check, 5000); });
+  }
+  check();
+</script>
+</body>
+</html>

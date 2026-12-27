@@ -2,5 +2,16 @@
   "appId": "com.houzscentury.connect",
   "appName": "Connects",
   "webDir": "www",
-  "server": { "url": "https://chat.houzscentury.com", "allowNavigation": ["chat.houzscentury.com"] }
+  "server": {
+    "url": "https://chat.houzscentury.com",
+    "allowNavigation": [
+      "chat.houzscentury.com"
+    ],
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto",
+    "includePlugins": []
+  }
 }

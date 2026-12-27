@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Houzs ERP</string>
+	<string>Houzs ERP</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,9 +46,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Used to take attendance selfies and job photos inside the app.</string>
+	<string>Takes your clock-in selfie, delivery and service photos, and scans QR codes.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used for work tasks that need your location, such as delivery check-in.</string>
+	<string>Records where you are when you clock in or out, arrive at a delivery stop or start a trip.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

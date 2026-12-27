@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Hookka ERP</string>
+	<string>Hookka ERP</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,9 +46,7 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Used to take attendance selfies and job photos inside the app.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used for work tasks that need your location, such as delivery check-in.</string>
+	<string>Scans QR codes and takes photos of quality issues, deliveries and supplier documents.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

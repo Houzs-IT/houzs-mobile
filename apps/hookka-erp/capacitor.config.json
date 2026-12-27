@@ -2,5 +2,16 @@
   "appId": "com.hookka.erp",
   "appName": "Hookka ERP",
   "webDir": "www",
-  "server": { "url": "https://erp.hookka.com", "allowNavigation": ["erp.hookka.com"] }
+  "server": {
+    "url": "https://erp.hookka.com/m",
+    "allowNavigation": [
+      "erp.hookka.com"
+    ],
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto",
+    "includePlugins": []
+  }
 }

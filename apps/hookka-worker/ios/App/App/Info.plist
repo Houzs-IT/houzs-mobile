@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Hookka Worker</string>
+	<string>Hookka Worker</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -46,9 +46,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Used to take attendance selfies and job photos inside the app.</string>
+	<string>Takes your clock-in selfie and scans job card QR codes.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used for work tasks that need your location, such as delivery check-in.</string>
+	<string>Records where you are when you clock in or out, to confirm you are at the factory.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

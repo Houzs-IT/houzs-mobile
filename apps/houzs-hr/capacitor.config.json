@@ -2,5 +2,16 @@
   "appId": "com.houzscentury.hr",
   "appName": "Houzs HR",
   "webDir": "www",
-  "server": { "url": "https://hrms.houzscentury.com", "allowNavigation": ["hrms.houzscentury.com"] }
+  "server": {
+    "url": "https://hrms.houzscentury.com",
+    "allowNavigation": [
+      "hrms.houzscentury.com"
+    ],
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto",
+    "includePlugins": []
+  }
 }
