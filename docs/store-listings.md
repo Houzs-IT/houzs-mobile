@@ -135,7 +135,7 @@ Office staff sign in with their work email to work on:
 - cleaning and maintenance jobs, with photos
 - owner statements and expenses
 
-Cleaners and technicians sign in with their employee ID and PIN to see their jobs, clock in with a selfie, and save their payslip as a PDF.
+Field staff (cleaners, technicians and renovation workers) sign in with their employee ID and PIN to clock in with a selfie and save their payslip as a PDF. Cleaners and technicians also see their jobs.
 
 You can lock the app with your phone's own fingerprint, face or passcode.
 ```

@@ -6,9 +6,8 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 
 ## Fix or decide before submitting
 
-1. Photo and video pickers: Houzs ERP, Hookka ERP and The Conts ERP let staff record a video from a file button, and their Info.plist has no microphone purpose string. Record a video on a real iPhone in each before submitting; if the app closes, add the string and declare audio.
-2. The ERP systems hold employee identity card or passport numbers in their HR screens. The tables declare that only for Houzs HR. Decide whether to declare "Other Data Types" (Apple) and "Personal info: other info" (Google) for the ERPs too.
-3. Hookka and The Conts apps: sign and date the authorisation letters and attach them (see Refusals, 5.2.1).
+1. Video recording: Houzs ERP, Hookka ERP and The Conts ERP let staff record a video from a file button. Their Info.plist now has a microphone purpose string and the tables declare audio. Record a video in each of the three on a real iPhone before submitting; this has not been tried on a device.
+2. Hookka and The Conts apps: sign and date the authorisation letters and attach them (see Refusals, 5.2.1).
 
 ## Before submitting
 
@@ -68,7 +67,7 @@ Sign-in: work email and password.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera prompt appears the first time a function needs it. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+The camera and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### Houzs ERP
@@ -89,13 +88,13 @@ Sign-in: office staff use email and password. Drivers and helpers tap "Driver or
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### The Conts ERP
 
 ```text
-Used by staff of The Conts Sdn Bhd, which manages short-stay rental units: office staff, cleaners and technicians. Published by its related company, Houzs Century Sdn. Bhd., with its permission (letter attached).
+Used by staff of The Conts Sdn Bhd, which manages short-stay rental units: office staff and field staff (cleaners, technicians and renovation workers). Published by its related company, Houzs Century Sdn. Bhd., with its permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and its own users.
 Anyone can find and download the app, but using it needs an account that the company gives to its staff.
@@ -110,7 +109,7 @@ Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID a
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera and location prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### Houzs HR
@@ -180,7 +179,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | Shared location | Yes for Hookka Worker, Houzs ERP, The Conts ERP, Houzs HR (the company sees clock-in or trip location); No for Hookka ERP and Connects |
 | Advertising | No |
 | Profanity or crude humour; horror or fear; alcohol, tobacco or drugs; dating | None |
-| Medical or treatment information; health or wellness topics | None (Houzs HR only stores leave documents) |
+| Medical or treatment information; health or wellness topics | None (Houzs HR and Houzs ERP only store leave and claim documents) |
 | Mature or suggestive themes; sexual content or nudity | None |
 | Violence of any kind; guns or other weapons | None |
 | Gambling; simulated gambling; contests; loot boxes | None / No |
@@ -201,20 +200,20 @@ Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-s
 | --- | --- | --- | --- | --- | --- | --- |
 | Name | yes | yes | yes | yes | yes | yes |
 | Email Address | no | yes | yes | yes | yes | yes |
-| Phone Number | no | yes | yes | yes | yes | yes |
-| Physical Address | no | yes | yes | yes | yes | no |
+| Phone Number | yes | yes | yes | yes | yes | yes |
+| Physical Address | no | yes | yes | yes | yes | yes |
 | User ID (employee number, staff code) | yes | no | yes | yes | no | no |
 | Contacts | no | no | no | no | no | no |
 | Photos or Videos | yes | yes | yes | yes | yes | yes |
-| Audio Data | no | no | no | no | no | yes |
+| Audio Data | no | yes | yes | yes | no | yes |
 | Emails or Text Messages | no | yes | yes | yes | no | yes |
 | Precise Location | yes | no | yes | yes | yes | no |
 | Payment Info (bank account) | yes | yes | yes | yes | yes | no |
 | Other Financial Info | yes | yes | yes | yes | yes | yes |
-| Health | no | no | no | no | yes | no |
+| Health | no | no | yes | no | yes | no |
 | Sensitive Info (race, religion) | no | no | no | no | yes | no |
 | Other User Content | no | yes | yes | yes | yes | yes |
-| Other Data Types (identity card or passport number, date of birth and the like) | no | no | no | no | yes | no |
+| Other Data Types (identity card or passport number, date of birth and the like) | no | yes | yes | yes | yes | no |
 | Crash Data | yes | yes | yes | yes | yes | yes |
 | Performance Data | yes | yes | yes | yes | yes | yes |
 
@@ -227,19 +226,19 @@ For all six: data is collected; it is encrypted in transit; none is "shared" (ho
 | Personal info: name | yes | yes | yes | yes | yes | yes |
 | Personal info: email address | no | yes | yes | yes | yes | yes |
 | Personal info: user IDs (employee number, staff code) | yes | no | yes | yes | no | no |
-| Personal info: address | no | yes | yes | yes | yes | no |
-| Personal info: phone number | no | yes | yes | yes | yes | yes |
+| Personal info: address | no | yes | yes | yes | yes | yes |
+| Personal info: phone number | yes | yes | yes | yes | yes | yes |
 | Personal info: race and ethnicity; religious beliefs | no | no | no | no | yes | no |
-| Personal info: other info (identity card, date of birth, family) | no | no | no | no | yes | no |
+| Personal info: other info (identity card, date of birth, family) | no | yes | yes | yes | yes | no |
 | Financial info: user payment info (bank account) | yes | yes | yes | yes | yes | no |
 | Financial info: other financial info (payslips, business records, payment slips) | yes | yes | yes | yes | yes | yes |
-| Health and fitness: health info (medical certificates and claims) | no | no | no | no | yes | no |
+| Health and fitness: health info (medical certificates and claims) | no | no | yes | no | yes | no |
 | Location: approximate and precise | yes | no | yes | yes | yes | no |
 | Messages: emails | no | yes | yes | yes | no | no |
 | Messages: other in-app messages | no | no | no | no | no | yes |
 | Photos and videos: photos | yes | yes | yes | yes | yes | yes |
 | Photos and videos: videos | no | yes | yes | yes | no | yes |
-| Audio files: voice or sound recordings | no | no | no | no | no | yes |
+| Audio files: voice or sound recordings | no | yes | yes | yes | no | yes |
 | Files and docs | no | yes | yes | yes | yes | yes |
 | Contacts | no | no | no | no | no | no |
 | App activity: other user-generated content | no | yes | yes | yes | yes | yes |
@@ -249,7 +248,7 @@ Required or optional: name, sign-in data and diagnostics are required; files, ph
 
 Account creation: the company creates the accounts; an invited person only chooses a password. Answer the data deletion questions and give the `#delete` link of the app's privacy page.
 
-Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Houzs HR only stores leave documents).
+Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Houzs HR and Houzs ERP only store leave and claim documents).
 
 ## Google Play: financial features
 
@@ -299,7 +298,7 @@ If the letter is not accepted, that company opens its own developer account.
 **Apple 5.1.1(v), if raised (account deletion)**
 > Users cannot create accounts in the app: the company creates each one for its employee and removes it. An employee can ask for removal inside the app at any time: WHERE > "Request account removal", which sends the request to TEAM. The privacy policy also gives it@houzscentury.com. The review account shows the item.
 
-WHERE and TEAM: Hookka Worker: Me screen, IT. Hookka ERP: Change password screen, IT. Houzs ERP: your profile, IT. The Conts ERP: My account (field staff: Me), IT. Houzs HR: Settings, HR. Connects: your profile, IT. Do not press the send button with a review account on a live system. Send this reply only once that system's release with the item is live.
+WHERE and TEAM: Hookka Worker: Me screen, IT. Hookka ERP: Change password screen, IT. Houzs ERP: your profile, IT. The Conts ERP: My account (field staff: tap the Settings gear, then My account), IT. Houzs HR: Settings, HR. Connects: your profile, IT. Do not press the send button with a review account on a live system. Send this reply only once that system's release with the item is live.
 
 **Google: web view or "webview spam"**
 > APP is our own company's system, shown by the company that operates it (or with the written permission of its related company, attached). It is not for affiliate traffic. It adds app lock, printing, file viewing and an offline page, and uses the camera, location or microphone where the work needs it.
