@@ -1,0 +1,220 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "APPLE_TEAM_ID.com.houzscentury.erp"
+        ],
+        "components": [
+          {
+            "/": "/"
+          },
+          {
+            "/": "/reset"
+          },
+          {
+            "/": "/reset/*"
+          },
+          {
+            "/": "/invite"
+          },
+          {
+            "/": "/invite/*"
+          },
+          {
+            "/": "/agents"
+          },
+          {
+            "/": "/agents/*"
+          },
+          {
+            "/": "/ai-connector"
+          },
+          {
+            "/": "/ai-connector/*"
+          },
+          {
+            "/": "/ai-usage"
+          },
+          {
+            "/": "/ai-usage/*"
+          },
+          {
+            "/": "/announcements"
+          },
+          {
+            "/": "/announcements/*"
+          },
+          {
+            "/": "/assistant"
+          },
+          {
+            "/": "/assistant/*"
+          },
+          {
+            "/": "/assr"
+          },
+          {
+            "/": "/assr/*"
+          },
+          {
+            "/": "/autocount-sync"
+          },
+          {
+            "/": "/autocount-sync/*"
+          },
+          {
+            "/": "/change-log"
+          },
+          {
+            "/": "/change-log/*"
+          },
+          {
+            "/": "/fair-report-fill"
+          },
+          {
+            "/": "/fair-report-fill/*"
+          },
+          {
+            "/": "/fleet-health"
+          },
+          {
+            "/": "/fleet-health/*"
+          },
+          {
+            "/": "/hr"
+          },
+          {
+            "/": "/hr/*"
+          },
+          {
+            "/": "/it-support"
+          },
+          {
+            "/": "/it-support/*"
+          },
+          {
+            "/": "/mail-center"
+          },
+          {
+            "/": "/mail-center/*"
+          },
+          {
+            "/": "/meetings"
+          },
+          {
+            "/": "/meetings/*"
+          },
+          {
+            "/": "/my-cases"
+          },
+          {
+            "/": "/my-cases/*"
+          },
+          {
+            "/": "/my-requests"
+          },
+          {
+            "/": "/my-requests/*"
+          },
+          {
+            "/": "/notifications"
+          },
+          {
+            "/": "/notifications/*"
+          },
+          {
+            "/": "/ocr"
+          },
+          {
+            "/": "/ocr/*"
+          },
+          {
+            "/": "/overview"
+          },
+          {
+            "/": "/overview/*"
+          },
+          {
+            "/": "/pos-admin"
+          },
+          {
+            "/": "/pos-admin/*"
+          },
+          {
+            "/": "/profile"
+          },
+          {
+            "/": "/profile/*"
+          },
+          {
+            "/": "/projects"
+          },
+          {
+            "/": "/projects/*"
+          },
+          {
+            "/": "/reports"
+          },
+          {
+            "/": "/reports/*"
+          },
+          {
+            "/": "/roles"
+          },
+          {
+            "/": "/roles/*"
+          },
+          {
+            "/": "/sales"
+          },
+          {
+            "/": "/sales/*"
+          },
+          {
+            "/": "/schedule-reconcile"
+          },
+          {
+            "/": "/schedule-reconcile/*"
+          },
+          {
+            "/": "/scm"
+          },
+          {
+            "/": "/scm/*"
+          },
+          {
+            "/": "/settings"
+          },
+          {
+            "/": "/settings/*"
+          },
+          {
+            "/": "/setup-invoice"
+          },
+          {
+            "/": "/setup-invoice/*"
+          },
+          {
+            "/": "/system-health"
+          },
+          {
+            "/": "/system-health/*"
+          },
+          {
+            "/": "/team"
+          },
+          {
+            "/": "/team/*"
+          },
+          {
+            "/": "/venture-portal-feed"
+          },
+          {
+            "/": "/venture-portal-feed/*"
+          }
+        ]
+      }
+    ]
+  }
+}

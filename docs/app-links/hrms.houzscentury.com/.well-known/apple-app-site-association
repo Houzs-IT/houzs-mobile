@@ -1,0 +1,232 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "APPLE_TEAM_ID.com.houzscentury.hr"
+        ],
+        "components": [
+          {
+            "/": "/"
+          },
+          {
+            "/": "/myhouzs"
+          },
+          {
+            "/": "/myhouzs/*"
+          },
+          {
+            "/": "/ess"
+          },
+          {
+            "/": "/ess/*"
+          },
+          {
+            "/": "/clock"
+          },
+          {
+            "/": "/clock/*"
+          },
+          {
+            "/": "/login"
+          },
+          {
+            "/": "/login/*"
+          },
+          {
+            "/": "/accept-invite"
+          },
+          {
+            "/": "/accept-invite/*"
+          },
+          {
+            "/": "/account"
+          },
+          {
+            "/": "/account/*"
+          },
+          {
+            "/": "/ai-connector"
+          },
+          {
+            "/": "/ai-connector/*"
+          },
+          {
+            "/": "/announcements"
+          },
+          {
+            "/": "/announcements/*"
+          },
+          {
+            "/": "/approvals"
+          },
+          {
+            "/": "/approvals/*"
+          },
+          {
+            "/": "/assets"
+          },
+          {
+            "/": "/assets/*"
+          },
+          {
+            "/": "/attendance"
+          },
+          {
+            "/": "/attendance/*"
+          },
+          {
+            "/": "/audit"
+          },
+          {
+            "/": "/audit/*"
+          },
+          {
+            "/": "/claims"
+          },
+          {
+            "/": "/claims/*"
+          },
+          {
+            "/": "/companies"
+          },
+          {
+            "/": "/companies/*"
+          },
+          {
+            "/": "/documents"
+          },
+          {
+            "/": "/documents/*"
+          },
+          {
+            "/": "/employees"
+          },
+          {
+            "/": "/employees/*"
+          },
+          {
+            "/": "/holidays"
+          },
+          {
+            "/": "/holidays/*"
+          },
+          {
+            "/": "/hr-mail"
+          },
+          {
+            "/": "/hr-mail/*"
+          },
+          {
+            "/": "/job-grades"
+          },
+          {
+            "/": "/job-grades/*"
+          },
+          {
+            "/": "/leave"
+          },
+          {
+            "/": "/leave/*"
+          },
+          {
+            "/": "/meetings"
+          },
+          {
+            "/": "/meetings/*"
+          },
+          {
+            "/": "/offboarding"
+          },
+          {
+            "/": "/offboarding/*"
+          },
+          {
+            "/": "/offices"
+          },
+          {
+            "/": "/offices/*"
+          },
+          {
+            "/": "/onboarding"
+          },
+          {
+            "/": "/onboarding/*"
+          },
+          {
+            "/": "/org-chart"
+          },
+          {
+            "/": "/org-chart/*"
+          },
+          {
+            "/": "/organization"
+          },
+          {
+            "/": "/organization/*"
+          },
+          {
+            "/": "/overtime"
+          },
+          {
+            "/": "/overtime/*"
+          },
+          {
+            "/": "/payroll-runs"
+          },
+          {
+            "/": "/payroll-runs/*"
+          },
+          {
+            "/": "/performance"
+          },
+          {
+            "/": "/performance/*"
+          },
+          {
+            "/": "/recruitment"
+          },
+          {
+            "/": "/recruitment/*"
+          },
+          {
+            "/": "/reminders"
+          },
+          {
+            "/": "/reminders/*"
+          },
+          {
+            "/": "/shifts"
+          },
+          {
+            "/": "/shifts/*"
+          },
+          {
+            "/": "/staff-updates"
+          },
+          {
+            "/": "/staff-updates/*"
+          },
+          {
+            "/": "/timesheets"
+          },
+          {
+            "/": "/timesheets/*"
+          },
+          {
+            "/": "/training"
+          },
+          {
+            "/": "/training/*"
+          },
+          {
+            "/": "/users"
+          },
+          {
+            "/": "/users/*"
+          }
+        ]
+      }
+    ]
+  }
+}

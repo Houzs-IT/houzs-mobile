@@ -4,6 +4,7 @@
 (function () {
   if (window.top !== window || window.__shell) return;
   var APP = {"version":1,"host":"erp.hookka.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/hookka-worker.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details and work records; the camera, for your clock-in selfie and to scan job card QR codes; and your location when you clock in or out. The app does not read your location when it is closed or in the background.","ai":"Company announcements may be translated by an AI service, Anthropic in the United States. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to that service."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk dan rekod kerja anda; kamera, untuk swafoto daftar masuk dan mengimbas kod QR kad kerja; serta lokasi anda semasa daftar masuk atau keluar kerja. Aplikasi tidak membaca lokasi anda apabila ia ditutup atau berjalan di latar belakang.","ai":"Pengumuman syarikat mungkin diterjemahkan oleh perkhidmatan AI, Anthropic di Amerika Syarikat. Apabila kakitangan yang diberi kuasa bertanya kepada pembantu AI tentang rekod syarikat, rekod yang diperlukan untuk menjawab dihantar kepada perkhidmatan itu."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料和工作记录；相机（打卡自拍和扫描工卡二维码）；以及上下班打卡时的位置。应用关闭或在后台时不会读取您的位置。","ai":"公司公告可能由美国的 AI 服务 Anthropic 翻译。当获授权的员工向 AI 助手询问公司记录时，回答所需的记录会发送给该服务。"}]}; // shared/sync.mjs puts this app's notice here.
+  var UPDATE = {"app":"hookka-worker","package":"com.hookka.worker","host":"erp.hookka.com"}; // ...and here which app this is, for the update notice.
 
   // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
   var media = window.matchMedia;
@@ -198,6 +199,63 @@
     }, 0);
   }
   consent();
+
+  // A newer version in the store: a small bar with the store's link, which can be closed. The page is
+  // never covered or blocked, and whatever goes wrong on the way, nothing is shown.
+  function newer(a, b) {
+    var x = a.split("."), y = b.split(".");
+    for (var i = 0; i < 4; i++) {
+      var d = Number(x[i] || 0) - Number(y[i] || 0);
+      if (d) return d > 0;
+    }
+    return false;
+  }
+  function notice(answer) {
+    var VERSION = /^\d{1,6}(\.\d{1,6}){0,3}$/;
+    var platform = window.Capacitor.getPlatform();
+    var entry = JSON.parse(answer.file)[UPDATE.app][platform];
+    var latest = entry && entry.version;
+    if (typeof latest !== "string" || !VERSION.test(latest) || !VERSION.test(answer.current) || !newer(latest, answer.current)) return;
+    // The link is only ever the store's: Android's is made here, the iPhone one has to be Apple's.
+    var store = platform === "android" ? "https://play.google.com/store/apps/details?id=" + UPDATE.package : entry.url;
+    if (platform !== "android" && !(typeof store === "string" && /^https:\/\/apps\.apple\.com\/[\w\/.?=&%-]+$/.test(store))) return;
+    var KEY = "shellUpdateClosed";
+    try { if (localStorage.getItem(KEY) === latest) return; } catch (e) {}
+    var host = document.createElement("shell-update");
+    host.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:2147483646;display:block";
+    var root = host.attachShadow({ mode: "open" });
+    function add(parent, tag, text, attrs) {
+      var n = document.createElement(tag);
+      if (text) n.textContent = text;
+      for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+      parent.appendChild(n);
+      return n;
+    }
+    add(root, "style", ".bar{display:flex;align-items:center;gap:10px;max-width:480px;margin:0 auto;padding:6px 6px 6px 12px;border-radius:10px;background:#16181c;color:#fff;font:14px/1.35 sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)}" +
+      "span{flex:1}a{padding:10px 8px;color:#93c5fd;font-weight:600;text-align:center}" +
+      "button{min-width:40px;min-height:40px;border:0;border-radius:8px;background:#2c3038;color:#fff;font:18px sans-serif}");
+    var bar = add(root, "div", "", { "class": "bar", role: "status" });
+    add(bar, "span", "Please update this app / Sila kemas kini aplikasi / 请更新应用");
+    // A host the app may not load, so the phone opens the store.
+    add(bar, "a", "Update / 更新", { href: store });
+    add(bar, "button", "\u00d7", { type: "button", "aria-label": "Close / Tutup / 关闭" }).addEventListener("click", function () {
+      host.remove();
+      try { localStorage.setItem(KEY, latest); } catch (e) {}
+    });
+    document.documentElement.appendChild(host);
+  }
+  function update() {
+    if (!UPDATE || location.protocol !== "https:" || location.hostname !== UPDATE.host) return;
+    // A moment later than the notice above: on Android the bridge is not there yet.
+    setTimeout(function () {
+      try {
+        plugin("Shell").update().then(function (answer) {
+          try { notice(answer); } catch (e) {}
+        }, function () {});
+      } catch (e) {}
+    }, 0);
+  }
+  update();
 
   // With only an approximate location a clock-in can look far from the work place. The phone
   // answers yes once per launch.

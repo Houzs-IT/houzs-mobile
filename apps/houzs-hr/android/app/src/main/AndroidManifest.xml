@@ -22,6 +22,87 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- links:begin (written by shared/sync.mjs) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="hrms.houzscentury.com" />
+                <data android:path="/" />
+                <data android:path="/myhouzs" />
+                <data android:pathPrefix="/myhouzs/" />
+                <data android:path="/ess" />
+                <data android:pathPrefix="/ess/" />
+                <data android:path="/clock" />
+                <data android:pathPrefix="/clock/" />
+                <data android:path="/login" />
+                <data android:pathPrefix="/login/" />
+                <data android:path="/accept-invite" />
+                <data android:pathPrefix="/accept-invite/" />
+                <data android:path="/account" />
+                <data android:pathPrefix="/account/" />
+                <data android:path="/ai-connector" />
+                <data android:pathPrefix="/ai-connector/" />
+                <data android:path="/announcements" />
+                <data android:pathPrefix="/announcements/" />
+                <data android:path="/approvals" />
+                <data android:pathPrefix="/approvals/" />
+                <data android:path="/assets" />
+                <data android:pathPrefix="/assets/" />
+                <data android:path="/attendance" />
+                <data android:pathPrefix="/attendance/" />
+                <data android:path="/audit" />
+                <data android:pathPrefix="/audit/" />
+                <data android:path="/claims" />
+                <data android:pathPrefix="/claims/" />
+                <data android:path="/companies" />
+                <data android:pathPrefix="/companies/" />
+                <data android:path="/documents" />
+                <data android:pathPrefix="/documents/" />
+                <data android:path="/employees" />
+                <data android:pathPrefix="/employees/" />
+                <data android:path="/holidays" />
+                <data android:pathPrefix="/holidays/" />
+                <data android:path="/hr-mail" />
+                <data android:pathPrefix="/hr-mail/" />
+                <data android:path="/job-grades" />
+                <data android:pathPrefix="/job-grades/" />
+                <data android:path="/leave" />
+                <data android:pathPrefix="/leave/" />
+                <data android:path="/meetings" />
+                <data android:pathPrefix="/meetings/" />
+                <data android:path="/offboarding" />
+                <data android:pathPrefix="/offboarding/" />
+                <data android:path="/offices" />
+                <data android:pathPrefix="/offices/" />
+                <data android:path="/onboarding" />
+                <data android:pathPrefix="/onboarding/" />
+                <data android:path="/org-chart" />
+                <data android:pathPrefix="/org-chart/" />
+                <data android:path="/organization" />
+                <data android:pathPrefix="/organization/" />
+                <data android:path="/overtime" />
+                <data android:pathPrefix="/overtime/" />
+                <data android:path="/payroll-runs" />
+                <data android:pathPrefix="/payroll-runs/" />
+                <data android:path="/performance" />
+                <data android:pathPrefix="/performance/" />
+                <data android:path="/recruitment" />
+                <data android:pathPrefix="/recruitment/" />
+                <data android:path="/reminders" />
+                <data android:pathPrefix="/reminders/" />
+                <data android:path="/shifts" />
+                <data android:pathPrefix="/shifts/" />
+                <data android:path="/staff-updates" />
+                <data android:pathPrefix="/staff-updates/" />
+                <data android:path="/timesheets" />
+                <data android:pathPrefix="/timesheets/" />
+                <data android:path="/training" />
+                <data android:pathPrefix="/training/" />
+                <data android:path="/users" />
+                <data android:pathPrefix="/users/" />
+            </intent-filter>
+            <!-- links:end -->
         </activity>
 
         <provider

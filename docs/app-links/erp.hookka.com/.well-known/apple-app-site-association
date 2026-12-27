@@ -1,0 +1,341 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "APPLE_TEAM_ID.com.hookka.worker"
+        ],
+        "components": [
+          {
+            "/": "/worker"
+          },
+          {
+            "/": "/worker/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "APPLE_TEAM_ID.com.hookka.erp"
+        ],
+        "components": [
+          {
+            "/": "/"
+          },
+          {
+            "/": "/m"
+          },
+          {
+            "/": "/m/*"
+          },
+          {
+            "/": "/login"
+          },
+          {
+            "/": "/login/*"
+          },
+          {
+            "/": "/forgot-password"
+          },
+          {
+            "/": "/forgot-password/*"
+          },
+          {
+            "/": "/reset-password"
+          },
+          {
+            "/": "/reset-password/*"
+          },
+          {
+            "/": "/change-password"
+          },
+          {
+            "/": "/change-password/*"
+          },
+          {
+            "/": "/invite"
+          },
+          {
+            "/": "/invite/*"
+          },
+          {
+            "/": "/setup-2fa"
+          },
+          {
+            "/": "/setup-2fa/*"
+          },
+          {
+            "/": "/accounting"
+          },
+          {
+            "/": "/accounting/*"
+          },
+          {
+            "/": "/admin"
+          },
+          {
+            "/": "/admin/*"
+          },
+          {
+            "/": "/agents"
+          },
+          {
+            "/": "/agents/*"
+          },
+          {
+            "/": "/analytics"
+          },
+          {
+            "/": "/analytics/*"
+          },
+          {
+            "/": "/announcements"
+          },
+          {
+            "/": "/announcements/*"
+          },
+          {
+            "/": "/board-report"
+          },
+          {
+            "/": "/board-report/*"
+          },
+          {
+            "/": "/bom"
+          },
+          {
+            "/": "/bom/*"
+          },
+          {
+            "/": "/cnc-templates"
+          },
+          {
+            "/": "/cnc-templates/*"
+          },
+          {
+            "/": "/consignment"
+          },
+          {
+            "/": "/consignment/*"
+          },
+          {
+            "/": "/customers"
+          },
+          {
+            "/": "/customers/*"
+          },
+          {
+            "/": "/daily-report"
+          },
+          {
+            "/": "/daily-report/*"
+          },
+          {
+            "/": "/dashboard"
+          },
+          {
+            "/": "/dashboard/*"
+          },
+          {
+            "/": "/dashboard-b"
+          },
+          {
+            "/": "/dashboard-b/*"
+          },
+          {
+            "/": "/dashboard-experimental"
+          },
+          {
+            "/": "/dashboard-experimental/*"
+          },
+          {
+            "/": "/delivery"
+          },
+          {
+            "/": "/delivery/*"
+          },
+          {
+            "/": "/delivery-returns"
+          },
+          {
+            "/": "/delivery-returns/*"
+          },
+          {
+            "/": "/delivery-test"
+          },
+          {
+            "/": "/delivery-test/*"
+          },
+          {
+            "/": "/employees"
+          },
+          {
+            "/": "/employees/*"
+          },
+          {
+            "/": "/finance-dashboard"
+          },
+          {
+            "/": "/finance-dashboard/*"
+          },
+          {
+            "/": "/forecast"
+          },
+          {
+            "/": "/forecast/*"
+          },
+          {
+            "/": "/inventory"
+          },
+          {
+            "/": "/inventory/*"
+          },
+          {
+            "/": "/invoices"
+          },
+          {
+            "/": "/invoices/*"
+          },
+          {
+            "/": "/it-support"
+          },
+          {
+            "/": "/it-support/*"
+          },
+          {
+            "/": "/kpi"
+          },
+          {
+            "/": "/kpi/*"
+          },
+          {
+            "/": "/leads"
+          },
+          {
+            "/": "/leads/*"
+          },
+          {
+            "/": "/mail-center"
+          },
+          {
+            "/": "/mail-center/*"
+          },
+          {
+            "/": "/maintenance"
+          },
+          {
+            "/": "/maintenance/*"
+          },
+          {
+            "/": "/meetings"
+          },
+          {
+            "/": "/meetings/*"
+          },
+          {
+            "/": "/notifications"
+          },
+          {
+            "/": "/notifications/*"
+          },
+          {
+            "/": "/planning"
+          },
+          {
+            "/": "/planning/*"
+          },
+          {
+            "/": "/procurement"
+          },
+          {
+            "/": "/procurement/*"
+          },
+          {
+            "/": "/production"
+          },
+          {
+            "/": "/production/*"
+          },
+          {
+            "/": "/production-test"
+          },
+          {
+            "/": "/production-test/*"
+          },
+          {
+            "/": "/products"
+          },
+          {
+            "/": "/products/*"
+          },
+          {
+            "/": "/purchase-returns"
+          },
+          {
+            "/": "/purchase-returns/*"
+          },
+          {
+            "/": "/quality"
+          },
+          {
+            "/": "/quality/*"
+          },
+          {
+            "/": "/rd"
+          },
+          {
+            "/": "/rd/*"
+          },
+          {
+            "/": "/reports"
+          },
+          {
+            "/": "/reports/*"
+          },
+          {
+            "/": "/sales"
+          },
+          {
+            "/": "/sales/*"
+          },
+          {
+            "/": "/service-cases"
+          },
+          {
+            "/": "/service-cases/*"
+          },
+          {
+            "/": "/service-order"
+          },
+          {
+            "/": "/service-order/*"
+          },
+          {
+            "/": "/service-orders"
+          },
+          {
+            "/": "/service-orders/*"
+          },
+          {
+            "/": "/settings"
+          },
+          {
+            "/": "/settings/*"
+          },
+          {
+            "/": "/suppliers"
+          },
+          {
+            "/": "/suppliers/*"
+          },
+          {
+            "/": "/warehouse"
+          },
+          {
+            "/": "/warehouse/*"
+          }
+        ]
+      }
+    ]
+  }
+}

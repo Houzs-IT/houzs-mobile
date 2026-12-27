@@ -1,5 +1,6 @@
 package com.theconts.erp;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,17 @@ import com.houzscentury.shell.ShellPlugin;
 
 public class MainActivity extends BridgeActivity {
 
+    /** True when Android rebuilt the app: the link it was first opened with is not followed again. */
+    private boolean restored;
+
+    /** Capacitor also calls this from onCreate, with the intent that started the app. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (restored) restored = false;
+        else ShellPlugin.openLink(getBridge(), intent);
+    }
+
     /**
      * Android 15 and later draw apps under the system bars and no longer shrink them for the
      * keyboard. The page is kept clear of both here, so Capacitor's own SystemBars insets
@@ -23,6 +35,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ShellPlugin.class);
+        restored = savedInstanceState != null;
         super.onCreate(savedInstanceState);
         View web = getBridge().getWebView();
         AppLock.guard(this, web);

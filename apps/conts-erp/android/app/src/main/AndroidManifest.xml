@@ -22,6 +22,77 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- links:begin (written by shared/sync.mjs) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="erp.theconts.com" />
+                <data android:path="/" />
+                <data android:path="/reset-password" />
+                <data android:pathPrefix="/reset-password/" />
+                <data android:path="/change-password" />
+                <data android:pathPrefix="/change-password/" />
+                <data android:path="/account" />
+                <data android:pathPrefix="/account/" />
+                <data android:path="/accounting" />
+                <data android:pathPrefix="/accounting/" />
+                <data android:path="/beta" />
+                <data android:pathPrefix="/beta/" />
+                <data android:path="/channex" />
+                <data android:pathPrefix="/channex/" />
+                <data android:path="/communication" />
+                <data android:pathPrefix="/communication/" />
+                <data android:path="/engine" />
+                <data android:pathPrefix="/engine/" />
+                <data android:path="/field" />
+                <data android:pathPrefix="/field/" />
+                <data android:path="/finance" />
+                <data android:pathPrefix="/finance/" />
+                <data android:path="/furniture" />
+                <data android:pathPrefix="/furniture/" />
+                <data android:path="/hr" />
+                <data android:pathPrefix="/hr/" />
+                <data android:path="/my-claims" />
+                <data android:pathPrefix="/my-claims/" />
+                <data android:path="/notifications" />
+                <data android:pathPrefix="/notifications/" />
+                <data android:path="/operations" />
+                <data android:pathPrefix="/operations/" />
+                <data android:path="/owner-b" />
+                <data android:pathPrefix="/owner-b/" />
+                <data android:path="/owners" />
+                <data android:pathPrefix="/owners/" />
+                <data android:path="/performance" />
+                <data android:pathPrefix="/performance/" />
+                <data android:path="/portal" />
+                <data android:pathPrefix="/portal/" />
+                <data android:path="/portfolio" />
+                <data android:pathPrefix="/portfolio/" />
+                <data android:path="/procurement" />
+                <data android:pathPrefix="/procurement/" />
+                <data android:path="/projects" />
+                <data android:pathPrefix="/projects/" />
+                <data android:path="/properties" />
+                <data android:pathPrefix="/properties/" />
+                <data android:path="/reports" />
+                <data android:pathPrefix="/reports/" />
+                <data android:path="/reservations" />
+                <data android:pathPrefix="/reservations/" />
+                <data android:path="/sales" />
+                <data android:pathPrefix="/sales/" />
+                <data android:path="/settings" />
+                <data android:pathPrefix="/settings/" />
+                <data android:path="/supply" />
+                <data android:pathPrefix="/supply/" />
+                <data android:path="/system" />
+                <data android:pathPrefix="/system/" />
+                <data android:path="/transport" />
+                <data android:pathPrefix="/transport/" />
+                <data android:path="/worker" />
+                <data android:pathPrefix="/worker/" />
+            </intent-filter>
+            <!-- links:end -->
         </activity>
 
         <provider

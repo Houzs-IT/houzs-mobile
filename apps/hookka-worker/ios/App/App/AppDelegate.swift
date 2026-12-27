@@ -62,6 +62,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /// permission. Routing navigator.geolocation through the native plugin leaves
 /// only the iOS permission, which is asked once and remembered.
 class MainViewController: CAPBridgeViewController {
+    /// The link that started the app, when one did.
+    var link: URL?
+
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
     /// The web view starts below the clock, as on Android: not every page of every site leaves room for it.
@@ -69,6 +72,7 @@ class MainViewController: CAPBridgeViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         guard let web = bridge?.webView else { return }
+        if let link = link { web.load(URLRequest(url: link)) }
         let root = UIView(frame: web.frame)
         root.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
         view = root
@@ -103,12 +107,15 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "printPage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consent", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise)
     ]
     private var paper: WKWebView?
     private var title = "Document"
     private static var cleared = false
     private static var toldApproximate = false
+    private static let versions = URL(string: "https://houzs-it.github.io/houzs-mobile/app-version.json")!
+    private static var file: String?
 
     /// The last download can be a payslip. It goes when the app starts again from nothing.
     override func load() {
@@ -134,6 +141,28 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
             let tell = allowed && manager.accuracyAuthorization == .reducedAccuracy && !ShellPlugin.toldApproximate
             if tell { ShellPlugin.toldApproximate = true }
             call.resolve(["tell": tell])
+        }
+    }
+
+    /// The installed version and the text of the version file, asked for until it has answered once.
+    /// No text when the file is missing, too big or cannot be reached.
+    @objc func update(_ call: CAPPluginCall) {
+        let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        DispatchQueue.main.async {
+            if let file = ShellPlugin.file {
+                call.resolve(["current": current, "file": file])
+                return
+            }
+            let request = URLRequest(url: ShellPlugin.versions, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
+            URLSession(configuration: .ephemeral).dataTask(with: request) { data, response, _ in
+                guard (response as? HTTPURLResponse)?.statusCode == 200, let data = data, data.count <= 4096,
+                      let text = String(data: data, encoding: .utf8) else {
+                    call.resolve(["current": current])
+                    return
+                }
+                DispatchQueue.main.async { ShellPlugin.file = text }
+                call.resolve(["current": current, "file": text])
+            }.resume()
         }
     }
 

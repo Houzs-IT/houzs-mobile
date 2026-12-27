@@ -22,6 +22,83 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- links:begin (written by shared/sync.mjs) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="erp.houzscentury.com" />
+                <data android:path="/" />
+                <data android:path="/reset" />
+                <data android:pathPrefix="/reset/" />
+                <data android:path="/invite" />
+                <data android:pathPrefix="/invite/" />
+                <data android:path="/agents" />
+                <data android:pathPrefix="/agents/" />
+                <data android:path="/ai-connector" />
+                <data android:pathPrefix="/ai-connector/" />
+                <data android:path="/ai-usage" />
+                <data android:pathPrefix="/ai-usage/" />
+                <data android:path="/announcements" />
+                <data android:pathPrefix="/announcements/" />
+                <data android:path="/assistant" />
+                <data android:pathPrefix="/assistant/" />
+                <data android:path="/assr" />
+                <data android:pathPrefix="/assr/" />
+                <data android:path="/autocount-sync" />
+                <data android:pathPrefix="/autocount-sync/" />
+                <data android:path="/change-log" />
+                <data android:pathPrefix="/change-log/" />
+                <data android:path="/fair-report-fill" />
+                <data android:pathPrefix="/fair-report-fill/" />
+                <data android:path="/fleet-health" />
+                <data android:pathPrefix="/fleet-health/" />
+                <data android:path="/hr" />
+                <data android:pathPrefix="/hr/" />
+                <data android:path="/it-support" />
+                <data android:pathPrefix="/it-support/" />
+                <data android:path="/mail-center" />
+                <data android:pathPrefix="/mail-center/" />
+                <data android:path="/meetings" />
+                <data android:pathPrefix="/meetings/" />
+                <data android:path="/my-cases" />
+                <data android:pathPrefix="/my-cases/" />
+                <data android:path="/my-requests" />
+                <data android:pathPrefix="/my-requests/" />
+                <data android:path="/notifications" />
+                <data android:pathPrefix="/notifications/" />
+                <data android:path="/ocr" />
+                <data android:pathPrefix="/ocr/" />
+                <data android:path="/overview" />
+                <data android:pathPrefix="/overview/" />
+                <data android:path="/pos-admin" />
+                <data android:pathPrefix="/pos-admin/" />
+                <data android:path="/profile" />
+                <data android:pathPrefix="/profile/" />
+                <data android:path="/projects" />
+                <data android:pathPrefix="/projects/" />
+                <data android:path="/reports" />
+                <data android:pathPrefix="/reports/" />
+                <data android:path="/roles" />
+                <data android:pathPrefix="/roles/" />
+                <data android:path="/sales" />
+                <data android:pathPrefix="/sales/" />
+                <data android:path="/schedule-reconcile" />
+                <data android:pathPrefix="/schedule-reconcile/" />
+                <data android:path="/scm" />
+                <data android:pathPrefix="/scm/" />
+                <data android:path="/settings" />
+                <data android:pathPrefix="/settings/" />
+                <data android:path="/setup-invoice" />
+                <data android:pathPrefix="/setup-invoice/" />
+                <data android:path="/system-health" />
+                <data android:pathPrefix="/system-health/" />
+                <data android:path="/team" />
+                <data android:pathPrefix="/team/" />
+                <data android:path="/venture-portal-feed" />
+                <data android:pathPrefix="/venture-portal-feed/" />
+            </intent-filter>
+            <!-- links:end -->
         </activity>
 
         <provider
