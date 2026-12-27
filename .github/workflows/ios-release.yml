@@ -1,0 +1,81 @@
+# Signs one app and sends it to App Store Connect. Started by hand, never by a push.
+# It needs the environment "app-store" with four secrets, made once the Apple account exists:
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the whole .p8 file; App Manager keys cannot sign, so Admin).
+# UNTESTED until then: the steps before signing are the ones ios-build-check.yml runs.
+name: iOS release
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "which app"
+        type: choice
+        options: [hookka-worker, hookka-erp, houzs-erp, conts-erp, houzs-hr, connects]
+      upload:
+        description: "send it to App Store Connect (off = only sign and check)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: ios-release-${{ inputs.app }}
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    environment: app-store
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      APP: ${{ inputs.app }}
+      LANG: en_US.UTF-8
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - name: Check the four secrets are there
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -eu
+          missing=""
+          for n in TEAM KEY_ID ISSUER P8; do [ -n "${!n}" ] || missing="$missing $n"; done
+          [ -z "$missing" ] || { echo "::error::not set yet:$missing"; exit 1; }
+          mkdir -p ~/.appstoreconnect/private_keys
+          umask 077
+          printf '%s\n' "$P8" > ~/.appstoreconnect/private_keys/AuthKey_"$KEY_ID".p8
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node shared/sync.mjs --check
+      - name: Archive and sign
+        run: |
+          set -eu
+          cd "apps/$APP"
+          npm ci --no-fund --no-audit
+          npx cap sync ios
+          key=(-allowProvisioningUpdates -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" "${key[@]}" archive > "$RUNNER_TEMP/archive.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/archive.log" | head -30; exit 1; }
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/out" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" "${key[@]}"
+      - name: Apple's own check
+        run: xcrun altool --validate-app -f "$RUNNER_TEMP"/out/*.ipa -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER"
+      - name: Send it to App Store Connect
+        if: inputs.upload
+        run: xcrun altool --upload-app -f "$RUNNER_TEMP"/out/*.ipa -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER"
+      - name: Remove the key
+        if: always()
+        run: rm -rf ~/.appstoreconnect
