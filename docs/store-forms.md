@@ -14,8 +14,8 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 
 - A review account per app, with invented data only, that stays active for later reviews: no forced password change, no two-step sign-in. Its name and password go only into App Store Connect and Play Console, never into this file or the repository.
 - Houzs ERP: one email account, the one `setup-store-review-demo.mjs` makes (ERP repository, `docs/modules/store-review-lock.md`). It has no PIN. The script also makes the employee record in the demo company that Punch In / Out needs. Follow the steps in that file in order, including `STEP=retire-driver` after the password is set. The demo delivery is dated the day the script runs: the delivery screen lists it under Today that day, under History for the rest of that month, and not at all after that.
-- The Conts: an office account and a worker account (employee ID and PIN).
-- Hookka Worker: the demo worker and a sample job card QR picture. The review copy's invented data has no finalised payslip, so the note leaves payslip saving and printing out; if one is added, put those steps back.
+- The Conts: an office account and a worker account (employee ID and PIN). The worker's payslip is for the month before the review copy is built, so build the copy in the month you submit.
+- Hookka Worker: the demo worker and a sample job card QR picture. The demo worker has one finalised payslip, dated the month the review copy is built, and only the month marked "now" offers to save it. Build the review copy again in the month you submit, and again if a review runs into the next month.
 - Hookka ERP: a rack QR picture (made on the Warehouse screen).
 - Houzs HR: a demo company with no office location, so clocking in works from anywhere.
 - Connects: a demo company with invented conversations and no WhatsApp number connected, so that nothing is sent. Check that the sign-in robot check passes inside the app on a phone outside Malaysia.
@@ -81,7 +81,8 @@ Sign-in: enter the employee number and 6-digit PIN. A forgotten PIN is reset fro
 
 - Selfie and location clock-in: Home > Clock in. The front camera opens for a selfie, then location is read. Both are needed. Being away from the factory does not stop the clock-in; it is marked for the office.
 - QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________ (scan with this button in the app; the phone's own camera opens a web browser instead).
-- Pay: shows this month's estimate. Saving a payslip as PDF and printing it need a payslip the office has approved. The demo data has none, so the review account cannot do those two.
+- Document: Pay > "Save payslip as PDF" opens this month's payslip (the month marked "now") inside the app.
+- Print: on that payslip tap "Print, save" at the top to open the phone's print sheet.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -151,7 +152,7 @@ The review accounts work on a separate copy with invented data. Closed to them: 
 
 - Selfie and location clock-in: sign in as Worker > Clock > Clock in with a selfie. The location is saved when the phone gives it.
 - Camera: open a cleaning or maintenance job and add a proof photo.
-- Document download: Worker > Pay > Save estimate as PDF (the demo worker has no approved payslip, so it is this month's estimate).
+- Document download: Worker > Pay > choose last month in the month list (the demo worker's payslip is under last month) > Save payslip as PDF.
 - Print: sign in as Office > Menu > Owners > open an owner > "Statement PDF" (or "Generate statement") > "Download PDF" opens the phone's print sheet.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
@@ -210,10 +211,10 @@ Play Console > App content > App access > "All or some functionality is restrict
 
 | App | Instructions |
 | --- | --- |
-| Hookka Worker | Staff only; accounts are made by the company. Enter the employee number and 6-digit PIN. No code is sent. Home: Clock in (selfie and location), Scan job card (sample QR picture supplied). |
+| Hookka Worker | Staff only; accounts are made by the company. Enter the employee number and 6-digit PIN. No code is sent. Home: Clock in (selfie and location), Scan job card (sample QR picture supplied). Pay: payslip PDF. |
 | Hookka ERP | Staff only; accounts are made by the company. Sign in with email and password. No code is sent. More > Warehouse > Scan rack QR (sample QR picture supplied). |
 | Houzs ERP | Staff only. One account: email and password. No code is sent. Menu: Last Mile Delivery (Driver) (trip location sharing) and Punch In / Out. Orders: DEMO-SO-1 > PDF. Tabs: Service, Calendar. Other screens, Projects included, are closed to this account. |
-| The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (estimate PDF). Supply, service and project screens are closed to these accounts. |
+| The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts. |
 | Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
 | Connects | Staff only. Sign in with email and password. No code is sent. The account opens Service only. The demo conversations are invented and nothing is sent to real people. |
 

@@ -166,11 +166,10 @@ test("the two Hookka apps are not called separate systems", () => {
 test("each review note says which promised parts the review account cannot open", () => {
   const note = (from, to) => section("docs/store-forms.md", from, to);
   has(note("### Houzs ERP", "### The Conts ERP"), "Closed to it: the Projects screen");
-  has(note("### The Conts ERP", "### Houzs HR"), "supply chain screens (Dream Crafter)", "Save estimate as PDF");
+  has(note("### The Conts ERP", "### Houzs HR"), "supply chain screens (Dream Crafter)", "under last month", "Save payslip as PDF");
   has(note("### Connects", "## App access"), "Contacts", "Dashboard", "Payments", "Campaigns");
   const worker = note("### Hookka Worker", "### Hookka ERP");
-  has(worker, "cannot do those two");
-  assert.ok(!worker.includes("Save payslip as PDF"));
+  has(worker, "Save payslip as PDF", "Print, save");
 });
 
 test("an app that asks for precise location has a reason for Google", () => {
