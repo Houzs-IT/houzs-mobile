@@ -17,8 +17,8 @@ public class MainActivity extends BridgeActivity {
 
     /**
      * Android 15 and later draw apps under the system bars and no longer shrink them for the
-     * keyboard. Capacitor's own margin option leaves out the keyboard, which then covers the
-     * field being typed in.
+     * keyboard. The page is kept clear of both here, so Capacitor's own SystemBars insets
+     * handling is switched off in capacitor.config.json.
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {

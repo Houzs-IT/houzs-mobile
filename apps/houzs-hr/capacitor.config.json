@@ -9,9 +9,14 @@
     ],
     "errorPath": "index.html"
   },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK"
+    }
+  },
   "android": {
     "allowMixedContent": false,
-    "adjustMarginsForEdgeToEdge": "disable",
     "includePlugins": [
       "@capacitor/filesystem",
       "@capacitor/file-viewer",
