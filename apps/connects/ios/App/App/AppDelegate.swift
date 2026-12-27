@@ -148,7 +148,6 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
                 let page = WKWebView(frame: shown?.frame ?? CGRect(x: 0, y: 0, width: 794, height: 1123))
                 // Exactly under the visible page: a web view in no window, or off the screen, printed blank.
                 if let web = shown { web.superview?.insertSubview(page, belowSubview: web) }
-                Logger.shell.notice("SHELLPRINT html asked \(html.count, privacy: .public)")
                 self.paper = page
                 // Only a web address can serve as the base: with the app's own scheme nothing loads.
                 let address = shown?.url
@@ -168,9 +167,7 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
             if page.isLoading && checksLeft > 0 {
                 self.showWhenLoaded(page, checksLeft: checksLeft - 1)
             } else {
-                Logger.shell.notice("SHELLPRINT page loading \(page.isLoading, privacy: .public), checks left \(checksLeft, privacy: .public)")
-                page.evaluateJavaScript("document.body.innerText.length") { length, _ in
-                    Logger.shell.notice("SHELLPRINT text on the page \((length as? Int) ?? -1, privacy: .public)")
+                page.evaluateJavaScript("document.readyState") { _, _ in
                     self.show(page)
                 }
             }
@@ -183,8 +180,7 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
         let sheet = UIPrintInteractionController.shared
         sheet.printInfo = info
         sheet.printFormatter = web.viewPrintFormatter()
-        let done: UIPrintInteractionController.CompletionHandler = { [weak self] _, _, error in
-            Logger.shell.notice("SHELLPRINT closed \(error?.localizedDescription ?? "", privacy: .public)")
+        let done: UIPrintInteractionController.CompletionHandler = { [weak self] _, _, _ in
             if web === self?.paper {
                 web.removeFromSuperview()
                 self?.paper = nil
@@ -194,16 +190,9 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
         if UIDevice.current.userInterfaceIdiom == .pad, let view = bridge?.webView {
             sheet.present(from: CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1), in: view, animated: true, completionHandler: done)
         } else {
-            let shown = sheet.present(animated: true, completionHandler: done)
-            Logger.shell.notice("SHELLPRINT panel asked, shown \(shown, privacy: .public)")
+            sheet.present(animated: true, completionHandler: done)
         }
     }
-}
-
-import os
-
-extension Logger {
-    static let shell = Logger(subsystem: "shell", category: "print")
 }
 
 import CoreLocation

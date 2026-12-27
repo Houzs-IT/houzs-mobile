@@ -9,10 +9,6 @@ on:
         description: "also run the apps on simulators"
         type: boolean
         default: true
-      print_only:
-        description: "only the download, window and print pages"
-        type: boolean
-        default: false
       depth_only:
         description: "only the deeper Hookka Worker checks, no pictures per device"
         type: boolean
@@ -95,14 +91,13 @@ jobs:
     needs: [plan, compile]
     if: inputs.pictures && !inputs.depth_only
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       # More than this waiting at once, and GitHub gave up on finding some of them a runner.
-      max-parallel: 4
+      max-parallel: 3
       matrix:
         app: ${{ fromJSON(needs.plan.outputs.apps) }}
-        device: [iphone, duo, ipad]
     defaults:
       run:
         shell: bash
@@ -116,11 +111,11 @@ jobs:
           name: app-${{ matrix.app }}
           path: ${{ runner.temp }}
       - run: ditto -x -k "$RUNNER_TEMP/${{ matrix.app }}.zip" "$RUNNER_TEMP/built"
-      - run: ci/ios-shots.sh pictures "${{ matrix.app }}" "$RUNNER_TEMP/built/App.app" "${{ matrix.device }}"
+      - run: ci/ios-shots.sh pictures "${{ matrix.app }}" "$RUNNER_TEMP/built/App.app"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-${{ matrix.app }}-${{ matrix.device }}
+          name: shots-${{ matrix.app }}
           path: shots
           if-no-files-found: ignore
   depth:
@@ -141,7 +136,7 @@ jobs:
           name: app-hookka-worker
           path: ${{ runner.temp }}
       - run: ditto -x -k "$RUNNER_TEMP/hookka-worker.zip" "$RUNNER_TEMP/built"
-      - run: ci/ios-shots.sh ${{ inputs.print_only && 'print' || 'depth' }} hookka-worker "$RUNNER_TEMP/built/App.app"
+      - run: ci/ios-shots.sh depth hookka-worker "$RUNNER_TEMP/built/App.app"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

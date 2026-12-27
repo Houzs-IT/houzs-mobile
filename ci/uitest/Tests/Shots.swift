@@ -33,7 +33,7 @@ final class Shots: XCTestCase {
     /// Opens the app with simctl: XCUIApplication.launch() now and then failed here with
     /// "does not have a process ID".
     private func open() {
-        app.terminate()
+        // The script also ends the old one: the test tool could not, with a print panel up.
         host("open")
         wait(3)
         // Attaches the test tool to an app it did not start itself.
@@ -220,7 +220,6 @@ final class Shots: XCTestCase {
                 let print = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Print'")).firstMatch
                 if print.exists { print.tap(); wait(12); shot("page-window-print-button") } else { XCTFail("no print button") }
             }
-            app.terminate()
         }
     }
 }
