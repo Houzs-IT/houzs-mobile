@@ -89,7 +89,8 @@ jobs:
           retention-days: 3
   pictures:
     needs: [plan, compile]
-    if: inputs.pictures && !inputs.depth_only
+    # One app that got no runner must not stop the pictures of the others.
+    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.pictures && !inputs.depth_only }}
     runs-on: xcode-27
     timeout-minutes: 75
     strategy:
@@ -120,7 +121,7 @@ jobs:
           if-no-files-found: ignore
   depth:
     needs: [plan, compile]
-    if: inputs.pictures && contains(fromJSON(needs.plan.outputs.apps), 'hookka-worker')
+    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.pictures && contains(fromJSON(needs.plan.outputs.apps), 'hookka-worker') }}
     runs-on: xcode-27
     timeout-minutes: 75
     defaults:
