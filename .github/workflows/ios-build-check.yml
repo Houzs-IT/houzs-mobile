@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: node --test ci/geolocation-shim.test.mjs
+      - run: node shared/sync.mjs --check
       - name: Compile each app and check it is the right app
         run: |
           set -uo pipefail
@@ -39,7 +40,7 @@ jobs:
               xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
                 -sdk iphonesimulator -configuration Release \
                 -derivedDataPath "$RUNNER_TEMP/$app" \
-                CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/$app.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/$app.log" | head -30; exit 1; }
+                ONLY_ACTIVE_ARCH=YES ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/$app.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/$app.log" | head -30; exit 1; }
               built="$RUNNER_TEMP/$app/Build/Products/Release-iphonesimulator/App.app"
               id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$built/Info.plist")
               url=$(node -p "JSON.parse(require('fs').readFileSync('$built/capacitor.config.json')).server.url")
@@ -63,25 +64,32 @@ jobs:
             id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$built/Info.plist")
             xcrun simctl install "$udid" "$built"
             xcrun simctl launch "$udid" "$id"
-            sleep 25
+            sleep 12
             xcrun simctl spawn "$udid" launchctl list | grep "$id" || { echo "::error::$app is not running"; exit 1; }
             xcrun simctl io "$udid" screenshot "shots/$app.png"
             xcrun simctl terminate "$udid" "$id"
           done
           case " $APPS " in *" hookka-worker "*)
-            test_app="$RUNNER_TEMP/geo.app"
-            cp -R "$RUNNER_TEMP/hookka-worker/Build/Products/Release-iphonesimulator/App.app" "$test_app"
-            cp ci/geolocation-test.html "$test_app/public/index.html"
-            node -e 'const f=process.argv[1],fs=require("fs"),c=JSON.parse(fs.readFileSync(f));delete c.server;fs.writeFileSync(f,JSON.stringify(c))' "$test_app/capacitor.config.json"
-            xcrun simctl install "$udid" "$test_app"
-            xcrun simctl privacy "$udid" grant location com.hookka.worker
-            xcrun simctl location "$udid" set 3.0300,101.7600
-            for n in 1 2; do
-              xcrun simctl launch "$udid" com.hookka.worker
-              sleep 20
-              xcrun simctl io "$udid" screenshot "shots/location-open-$n.png"
-              xcrun simctl terminate "$udid" com.hookka.worker
-            done
+            try_page() {
+              rm -rf "$RUNNER_TEMP/test.app"
+              cp -R "$RUNNER_TEMP/hookka-worker/Build/Products/Release-iphonesimulator/App.app" "$RUNNER_TEMP/test.app"
+              cp "ci/$1.html" "$RUNNER_TEMP/test.app/public/index.html"
+              node -e 'const f=process.argv[1],fs=require("fs"),c=JSON.parse(fs.readFileSync(f));delete c.server;fs.writeFileSync(f,JSON.stringify(c))' "$RUNNER_TEMP/test.app/capacitor.config.json"
+              xcrun simctl uninstall "$udid" com.hookka.worker || true
+              xcrun simctl install "$udid" "$RUNNER_TEMP/test.app"
+              if [ "$1" = geolocation-test ]; then
+                xcrun simctl privacy "$udid" grant location com.hookka.worker
+                xcrun simctl location "$udid" set 3.0300,101.7600
+              fi
+              for n in $(seq 1 "$2"); do
+                xcrun simctl launch "$udid" com.hookka.worker
+                sleep 10
+                xcrun simctl io "$udid" screenshot "shots/$1-$n.png"
+                xcrun simctl terminate "$udid" com.hookka.worker || true
+              done
+            }
+            try_page geolocation-test 2
+            try_page shell-test 4
           esac
       - uses: actions/upload-artifact@v4
         if: always()

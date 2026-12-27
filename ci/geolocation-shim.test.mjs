@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const source = readFileSync(new URL("../apps/hookka-worker/www/geolocation-shim.js", import.meta.url), "utf8");
+const source = readFileSync(new URL("../shared/geolocation-shim.js", import.meta.url), "utf8");
 function load({ platform = "ios", permission = "granted", asked = "granted", position, watch } = {}) {
   const calls = [];
   const Geolocation = {
@@ -57,8 +57,4 @@ test("Android keeps the browser's own location", () => {
   const { geo, calls } = load({ platform: "android" });
   geo.getCurrentPosition(() => {});
   assert.deepEqual(calls, ["web"]);
-});
-test("every app ships the same shim", () => {
-  for (const app of ["houzs-erp", "conts-erp", "houzs-hr"])
-    assert.equal(readFileSync(new URL(`../apps/${app}/www/geolocation-shim.js`, import.meta.url), "utf8"), source);
 });

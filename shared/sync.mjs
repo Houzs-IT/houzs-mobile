@@ -1,0 +1,25 @@
+// Copies the shared shell code into every app. `node shared/sync.mjs --check` only compares.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = (p) => readFileSync(root + p, "utf8");
+const located = ["hookka-worker", "houzs-erp", "conts-erp", "houzs-hr"];
+const check = process.argv.includes("--check");
+let stale = 0;
+function put(path, text) {
+  if (existsSync(root + path) && read(path) === text) return;
+  stale++;
+  console.log((check ? "differs: " : "wrote ") + path);
+  if (!check) { mkdirSync(dirname(root + path), { recursive: true }); writeFileSync(root + path, text); }
+}
+for (const app of ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"]) {
+  const base = `apps/${app}/`;
+  put(base + "www/shell.js", read("shared/shell.js"));
+  if (located.includes(app)) put(base + "www/geolocation-shim.js", read("shared/geolocation-shim.js"));
+  put(base + "android/app/src/main/java/com/houzscentury/shell/ShellPlugin.java", read("shared/ShellPlugin.java"));
+  const delegate = base + "ios/App/App/AppDelegate.swift";
+  const swift = read(delegate);
+  put(delegate, swift.slice(0, swift.indexOf("class MainViewController")) + read("shared/AppDelegate.tail.swift"));
+}
+if (check && stale) process.exit(1);

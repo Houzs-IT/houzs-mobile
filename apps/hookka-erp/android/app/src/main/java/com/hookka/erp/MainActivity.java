@@ -10,6 +10,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.houzscentury.shell.ShellPlugin;
 
 public class MainActivity extends BridgeActivity {
 
@@ -20,6 +21,7 @@ public class MainActivity extends BridgeActivity {
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(ShellPlugin.class);
         super.onCreate(savedInstanceState);
         View web = getBridge().getWebView();
         ((View) web.getParent()).setBackgroundColor(Color.rgb(0x16, 0x18, 0x1c));

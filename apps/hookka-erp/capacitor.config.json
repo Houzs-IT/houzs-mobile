@@ -12,6 +12,10 @@
   "android": {
     "allowMixedContent": false,
     "adjustMarginsForEdgeToEdge": "disable",
-    "includePlugins": []
+    "includePlugins": [
+      "@capacitor/filesystem",
+      "@capacitor/file-viewer",
+      "@capacitor/share"
+    ]
   }
 }
