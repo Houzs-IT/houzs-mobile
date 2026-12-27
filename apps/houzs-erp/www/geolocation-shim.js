@@ -18,6 +18,11 @@
     }, function (e) { throw fromNative(e); });
   }
 
+  // shell.js tells the person when the location is only approximate.
+  function located() {
+    if (window.__shell && window.__shell.located) window.__shell.located();
+  }
+
   var next = 1;
   var watches = {};
   var shim = {
@@ -29,7 +34,7 @@
         // The iOS plugin has no timeout of its own and can wait forever indoors.
         if (isFinite(o.timeout)) setTimeout(function () { end(fail, failure(3, "Timed out waiting for location")); }, o.timeout);
         native.getCurrentPosition({ enableHighAccuracy: !!o.enableHighAccuracy, maximumAge: o.maximumAge || 0 })
-          .then(function (p) { end(ok, p); }, function (e) { end(fail, fromNative(e)); });
+          .then(function (p) { located(); end(ok, p); }, function (e) { located(); end(fail, fromNative(e)); });
       }, function (e) { end(fail, e); });
     },
     watchPosition: function (ok, fail, o) {
@@ -37,8 +42,10 @@
       var id = next++;
       watches[id] = permitted().then(function () {
         if (!watches[id]) return null;
+        var seen = false;
         return native.watchPosition({ enableHighAccuracy: !!o.enableHighAccuracy }, function (p, e) {
           if (!watches[id]) return;
+          if (!seen) { seen = true; located(); }
           if (e || !p) { if (fail) fail(fromNative(e)); } else ok(p);
         });
       }).catch(function (e) { if (watches[id] && fail) fail(e); return null; });

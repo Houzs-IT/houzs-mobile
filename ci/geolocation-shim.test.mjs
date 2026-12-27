@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const source = readFileSync(new URL("../shared/geolocation-shim.js", import.meta.url), "utf8");
-function load({ platform = "ios", permission = "granted", asked = "granted", position, watch } = {}) {
+function load({ platform = "ios", permission = "granted", asked = "granted", position, watch, shell } = {}) {
   const calls = [];
   const Geolocation = {
     checkPermissions: async () => (calls.push("check"), { location: permission }),
@@ -15,7 +15,7 @@ function load({ platform = "ios", permission = "granted", asked = "granted", pos
   };
   const web = () => calls.push("web");
   const navigator = { geolocation: { getCurrentPosition: web, watchPosition: web, clearWatch: web } };
-  const window = { Capacitor: { getPlatform: () => platform, Plugins: { Geolocation } } };
+  const window = { __shell: shell, Capacitor: { getPlatform: () => platform, Plugins: { Geolocation } } };
   vm.runInNewContext(source, { window, navigator, setTimeout, isFinite, Promise, Object, String });
   return { geo: navigator.geolocation, calls };
 }
@@ -57,4 +57,10 @@ test("Android keeps the browser's own location", () => {
   const { geo, calls } = load({ platform: "android" });
   geo.getCurrentPosition(() => {});
   assert.deepEqual(calls, ["web"]);
+});
+test("the shell hears of every position, to point out an approximate one", async () => {
+  let told = 0;
+  const { geo } = load({ position: async () => here, shell: { located: () => told++ } });
+  await once(geo);
+  assert.equal(told, 1);
 });

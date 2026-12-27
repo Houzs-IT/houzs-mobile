@@ -1,0 +1,93 @@
+// The first-launch notice of each app. The facts are the ones in docs/privacy.mjs: when one changes,
+// change both. Raise VERSION when the text changes enough that people must agree again.
+export const VERSION = 1;
+
+const STAFF = { en: "This app is for company staff.", ms: "Aplikasi ini untuk kakitangan syarikat.", zh: "本应用仅供公司员工使用。" };
+const AI = {
+  en: "Some documents, messages and questions are processed by an AI service, Anthropic in the United States.",
+  ms: "Sesetengah dokumen, mesej dan soalan diproses oleh perkhidmatan AI, Anthropic di Amerika Syarikat.",
+  zh: "部分文件、信息和提问会由美国的 AI 服务 Anthropic 处理。",
+};
+// Houzs HR and Hookka Worker use little AI, so they say only what their privacy page says.
+const ASKED = {
+  en: "When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to ",
+  ms: "Apabila kakitangan yang diberi kuasa bertanya kepada pembantu AI tentang rekod syarikat, rekod yang diperlukan untuk menjawab dihantar kepada ",
+  zh: "当获授权的员工向 AI 助手询问公司记录时，回答所需的记录会发送给",
+};
+const CLOSED = {
+  en: " The app does not read your location when it is closed or in the background.",
+  ms: " Aplikasi tidak membaca lokasi anda apabila ia ditutup atau berjalan di latar belakang.",
+  zh: "应用关闭或在后台时不会读取您的位置。",
+};
+const TRIP = {
+  en: "about every 25 seconds during a delivery trip assigned to you while the app is open",
+  ms: "kira-kira setiap 25 saat semasa perjalanan penghantaran yang ditugaskan kepada anda selagi aplikasi dibuka",
+  zh: "以及在指派给您的送货行程中、应用打开时大约每 25 秒一次",
+};
+
+const APPS = {
+  "hookka-worker": {
+    data: {
+      en: "It uses your sign-in details and work records; the camera, for your clock-in selfie and to scan job card QR codes; and your location when you clock in or out." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda; kamera, untuk swafoto daftar masuk dan mengimbas kod QR kad kerja; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料和工作记录；相机（打卡自拍和扫描工卡二维码）；以及上下班打卡时的位置。" + CLOSED.zh,
+    },
+    ai: {
+      en: "Company announcements may be translated by an AI service, Anthropic in the United States. " + ASKED.en + "that service.",
+      ms: "Pengumuman syarikat mungkin diterjemahkan oleh perkhidmatan AI, Anthropic di Amerika Syarikat. " + ASKED.ms + "perkhidmatan itu.",
+      zh: "公司公告可能由美国的 AI 服务 Anthropic 翻译。" + ASKED.zh + "该服务。",
+    },
+  },
+  "hookka-erp": {
+    data: {
+      en: "It uses your sign-in details and work records, including customer and supplier contacts; and the camera, to scan QR codes and take photos of quality issues, deliveries and supplier documents.",
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; serta kamera, untuk mengimbas kod QR dan mengambil gambar isu kualiti, penghantaran dan dokumen pembekal.",
+      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；以及相机（扫描二维码，拍摄质量问题、送货和供应商文件）。",
+    },
+    ai: AI,
+  },
+  "houzs-erp": {
+    data: {
+      en: "It uses your sign-in details and work records, including customer and supplier contacts; the camera, for clock-in selfies, delivery, service and document photos and QR codes; and your location when you clock in or out, when you arrive at a delivery stop, while the clock-in screen is open, and " + TRIP.en + "." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; kamera, untuk swafoto daftar masuk, gambar penghantaran, servis dan dokumen serta kod QR; dan lokasi anda semasa daftar masuk atau keluar kerja, apabila tiba di tempat penghantaran, semasa skrin daftar masuk dibuka, dan " + TRIP.ms + "." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；相机（打卡自拍，拍摄送货、服务和文件照片，扫描二维码）；以及您的位置：上下班打卡时、到达送货点时、打卡页面打开时，" + TRIP.zh + "。" + CLOSED.zh,
+    },
+    ai: AI,
+  },
+  "conts-erp": {
+    data: {
+      en: "It uses your sign-in details and work records, including guest and unit owner contacts; the camera, for photos of jobs, deliveries, documents and meter readings and QR codes; and your location when you arrive at a job or delivery stop, and " + TRIP.en + "." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan tetamu dan pemilik unit; kamera, untuk gambar kerja, penghantaran, dokumen dan bacaan meter serta kod QR; dan lokasi anda apabila tiba di tempat kerja atau tempat penghantaran, dan " + TRIP.ms + "." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料和工作记录（包括住客和单位业主的联系方式）；相机（拍摄工作、送货、文件和电表读数，扫描二维码）；以及您的位置：到达工作地点或送货点时，" + TRIP.zh + "。" + CLOSED.zh,
+    },
+    ai: AI,
+  },
+  "houzs-hr": {
+    data: {
+      en: "It uses your sign-in details; your personal, employment and payroll details; health information such as medical certificates; the camera and files, for your clock-in selfie, claim receipts and leave documents; and your location when you clock in or out." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk anda; butiran peribadi, pekerjaan dan gaji anda; maklumat kesihatan seperti sijil cuti sakit; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan dan dokumen cuti; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料；个人、雇佣和薪资资料；病假单等健康信息；相机和文件（打卡自拍、报销收据和请假文件）；以及上下班打卡时的位置。" + CLOSED.zh,
+    },
+    ai: { en: ASKED.en + "an AI service, Anthropic in the United States.", ms: ASKED.ms + "perkhidmatan AI, Anthropic di Amerika Syarikat.", zh: ASKED.zh + "美国的 AI 服务 Anthropic。" },
+  },
+  connects: {
+    data: {
+      en: "It uses your sign-in details; the customer contacts, conversations, attachments and payment slips you work on; the camera and files, to attach to a conversation; and the microphone, only while you record a voice message.",
+      ms: "Ia menggunakan butiran log masuk anda; maklumat hubungan pelanggan, perbualan, lampiran dan slip bayaran yang anda uruskan; kamera dan fail, untuk dilampirkan pada perbualan; serta mikrofon, hanya semasa anda merakam mesej suara.",
+      zh: "本应用会使用您的登录资料；您处理的客户联系方式、对话、附件和付款单；相机和文件（添加到对话中）；以及麦克风（仅在您录制语音信息时）。",
+    },
+    ai: AI,
+  },
+};
+
+/** What shell.js needs for one app. `server` is the app's own server.url. */
+export function consentFor(app, server) {
+  const a = APPS[app];
+  if (!a) throw new Error("no consent text for " + app);
+  return {
+    version: VERSION,
+    host: new URL(server).hostname,
+    privacy: `https://houzs-it.github.io/houzs-mobile/privacy/${app}.html`,
+    parts: ["en", "ms", "zh"].map((l) => ({ lang: l === "zh" ? "zh-Hans" : l, staff: STAFF[l], data: a.data[l], ai: a.ai[l] })),
+  };
+}
