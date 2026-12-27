@@ -64,9 +64,9 @@ const APPS = {
   },
   "houzs-hr": {
     data: {
-      en: "It uses your sign-in details; your personal, employment and payroll details; health information such as medical certificates; the camera and files, for your clock-in selfie, claim receipts and leave documents; and your location when you clock in or out." + CLOSED.en,
-      ms: "Ia menggunakan butiran log masuk anda; butiran peribadi, pekerjaan dan gaji anda; maklumat kesihatan seperti sijil cuti sakit; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan dan dokumen cuti; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
-      zh: "本应用会使用您的登录资料；个人、雇佣和薪资资料；病假单等健康信息；相机和文件（打卡自拍、报销收据和请假文件）；以及上下班打卡时的位置。" + CLOSED.zh,
+      en: "It uses your sign-in details; your personal, employment and payroll details; health information such as medical certificates; the camera and files, for your clock-in selfie, claim receipts, leave documents and other attachments; the microphone, for the sound when you record a video; and your location when you clock in or out." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk anda; butiran peribadi, pekerjaan dan gaji anda; maklumat kesihatan seperti sijil cuti sakit; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan, dokumen cuti dan lampiran lain; mikrofon, untuk bunyi apabila anda merakam video; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料；个人、雇佣和薪资资料；病假单等健康信息；相机和文件（打卡自拍、报销收据、请假文件和其他附件）；麦克风（录制视频时录音）；以及上下班打卡时的位置。" + CLOSED.zh,
     },
     ai: { en: ASKED.en + "an AI service, Anthropic in the United States.", ms: ASKED.ms + "perkhidmatan AI, Anthropic di Amerika Syarikat.", zh: ASKED.zh + "美国的 AI 服务 Anthropic。" },
   },

@@ -63,7 +63,7 @@ test("the Face ID text says what the lock does", () => {
 });
 
 test("an iPhone app that may record a video says why it wants the microphone", () => {
-  for (const app of ["hookka-erp", "houzs-erp", "conts-erp", "connects"]) {
+  for (const app of ["hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"]) {
     assert.match(read(`apps/${app}/ios/App/App/Info.plist`), /<key>NSMicrophoneUsageDescription<\/key>\s*<string>[^<]{10,}<\/string>/, app);
   }
 });
@@ -156,4 +156,23 @@ test("the two Hookka apps are not called separate systems", () => {
   const note = section("docs/store-forms.md", "### Hookka Worker", "### Hookka ERP");
   assert.ok(!note.includes("separate app and system"));
   has(note, "use the same company system");
+});
+
+test("each review note says which promised parts the review account cannot open", () => {
+  const note = (from, to) => section("docs/store-forms.md", from, to);
+  has(note("### Houzs ERP", "### The Conts ERP"), "Closed to it: the Projects screen");
+  has(note("### The Conts ERP", "### Houzs HR"), "supply chain screens (Dream Crafter)", "Save estimate as PDF");
+  has(note("### Connects", "## App access"), "Contacts", "Dashboard", "Payments", "Campaigns");
+  const worker = note("### Hookka Worker", "### Hookka ERP");
+  has(worker, "cannot do those two");
+  assert.ok(!worker.includes("Save payslip as PDF"));
+});
+
+test("an app that asks for precise location has a reason for Google", () => {
+  const reasons = section("docs/store-forms.md", "### Precise location declaration", "## Notes for the reviewer");
+  const names = { "hookka-worker": "Hookka Worker", "hookka-erp": "Hookka ERP", "houzs-erp": "Houzs ERP", "conts-erp": "The Conts ERP", "houzs-hr": "Houzs HR", connects: "Connects" };
+  for (const app of apps) {
+    const asks = read(`apps/${app}/android/app/src/main/AndroidManifest.xml`).includes("ACCESS_FINE_LOCATION");
+    assert.equal(reasons.includes(`| ${names[app]} |`), asks, app);
+  }
 });

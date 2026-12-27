@@ -12,6 +12,7 @@ Six apps, one developer account: Houzs Century Sdn. Bhd. Limits as read from the
 - Privacy policy URL: https://houzs-it.github.io/houzs-mobile/privacy/APP.html, written out under each app.
 - Marketing URL: only for the three Houzs apps. hookka.com and theconts.com did not open on 27 December 2026, so leave it empty for the other three.
 - Copyright: the year and the company that owns the system (Apple adds the symbol).
+- Screenshots: use only screens the review account opens. For Houzs ERP leave out Projects; for Connects leave out contacts, payments, campaigns and the dashboard; for The Conts ERP leave out the supply screens.
 - Do not add rankings, "best", prices, emoji, other companies' names in titles or keywords, or anything the app cannot do.
 
 ## Hookka Worker
