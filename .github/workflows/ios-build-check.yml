@@ -5,6 +5,10 @@ on:
       apps:
         description: "space separated app folders"
         default: "hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects"
+      pictures:
+        description: "also run the apps on simulators"
+        type: boolean
+        default: true
 permissions:
   contents: read
 env:
@@ -25,16 +29,6 @@ jobs:
         env:
           APPS: ${{ inputs.apps }}
         run: echo "apps=$(node -p 'JSON.stringify(process.env.APPS.trim().split(/\s+/))')" >> "$GITHUB_OUTPUT"
-  probe:
-    runs-on: xcode-27
-    timeout-minutes: 12
-    steps:
-      - run: |
-          X=$(dirname "$(xcode-select -p)")
-          for c in "orientation set" "orientation rotate" "settings biometrics" "simulate biometrics"; do echo "== $c"; xcrun devicectl help device $c 2>&1 | sed -n '/USAGE/,$p' | grep -vE 'json|verbose|quiet|log-output|timeout'; done
-          echo "== files that speak of a hinge"
-          grep -rlE 'hingeAngle|HingeAngle|setHinge|hinge-angle|foldState' "$X/SharedFrameworks" "$X/Developer/Library/PrivateFrameworks" "$X/Applications/DeviceHub.app" /Library/Developer/PrivateFrameworks /Library/Developer/DeviceKit 2>/dev/null | head -20 > /tmp/h; cat /tmp/h
-          while read -r f; do echo "-- $f"; strings "$f" | grep -iE 'hingeAngle|setHinge|hinge-angle|foldState|--hinge|posture' | sort -u | head -25; done < <(head -8 /tmp/h)
   compile:
     needs: plan
     runs-on: xcode-27
@@ -89,3 +83,57 @@ jobs:
           name: app-${{ matrix.app }}
           path: ${{ runner.temp }}/${{ matrix.app }}.zip
           retention-days: 3
+  pictures:
+    needs: [plan, compile]
+    if: inputs.pictures
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.apps) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-${{ matrix.app }}
+          path: ${{ runner.temp }}
+      - run: ditto -x -k "$RUNNER_TEMP/${{ matrix.app }}.zip" "$RUNNER_TEMP/built"
+      - run: ci/ios-shots.sh pictures "${{ matrix.app }}" "$RUNNER_TEMP/built/App.app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.app }}
+          path: shots
+          if-no-files-found: ignore
+  depth:
+    needs: [plan, compile]
+    if: inputs.pictures && contains(fromJSON(needs.plan.outputs.apps), 'hookka-worker')
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-hookka-worker
+          path: ${{ runner.temp }}
+      - run: ditto -x -k "$RUNNER_TEMP/hookka-worker.zip" "$RUNNER_TEMP/built"
+      - run: ci/ios-shots.sh depth hookka-worker "$RUNNER_TEMP/built/App.app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-depth
+          path: shots
+          if-no-files-found: ignore
