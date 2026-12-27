@@ -77,7 +77,7 @@ test("each app says what it uses, in three languages, with its own privacy page"
     for (const words of ["company staff", "kakitangan syarikat", "公司员工", "Anthropic", "I agree / Saya setuju / 同意"]) assert.ok(all.includes(words), `${app}: ${words}`);
     assert.equal(s.find("A").attrs.href, `https://houzs-it.github.io/houzs-mobile/privacy/${app}.html`);
     assert.equal(/location/.test(all), !["hookka-erp", "connects"].includes(app), `${app} location`);
-    assert.equal(/microphone/.test(all), app === "connects", `${app} microphone`);
+    assert.equal(/microphone/.test(all), app !== "hookka-worker", `${app} microphone`);
     assert.ok(/camera/.test(all), `${app} camera`);
   }
   // As their privacy pages say: little AI in these two.

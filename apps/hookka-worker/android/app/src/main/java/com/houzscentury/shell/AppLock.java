@@ -112,6 +112,8 @@ public final class AppLock implements DefaultLifecycleObserver {
 
     @Override
     public void onStart(@NonNull LifecycleOwner owner) {
+        // Android 13 and later: the recent-apps view keeps no picture of the screen. Screenshots still work.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(!secured());
         if (!locked && leftAt > 0 && SystemClock.elapsedRealtime() - leftAt >= LIMIT_MS) {
             locked = true;
         }

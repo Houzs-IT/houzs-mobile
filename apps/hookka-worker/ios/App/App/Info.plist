@@ -61,13 +61,13 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Takes your clock-in selfie and scans job card QR codes.</string>
+	<string>Takes your clock-in selfie and photos of work problems, and scans job card QR codes.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Records where you are when you clock in or out, to confirm you are at the factory.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves a picture to your photos when you choose Save Image.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Opens the app with Face ID instead of typing your password.</string>
+	<string>Unlocks the app with Face ID when you open it or come back to it.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

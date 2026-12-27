@@ -2,8 +2,12 @@ package com.houzscentury.shell;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.print.PrintManager;
@@ -57,6 +61,8 @@ public class ShellPlugin extends Plugin {
             } catch (IOException | IllegalArgumentException e) {
                 Logger.error("shell.js was not added", e);
             }
+        } else {
+            web.post(this::askForNewerWebView);
         }
         web.setDownloadListener((url, agent, disposition, type, length) -> {
             boolean named = disposition != null && disposition.contains("filename");
@@ -66,6 +72,38 @@ public class ShellPlugin extends Plugin {
                 null
             );
         });
+    }
+
+    /** Without it there is no first-launch notice, no saving of files and no printing. Sign-in still works. */
+    private void askForNewerWebView() {
+        Activity activity = getActivity();
+        if (activity.isFinishing()) return;
+        new AlertDialog.Builder(activity)
+            .setTitle("Please update / Sila kemas kini / 请更新")
+            .setMessage(
+                "This phone's \"Android System WebView\" is too old, so this app cannot save files or print. " +
+                "Update it in the Play Store (on some phones it is \"Google Chrome\"), then open the app again.\n\n" +
+                "\"Android System WebView\" telefon ini terlalu lama, jadi aplikasi ini tidak dapat menyimpan fail atau mencetak. " +
+                "Kemas kini di Play Store (pada sesetengah telefon ialah \"Google Chrome\"), kemudian buka aplikasi semula.\n\n" +
+                "本手机的“Android System WebView”版本太旧，本应用无法保存文件或打印。请在 Play 商店更新（部分手机上是“Google Chrome”），然后重新打开应用。"
+            )
+            .setPositiveButton("Play Store", (dialog, which) -> openWebViewInStore(activity))
+            .setNegativeButton("Later / Nanti / 稍后", null)
+            .show();
+    }
+
+    private void openWebViewInStore(Activity activity) {
+        PackageInfo current = WebViewCompat.getCurrentWebViewPackage(activity);
+        String id = current != null ? current.packageName : "com.google.android.webview";
+        try {
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + id)));
+        } catch (ActivityNotFoundException noStore) {
+            try {
+                activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + id)));
+            } catch (ActivityNotFoundException e) {
+                Logger.error("no store or browser to update the web view", e);
+            }
+        }
     }
 
     /** Back goes back a page. On the first page the app goes to the background and stays open. */
