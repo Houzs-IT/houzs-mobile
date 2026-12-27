@@ -304,13 +304,19 @@ final class LockViewController: UIViewController {
         title.textColor = .white
         title.font = .preferredFont(forTextStyle: .title2)
 
-        let button = UIButton(type: .system)
-        button.setTitle("Unlock / 解锁", for: .normal)
-        button.setTitleColor(.white, for: .normal)
-        button.titleLabel?.font = .preferredFont(forTextStyle: .headline)
-        button.backgroundColor = UIColor(red: 0x2c / 255, green: 0x30 / 255, blue: 0x38 / 255, alpha: 1)
-        button.layer.cornerRadius = 8
-        button.contentEdgeInsets = UIEdgeInsets(top: 14, left: 32, bottom: 14, right: 32)
+        var look = UIButton.Configuration.filled()
+        look.title = "Unlock / 解锁"
+        look.baseForegroundColor = .white
+        look.baseBackgroundColor = UIColor(red: 0x2c / 255, green: 0x30 / 255, blue: 0x38 / 255, alpha: 1)
+        look.background.cornerRadius = 8
+        look.cornerStyle = .fixed
+        look.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 32, bottom: 14, trailing: 32)
+        look.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var text = incoming
+            text.font = UIFont.preferredFont(forTextStyle: .headline)
+            return text
+        }
+        let button = UIButton(configuration: look)
         button.addTarget(self, action: #selector(tapped), for: .touchUpInside)
 
         let stack = UIStackView(arrangedSubviews: [title, button])

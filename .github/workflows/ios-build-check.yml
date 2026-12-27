@@ -27,17 +27,23 @@ jobs:
         run: echo "apps=$(node -p 'JSON.stringify(process.env.APPS.trim().split(/\s+/))')" >> "$GITHUB_OUTPUT"
   probe:
     runs-on: xcode-27
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - run: |
-          xcodebuild -version
-          sw_vers
-          xcrun simctl list runtimes
-          xcrun simctl list devicetypes | grep -E 'Duo|iPhone 18|iPad Pro' || true
-          xcrun simctl help || true
-          xcrun simctl help io || true
-          xcrun simctl help ui || true
-          ls "$(xcode-select -p)/Applications/Simulator.app/Contents/MacOS" || true
+          X=$(dirname "$(xcode-select -p)")
+          echo "== apps"; find "$X" -maxdepth 4 -name '*.app' | head -20
+          echo "== hinge words in headers and interfaces"
+          grep -rilE 'hinge|foldpose|posture' "$X"/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XC*.framework "$X"/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XC*.framework 2>/dev/null | head -20
+          grep -rhiE 'hinge|posture' "$X"/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Headers "$X"/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/Modules 2>/dev/null | head -40
+          echo "== tools"
+          for f in "$(xcrun -f simctl)" "$(xcrun -f devicectl)" /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/CoreSimulator; do echo "-- $f"; strings "$f" 2>/dev/null | grep -iE 'hinge|posture' | head -15; done
+          echo "== Duo profile"
+          P="/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone Duo.simdevicetype"
+          ls "$P/Contents/Resources"; plutil -p "$P/Contents/Resources/capabilities.plist" | grep -iE -B2 -A6 'hinge|posture|screen' | head -60
+          udid=$(xcrun simctl create duo com.apple.CoreSimulator.SimDeviceType.iPhone-Duo)
+          xcrun simctl boot "$udid"; perl -e 'alarm 240; exec @ARGV' xcrun simctl bootstatus "$udid" | tail -2
+          xcrun simctl io "$udid" enumerate | grep -iE 'screen|display|name|power|size|hinge' | head -60
+          echo "== helps"; xcrun devicectl help 2>&1 | head -40; xcrun devicectl device --help 2>&1 | head -40
   compile:
     needs: plan
     runs-on: xcode-27
@@ -81,7 +87,9 @@ jobs:
         run: |
           set -u
           # Packages (Pods, node_modules) are not ours.
-          ours=$(grep -E 'warning:' "$RUNNER_TEMP/build.log" | grep -E "apps/$APP/ios/App/(App/|App\.xcodeproj)|^warning:" | sort -u || true)
+          # Also not ours: the script phases CocoaPods writes ([CP]), and a search path into the
+          # runner's Metal toolchain that does not exist.
+          ours=$(grep -E 'warning:' "$RUNNER_TEMP/build.log" | grep -E "apps/$APP/ios/App/(App/|App\.xcodeproj)|^warning:" | grep -vE "Run script build phase '\[CP\]|ld: warning: search path '/var/run/" | sort -u || true)
           echo "all warning lines: $(grep -c 'warning:' "$RUNNER_TEMP/build.log" || true)"
           [ -z "$ours" ] || { echo "$ours"; echo "::error::warnings in our code"; exit 1; }
       - run: cd "$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator" && ditto -c -k --keepParent App.app "$RUNNER_TEMP/$APP.zip"
