@@ -81,10 +81,11 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
             self.title = title
             if let html = html {
                 self.paper?.removeFromSuperview()
-                let page = WKWebView(frame: CGRect(x: 0, y: 0, width: 794, height: 1123))
+                let page = WKWebView(frame: CGRect(x: -5000, y: 0, width: 794, height: 1123))
                 page.navigationDelegate = self
-                // Under the visible page: in no window it gave the printer nothing, and no panel came up.
-                if let web = self.bridge?.webView { web.superview?.insertSubview(page, belowSubview: web) }
+                // Kept off to the side of the screen while it loads.
+                self.bridge?.webView?.superview?.insertSubview(page, at: 0)
+                Logger.shell.notice("SHELLPRINT html asked \(html.count, privacy: .public)")
                 self.paper = page
                 page.loadHTMLString(html, baseURL: self.bridge?.webView?.url)
             } else if let web = self.bridge?.webView {
@@ -95,8 +96,16 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        NSLog("SHELLPRINT page loaded")
+        Logger.shell.notice("SHELLPRINT page loaded")
         show(webView)
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        Logger.shell.notice("SHELLPRINT failed \(error.localizedDescription, privacy: .public)")
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        Logger.shell.notice("SHELLPRINT failed early \(error.localizedDescription, privacy: .public)")
     }
 
     private func show(_ web: WKWebView) {
@@ -106,7 +115,7 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
         sheet.printInfo = info
         sheet.printFormatter = web.viewPrintFormatter()
         let done: UIPrintInteractionController.CompletionHandler = { [weak self] _, _, error in
-            NSLog("SHELLPRINT closed %@", error?.localizedDescription ?? "")
+            Logger.shell.notice("SHELLPRINT closed \(error?.localizedDescription ?? "", privacy: .public)")
             if web === self?.paper {
                 web.removeFromSuperview()
                 self?.paper = nil
@@ -117,9 +126,15 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
             sheet.present(from: CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1), in: view, animated: true, completionHandler: done)
         } else {
             let shown = sheet.present(animated: true, completionHandler: done)
-            NSLog("SHELLPRINT panel asked, shown %d", shown ? 1 : 0)
+            Logger.shell.notice("SHELLPRINT panel asked, shown \(shown, privacy: .public)")
         }
     }
+}
+
+import os
+
+extension Logger {
+    static let shell = Logger(subsystem: "shell", category: "print")
 }
 
 import CoreLocation

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run on the GitHub runner: ci/ios-shots.sh pictures|depth <app folder> <App.app> [iphone|duo|ipad]
+# Run on the GitHub runner: ci/ios-shots.sh pictures|depth|print <app folder> <App.app> [iphone|duo|ipad]
 set -uo pipefail
 mode=$1 app=$2 built=$3
 export SHOTS="$PWD/shots"
@@ -59,6 +59,22 @@ brew list xcodegen >/dev/null 2>&1 || brew install xcodegen >/dev/null
 xcodebuild build-for-testing -project ci/uitest/Shots.xcodeproj -scheme Shots -derivedDataPath "$RUNNER_TEMP/ui" \
   -destination 'generic/platform=iOS Simulator' ARCHS=arm64 > "$RUNNER_TEMP/ui.log" 2>&1 || { grep -E 'error:' "$RUNNER_TEMP/ui.log" | head -20; exit 1; }
 
+# A test build: the same app showing a page from ci/ in place of the live site.
+page() {
+  rm -rf "$RUNNER_TEMP/page.app"
+  cp -R "$built" "$RUNNER_TEMP/page.app"
+  cp "ci/$1.html" "$RUNNER_TEMP/page.app/public/index.html"
+  node -e 'const f=process.argv[1],fs=require("fs"),c=JSON.parse(fs.readFileSync(f));delete c.server;fs.writeFileSync(f,JSON.stringify(c))' "$RUNNER_TEMP/page.app/capacitor.config.json"
+  xcrun simctl uninstall "$udid" "$id"
+  xcrun simctl privacy "$udid" reset all "$id"
+  xcrun simctl install "$udid" "$RUNNER_TEMP/page.app"
+}
+
+printing() {
+  page shell-test; run testShellPages "$app-shell"
+  xcrun simctl spawn "$udid" log show --last 8m --style compact --predicate 'subsystem == "shell"' | grep SHELLPRINT | cut -c1-220
+}
+
 if [ "$mode" = pictures ]; then
   short=$4 BOTH=
   case $short in
@@ -70,6 +86,10 @@ if [ "$mode" = pictures ]; then
   xcrun simctl install "$udid" "$built"
   run testPictures "$app-$short"
   run testNoticeOnce "$app-$short"
+  done_with_device
+elif [ "$mode" = print ]; then
+  device iPhone-18-Pro
+  printing
   done_with_device
 else
   device iPhone-18-Pro
@@ -90,21 +110,10 @@ else
   xcrun devicectl device settings biometrics --device "$udid" --disable -q
   xcrun simctl location "$udid" set 3.0300,101.7600
 
-  # A test build: the same app showing a page from ci/ in place of the live site.
-  page() {
-    rm -rf "$RUNNER_TEMP/page.app"
-    cp -R "$built" "$RUNNER_TEMP/page.app"
-    cp "ci/$1.html" "$RUNNER_TEMP/page.app/public/index.html"
-    node -e 'const f=process.argv[1],fs=require("fs"),c=JSON.parse(fs.readFileSync(f));delete c.server;fs.writeFileSync(f,JSON.stringify(c))' "$RUNNER_TEMP/page.app/capacitor.config.json"
-    xcrun simctl uninstall "$udid" "$id"
-    xcrun simctl privacy "$udid" reset all "$id"
-    xcrun simctl install "$udid" "$RUNNER_TEMP/page.app"
-  }
   page geolocation-test; run testLocation "$app-precise"
   page geolocation-test; run testApproximateLocation "$app-approximate"
   page camera-test; run testCamera "$app-camera"
-  page shell-test; run testShellPages "$app-shell"
-  xcrun simctl spawn "$udid" log show --last 6m --style compact --predicate 'eventMessage CONTAINS "SHELLPRINT"' | grep SHELLPRINT | cut -c1-200
+  printing
   done_with_device
 fi
 

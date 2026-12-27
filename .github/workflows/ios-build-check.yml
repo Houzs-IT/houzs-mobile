@@ -9,6 +9,10 @@ on:
         description: "also run the apps on simulators"
         type: boolean
         default: true
+      print_only:
+        description: "only the download, window and print pages"
+        type: boolean
+        default: false
       depth_only:
         description: "only the deeper Hookka Worker checks, no pictures per device"
         type: boolean
@@ -137,7 +141,7 @@ jobs:
           name: app-hookka-worker
           path: ${{ runner.temp }}
       - run: ditto -x -k "$RUNNER_TEMP/hookka-worker.zip" "$RUNNER_TEMP/built"
-      - run: ci/ios-shots.sh depth hookka-worker "$RUNNER_TEMP/built/App.app"
+      - run: ci/ios-shots.sh ${{ inputs.print_only && 'print' || 'depth' }} hookka-worker "$RUNNER_TEMP/built/App.app"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
