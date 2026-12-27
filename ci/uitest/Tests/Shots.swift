@@ -17,7 +17,7 @@ final class Shots: XCTestCase {
     private func shot(_ name: String) {
         let png = XCUIScreen.main.screenshot().pngRepresentation
         XCTAssertNoThrow(try png.write(to: URL(fileURLWithPath: "\(out)/\(prefix)-\(name).png")))
-        print("SHOT \(prefix)-\(name) windows=\(app.windows.count)")
+        print("SHOT \(prefix)-\(name) windows=\(app.state == .runningForeground ? app.windows.count : 0)")
         // The Duo has two screens; the script outside takes each of them too.
         if env["BOTH"] == "1" { host("screens \(prefix)-\(name)") }
     }

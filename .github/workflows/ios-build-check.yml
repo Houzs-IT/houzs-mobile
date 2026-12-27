@@ -9,6 +9,10 @@ on:
         description: "also run the apps on simulators"
         type: boolean
         default: true
+      depth_only:
+        description: "only the deeper Hookka Worker checks, no pictures per device"
+        type: boolean
+        default: false
 permissions:
   contents: read
 env:
@@ -85,7 +89,7 @@ jobs:
           retention-days: 3
   pictures:
     needs: [plan, compile]
-    if: inputs.pictures
+    if: inputs.pictures && !inputs.depth_only
     runs-on: xcode-27
     timeout-minutes: 40
     strategy:

@@ -101,6 +101,7 @@ else
   page geolocation-test; run testApproximateLocation "$app-approximate"
   page camera-test; run testCamera "$app-camera"
   page shell-test; run testShellPages "$app-shell"
+  xcrun simctl spawn "$udid" log show --last 6m --style compact --predicate 'eventMessage CONTAINS "SHELLPRINT"' | grep SHELLPRINT | cut -c1-200
   done_with_device
 fi
 
