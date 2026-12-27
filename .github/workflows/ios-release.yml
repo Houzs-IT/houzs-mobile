@@ -20,7 +20,7 @@ concurrency: ios-release-${{ inputs.app }}
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    runs-on: xcode-27
     environment: app-store
     timeout-minutes: 45
     defaults:
