@@ -30,11 +30,11 @@ jobs:
     timeout-minutes: 12
     steps:
       - run: |
-          for c in "orientation" "simulate" "appResize" "settings"; do echo "== $c"; xcrun devicectl help device $c 2>&1 | sed -n '/USAGE/p;/SUBCOMMANDS/,$p;/OPTIONS:/,+0p'; done
-          for c in $(xcrun devicectl help device simulate 2>&1 | sed -n '/SUBCOMMANDS/,/See/p' | awk '/^  [a-z]/{print $1}'); do echo "== simulate $c"; xcrun devicectl help device simulate $c 2>&1 | sed -n '/OVERVIEW/,/OUTPUT OPTIONS/p;/ARGUMENTS/,/USAGE_END/p' | grep -vE 'json|verbose|quiet|log-output|timeout' | head -30; done
-          udid=$(xcrun simctl create duo com.apple.CoreSimulator.SimDeviceType.iPhone-Duo)
-          xcrun simctl boot "$udid"; perl -e 'alarm 240; exec @ARGV' xcrun simctl bootstatus "$udid" | tail -2
-          xcrun devicectl list devices 2>&1 | head
+          X=$(dirname "$(xcode-select -p)")
+          for c in "orientation set" "orientation rotate" "settings biometrics" "simulate biometrics"; do echo "== $c"; xcrun devicectl help device $c 2>&1 | sed -n '/USAGE/,$p' | grep -vE 'json|verbose|quiet|log-output|timeout'; done
+          echo "== files that speak of a hinge"
+          grep -rlE 'hingeAngle|HingeAngle|setHinge|hinge-angle|foldState' "$X/SharedFrameworks" "$X/Developer/Library/PrivateFrameworks" "$X/Applications/DeviceHub.app" /Library/Developer/PrivateFrameworks /Library/Developer/DeviceKit 2>/dev/null | head -20 > /tmp/h; cat /tmp/h
+          while read -r f; do echo "-- $f"; strings "$f" | grep -iE 'hingeAngle|setHinge|hinge-angle|foldState|--hinge|posture' | sort -u | head -25; done < <(head -8 /tmp/h)
   compile:
     needs: plan
     runs-on: xcode-27
