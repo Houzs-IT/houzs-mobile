@@ -53,6 +53,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /// permission. Routing navigator.geolocation through the native plugin leaves
 /// only the iOS permission, which is asked once and remembered.
 class MainViewController: CAPBridgeViewController {
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+
+    /// The web view starts below the clock, as on Android: not every page of every site leaves room for it.
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        guard let web = bridge?.webView else { return }
+        let root = UIView(frame: UIScreen.main.bounds)
+        root.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
+        view = root
+        root.addSubview(web)
+        web.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: root.safeAreaLayoutGuide.topAnchor),
+            web.leadingAnchor.constraint(equalTo: root.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+            web.bottomAnchor.constraint(equalTo: root.bottomAnchor)
+        ])
+    }
+
     override func capacitorDidLoad() {
         guard let webView = bridge?.webView else { return }
         webView.allowsBackForwardNavigationGestures = true
