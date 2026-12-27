@@ -87,7 +87,9 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
                 if let web = shown { web.superview?.insertSubview(page, belowSubview: web) }
                 Logger.shell.notice("SHELLPRINT html asked \(html.count, privacy: .public)")
                 self.paper = page
-                page.loadHTMLString(html, baseURL: self.bridge?.webView?.url)
+                // Only a web address can serve as the base: with the app's own scheme nothing loads.
+                let address = shown?.url
+                page.loadHTMLString(html, baseURL: address?.scheme?.hasPrefix("http") == true ? address : nil)
                 self.showWhenLoaded(page, checksLeft: 50)
             } else if let web = self.bridge?.webView {
                 self.show(web)
@@ -104,7 +106,10 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
                 self.showWhenLoaded(page, checksLeft: checksLeft - 1)
             } else {
                 Logger.shell.notice("SHELLPRINT page loading \(page.isLoading, privacy: .public), checks left \(checksLeft, privacy: .public)")
-                self.show(page)
+                page.evaluateJavaScript("document.body.innerText.length") { length, _ in
+                    Logger.shell.notice("SHELLPRINT text on the page \((length as? Int) ?? -1, privacy: .public)")
+                    self.show(page)
+                }
             }
         }
     }
