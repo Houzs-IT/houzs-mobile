@@ -30,6 +30,14 @@ final class Shots: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: path), "the script did not run \(command)")
     }
 
+    /// Opens the app with simctl: XCUIApplication.launch() now and then failed here with
+    /// "does not have a process ID".
+    private func open() {
+        app.terminate()
+        host("open")
+        wait(3)
+    }
+
     private var agree: XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'I agree'")).firstMatch }
     private var unlock: XCUIElement { app.buttons["Unlock / 解锁"] }
 
@@ -83,7 +91,7 @@ final class Shots: XCTestCase {
 
     /// Run after testPictures has agreed once.
     func testNoticeOnce() {
-        app.launch()
+        open()
         passLock()
         wait(8)
         XCTAssertFalse(agree.exists, "the notice came back")
@@ -140,7 +148,7 @@ final class Shots: XCTestCase {
 
     /// The location test page, with the system's own question answered here.
     func testLocation() {
-        app.launch()
+        open()
         let allow = alertButton(["Allow While Using App"])
         XCTAssertNotNil(allow, "no location question")
         shot("location-question")
@@ -153,7 +161,7 @@ final class Shots: XCTestCase {
     /// Precise switched off in Settings (this simulator's question has no switch for it), then the
     /// app's own message in three languages.
     func testApproximateLocation() {
-        app.launch()
+        open()
         let allow = alertButton(["Allow While Using App"])
         XCTAssertNotNil(allow, "no location question")
         allow?.tap()
@@ -180,7 +188,7 @@ final class Shots: XCTestCase {
         shot("settings")
         settings.terminate()
 
-        app.launch()
+        open()
         passLock()
         wait(8)
         shot("message")
@@ -189,7 +197,7 @@ final class Shots: XCTestCase {
 
     /// A simulator has no camera: WebKit gives a made-up one and may not ask at all.
     func testCamera() {
-        app.launch()
+        open()
         if let allow = alertButton(["Allow", "OK"]) {
             shot("camera-question")
             allow.tap()
@@ -204,7 +212,7 @@ final class Shots: XCTestCase {
     /// ci/shell-test.html runs its next step on every launch.
     func testShellPages() {
         for step in ["download", "window", "print", "frame"] {
-            app.launch()
+            open()
             passLock()
             // Started by hand, so that no step runs behind the lock.
             let run = app.webViews.buttons["Run step"]

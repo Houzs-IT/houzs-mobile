@@ -15,6 +15,7 @@ serve() {
     if [ -f "$SHOTS/.command" ]; then
       read -r verb arg < "$SHOTS/.command" || true
       case "$verb" in
+        open) xcrun simctl launch "$udid" "$id" ;;
         enroll) xcrun devicectl device settings biometrics --device "$udid" --enable -q ;;
         match) xcrun devicectl device simulate biometrics --device "$udid" --success -q ;;
         nomatch) xcrun devicectl device simulate biometrics --device "$udid" --failure -q ;;
