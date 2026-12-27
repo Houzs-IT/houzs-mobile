@@ -4,9 +4,8 @@ class MainViewController: CAPBridgeViewController {
     /// The web view starts below the clock, as on Android: not every page of every site leaves room for it.
     override func viewDidLoad() {
         super.viewDidLoad()
-        AppLock.shared.start()
         guard let web = bridge?.webView else { return }
-        let root = UIView(frame: UIScreen.main.bounds)
+        let root = UIView(frame: web.frame)
         root.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
         view = root
         root.addSubview(web)
@@ -37,9 +36,42 @@ class MainViewController: CAPBridgeViewController {
 class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
     let identifier = "ShellPlugin"
     let jsName = "Shell"
-    let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "printPage", returnType: CAPPluginReturnPromise)]
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "printPage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "consent", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise)
+    ]
     private var paper: WKWebView?
     private var title = "Document"
+    private static var cleared = false
+    private static var toldApproximate = false
+
+    /// The last download can be a payslip. It goes when the app starts again from nothing.
+    override func load() {
+        guard !ShellPlugin.cleared else { return }
+        ShellPlugin.cleared = true
+        if let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {
+            try? FileManager.default.removeItem(at: caches.appendingPathComponent("downloads"))
+        }
+    }
+
+    /// The version of the first-launch notice that was agreed to; given a version, it is stored.
+    @objc func consent(_ call: CAPPluginCall) {
+        if let version = call.getInt("version") { UserDefaults.standard.set(version, forKey: "shellConsent") }
+        call.resolve(["version": UserDefaults.standard.integer(forKey: "shellConsent")])
+    }
+
+    /// True once per launch when the person turned precise location off.
+    @objc func approximateLocation(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let manager = CLLocationManager()
+            let status = manager.authorizationStatus
+            let allowed = status == .authorizedWhenInUse || status == .authorizedAlways
+            let tell = allowed && manager.accuracyAuthorization == .reducedAccuracy && !ShellPlugin.toldApproximate
+            if tell { ShellPlugin.toldApproximate = true }
+            call.resolve(["tell": tell])
+        }
+    }
 
     @objc func printPage(_ call: CAPPluginCall) {
         let html = call.getString("html")
@@ -68,10 +100,16 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin, WKNavigationDelegate {
         let sheet = UIPrintInteractionController.shared
         sheet.printInfo = info
         sheet.printFormatter = web.viewPrintFormatter()
-        sheet.present(animated: true, completionHandler: nil)
+        // An iPad shows the print panel as a popover, which needs a place to point from.
+        if UIDevice.current.userInterfaceIdiom == .pad, let view = bridge?.webView {
+            sheet.present(from: CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1), in: view, animated: true, completionHandler: nil)
+        } else {
+            sheet.present(animated: true, completionHandler: nil)
+        }
     }
 }
 
+import CoreLocation
 import LocalAuthentication
 
 /// The phone's own unlock (Face ID, Touch ID or the passcode) when the app is opened, or comes back
@@ -85,11 +123,18 @@ final class AppLock: NSObject {
     private var askWhenActive = false
     private var context: LAContext?
     private var started = false
-
-    private var appWindow: UIWindow? { UIApplication.shared.delegate?.window ?? nil }
+    /// The scene's window. The application itself has none once an app uses scenes.
+    private weak var appWindow: UIWindow?
     private var appName: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "" }
 
-    func start() {
+    /// Called with the window of each scene that connects. A system can drop the scene of an app in
+    /// the background and connect a new one, and a cover that is up has to move to it.
+    func guardWindow(_ window: UIWindow) {
+        appWindow = window
+        if let cover = cover {
+            cover.windowScene = window.windowScene
+            window.accessibilityElementsHidden = true
+        }
         guard !started else { return }
         started = true
         let center = NotificationCenter.default
@@ -143,7 +188,7 @@ final class AppLock: NSObject {
     }
 
     private func lock() {
-        guard secured() else { return }
+        guard secured(), let scene = appWindow?.windowScene else { return }
         askWhenActive = true
         guard cover == nil else { return }
         appWindow?.endEditing(true)
@@ -151,7 +196,7 @@ final class AppLock: NSObject {
         let screen = LockViewController()
         screen.name = appName
         screen.unlock = { [weak self] in self?.ask() }
-        let window = UIWindow(frame: UIScreen.main.bounds)
+        let window = UIWindow(windowScene: scene)
         window.windowLevel = .alert + 1
         window.rootViewController = screen
         window.makeKeyAndVisible()

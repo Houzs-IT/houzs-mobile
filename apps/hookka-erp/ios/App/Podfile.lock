@@ -1,22 +1,51 @@
 PODS:
-  - Capacitor (7.6.11):
+  - Capacitor (8.7.2):
     - CapacitorCordova
-  - CapacitorCordova (7.6.11)
+  - CapacitorCordova (8.7.2)
+  - CapacitorFilesystem (8.1.7):
+    - Capacitor
+    - IONFilesystemLib (= 2.0.1)
+  - CapacitorFileViewer (2.0.6):
+    - Capacitor
+    - IONFileViewerLib (~> 2.0.0)
+  - CapacitorShare (8.0.4):
+    - Capacitor
+  - IONFilesystemLib (2.0.1)
+  - IONFileViewerLib (2.0.0)
 
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
   - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorFilesystem (from `../../node_modules/@capacitor/filesystem`)"
+  - "CapacitorFileViewer (from `../../node_modules/@capacitor/file-viewer`)"
+  - "CapacitorShare (from `../../node_modules/@capacitor/share`)"
+
+SPEC REPOS:
+  trunk:
+    - IONFilesystemLib
+    - IONFileViewerLib
 
 EXTERNAL SOURCES:
   Capacitor:
     :path: "../../node_modules/@capacitor/ios"
   CapacitorCordova:
     :path: "../../node_modules/@capacitor/ios"
+  CapacitorFilesystem:
+    :path: "../../node_modules/@capacitor/filesystem"
+  CapacitorFileViewer:
+    :path: "../../node_modules/@capacitor/file-viewer"
+  CapacitorShare:
+    :path: "../../node_modules/@capacitor/share"
 
 SPEC CHECKSUMS:
-  Capacitor: 250655b65c8096215ac00b830c54cfb191c6d863
-  CapacitorCordova: 80bf3c6082e7a03b1dbbef63ffe2b33534a07581
+  Capacitor: 756f613756c20a647389107138cfcfa797224cb0
+  CapacitorCordova: 2fb63c8d99489b99c7ffd547d8ed2274a3ea47e1
+  CapacitorFilesystem: 12a2ec0013f4fc6a8fcaee8f4cea9d5a498a91d0
+  CapacitorFileViewer: 80395b8a35cac437f0d11b09459bf57527ec4fa3
+  CapacitorShare: 6b4a66fd5e3426e375cf188abe4f651f04092f0a
+  IONFilesystemLib: 306469e4c563f61de82d7bca2bbfed9e64d1b2d2
+  IONFileViewerLib: 665aa5918754112a5c1bba18860aa78c830c961e
 
-PODFILE CHECKSUM: e5aad413742a07f9e736126612b43b6c058babcd
+PODFILE CHECKSUM: ce40104e8c8d9c00fcee12203598ec4cc9253987
 
 COCOAPODS: 1.17.0
