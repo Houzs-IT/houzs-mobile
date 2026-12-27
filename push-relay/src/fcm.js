@@ -40,10 +40,10 @@ async function mint(config, fetcher, now) {
   return accessToken;
 }
 
-export async function sendFcm(config, message, alert, fetcher, now) {
+export async function sendFcm(config, app, message, alert, fetcher, now) {
   let accessToken;
   try {
-    accessToken = await cachedToken(accessTokens, config.id, now, 50 * 60 * 1000, () => mint(config, fetcher, now));
+    accessToken = await cachedToken(accessTokens, config, now, 50 * 60 * 1000, () => mint(config, fetcher, now));
   } catch (error) {
     return failed(error.message === "setup" ? "setup" : "temporary");
   }
@@ -56,7 +56,13 @@ export async function sendFcm(config, message, alert, fetcher, now) {
         notification: { body: alert.body },
         data: alert.data,
         // tag, not collapse_key: Google keeps only four collapse keys per phone.
-        android: { priority: "HIGH", ...(alert.collapse ? { notification: { tag: alert.collapse } } : {}) },
+        // The six apps share one Google project, so the app is named here or Google would not check it.
+        android: {
+          priority: "HIGH",
+          restricted_package_name: app,
+          ...(alert.lifeSeconds ? { ttl: `${alert.lifeSeconds}s` } : {}),
+          ...(alert.collapse ? { notification: { tag: alert.collapse } } : {}),
+        },
       },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),

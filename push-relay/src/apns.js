@@ -21,7 +21,7 @@ export async function apnsConfig(env) {
 
 export async function sendApns(config, app, message, alert, fetcher, now) {
   // Apple refuses a token older than an hour, and one remade more than every 20 minutes.
-  const jwt = await cachedToken(providerTokens, config.id, now, 45 * 60 * 1000, () =>
+  const jwt = await cachedToken(providerTokens, config, now, 45 * 60 * 1000, () =>
     signJwt({ alg: "ES256", kid: config.keyId }, { iss: config.teamId, iat: Math.floor(now / 1000) }, config.key, SIGN),
   );
   const res = await fetcher(`${HOST}/3/device/${message.token}`, {
@@ -31,6 +31,7 @@ export async function sendApns(config, app, message, alert, fetcher, now) {
       "apns-topic": app,
       "apns-push-type": "alert",
       "apns-priority": "10",
+      ...(alert.lifeSeconds ? { "apns-expiration": String(Math.floor(now / 1000) + alert.lifeSeconds) } : {}),
       ...(alert.collapse ? { "apns-collapse-id": alert.collapse } : {}),
     },
     body: JSON.stringify({ aps: { alert: { body: alert.body }, sound: "default" }, ...alert.data }),

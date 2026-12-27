@@ -96,7 +96,7 @@ The answer has one result per message, in the same order:
 | result | meaning | what the system does |
 |---|---|---|
 | `sent` | Google or Apple accepted it. Not proof that the phone showed it. | Nothing. |
-| `dead` | Google said `UNREGISTERED`, or Apple answered 410. | Delete that phone's row. |
+| `dead` | Google said `UNREGISTERED`, or Apple answered 410. | Delete that phone's row. If every message of a batch of several comes back `dead`, delete nothing and report a set-up fault. |
 | `not_configured` | The key for that platform is missing or unreadable, or the daily counter is not there. | Change nothing. Say alerts are not available. |
 | `failed` `token_rejected` | This token was refused. A wrong setting on our side can look the same. | Keep the row. Disable it (do not delete) after 3 such failures on different days. |
 | `failed` `temporary` | Busy, down, timed out or unreachable. | Keep the row. |

@@ -2,7 +2,7 @@ import { apnsConfig, sendApns, validApnsToken } from "./apns.js";
 import { fcmConfig, sendFcm, validFcmToken } from "./fcm.js";
 import { reserve } from "./counter.js";
 import { NOT_CONFIGURED, failed } from "./results.js";
-import { TYPES, sentence } from "./types.js";
+import { LIFE_SECONDS, TYPES, sentence } from "./types.js";
 
 // Which system may send to which app. The app ids are the ones in ../apps.tsv.
 export const CALLERS = {
@@ -108,11 +108,11 @@ async function send(request, env, name, caller, fetcher, now) {
   async function work() {
     for (let i = waiting.shift(); i !== undefined; i = waiting.shift()) {
       const message = messages[i];
-      const alert = { body: sentence(type, message.lang), data, collapse };
+      const alert = { body: sentence(type, message.lang), data, collapse, lifeSeconds: LIFE_SECONDS[type] };
       try {
         results[i] =
           message.platform === "android"
-            ? await sendFcm(configs.android, message, alert, fetcher, now)
+            ? await sendFcm(configs.android, app, message, alert, fetcher, now)
             : await sendApns(configs.ios, app, message, alert, fetcher, now);
       } catch {
         // The error is not logged: a network error can quote the address, which holds the phone's token.

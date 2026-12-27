@@ -46,7 +46,7 @@ test("sends to Google and Apple with the fixed words in the phone's language", a
     token: ANDROID,
     notification: { body: TYPES.leave_answer.ms },
     data: { type: "leave_answer", ref: "notice-7" },
-    android: { priority: "HIGH", notification: { tag: "notice-7" } },
+    android: { priority: "HIGH", restricted_package_name: "com.hookka.worker", notification: { tag: "notice-7" } },
   });
   const [apple] = providers.seen.apns;
   assert.equal(apple.headers["apns-topic"], "com.hookka.worker");
@@ -301,4 +301,32 @@ test("answers are not to be kept, and the settings keep addresses out of traces 
   const config = JSON.parse(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, ""));
   assert.equal(config.preview_urls, false);
   assert.equal(config.observability.traces.enabled, false);
+});
+
+test("a clock reminder expires after an hour; an answer does not", async () => {
+  const providers = fakeProviders(keys);
+  const env = makeEnv();
+  await call(env, providers, alert({ type: "clock_in", messages: [android(), ios()] }));
+  await call(env, providers, alert({ messages: [android(), ios()] }));
+  assert.deepEqual(providers.seen.fcm.map((m) => m.android.ttl), ["3600s", undefined]);
+  assert.deepEqual(providers.seen.apns.map((m) => m.headers["apns-expiration"]), [String(NOW / 1000 + 3600), undefined]);
+});
+
+test("a sign-in left hanging by one request does not block the next", async () => {
+  const fresh = makeKeys();
+  const env = makeEnv(fresh.env);
+  const stuck = fakeProviders(fresh, { oauth: () => new Promise(() => {}) });
+  void call(env, stuck, alert());
+  while (stuck.seen.tokenMints === 0) await new Promise((done) => setImmediate(done));
+  const waited = new Promise((done) => setTimeout(() => done("stuck"), 1000));
+  const next = call(env, fakeProviders(fresh), alert()).then((res) => statuses(res)[0]);
+  assert.equal(await Promise.race([next, waited]), "sent");
+});
+
+test("a refused sign-in is tried once for the whole batch", async () => {
+  const fresh = makeKeys();
+  const providers = fakeProviders(fresh, { oauth: () => new Response("", { status: 400 }) });
+  const res = await call(makeEnv(fresh.env), providers, alert({ messages: Array.from({ length: 20 }, () => android()) }));
+  assert.ok(statuses(res).every((s) => s === "failed:setup"));
+  assert.equal(providers.seen.tokenMints, 1);
 });

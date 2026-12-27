@@ -17,12 +17,13 @@ export async function signJwt(header, claims, key, algorithm) {
   return `${input}.${b64url(signature)}`;
 }
 
-// One token per credential, shared by every send in a batch. A failed mint is not kept.
-export function cachedToken(cache, cacheKey, now, lifeMs, mint) {
-  const hit = cache.get(cacheKey);
+// One token per credential. Only a finished token outlives the request: a promise left behind by a
+// cancelled request may never settle. `config` belongs to one request, so its batch shares one try.
+export async function cachedToken(cache, config, now, lifeMs, mint) {
+  const hit = cache.get(config.id);
   if (hit && now - hit.at < lifeMs) return hit.value;
-  const value = mint();
-  cache.set(cacheKey, { at: now, value });
-  value.catch(() => cache.delete(cacheKey));
+  config.pending ??= mint();
+  const value = await config.pending;
+  cache.set(config.id, { at: now, value });
   return value;
 }

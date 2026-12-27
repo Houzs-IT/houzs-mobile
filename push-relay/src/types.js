@@ -198,3 +198,6 @@ export function sentence(type, lang) {
   const words = TYPES[type];
   return Object.hasOwn(words, lang) ? words[lang] : words.en;
 }
+
+// Alerts that are wrong once the moment has passed. A phone that is off longer never shows them.
+export const LIFE_SECONDS = { clock_in: 3600, clock_out: 3600, passkey_today: 12 * 3600 };
