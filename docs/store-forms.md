@@ -6,10 +6,9 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 
 ## Fix or decide before submitting
 
-1. The Conts: the location sentence in the app, the first-launch notice and the privacy page speak of job and delivery stops and an assigned trip. The web system reads location only when a cleaner or technician clocks in with a selfie, and it has no trip tracking and no QR scanner. Make the texts match the system (or the system match the texts) before the review. The answers below describe what the system does.
-2. Houzs ERP, Hookka ERP and The Conts ERP have a mail screen. Their privacy manifests and privacy pages do not list emails or messages. If staff send mail from the phone app, add "Emails or Text Messages" (Apple) and "Emails" (Google) to all three, on the privacy page and in the manifests.
-3. The Connects manifest lists "Contacts" for customer contacts; the three ERP manifests hold customer and supplier contacts too and do not. The tables below follow the manifests.
-4. Hookka and The Conts apps: sign and date the authorisation letters and attach them (see Refusals, 5.2.1).
+1. Photo and video pickers: Houzs ERP, Hookka ERP and The Conts ERP let staff record a video from a file button, and their Info.plist has no microphone purpose string. Record a video on a real iPhone in each before submitting; if the app closes, add the string and declare audio.
+2. The ERP systems hold employee identity card or passport numbers in their HR screens. The tables declare that only for Houzs HR. Decide whether to declare "Other Data Types" (Apple) and "Personal info: other info" (Google) for the ERPs too.
+3. Hookka and The Conts apps: sign and date the authorisation letters and attach them (see Refusals, 5.2.1).
 
 ## Before submitting
 
@@ -196,19 +195,21 @@ All six: the app uses only the encryption built into iOS and Android (HTTPS and 
 
 For all six: data is collected; every item is linked to the user; none is used for tracking; the only purpose is App Functionality. This is what each `PrivacyInfo.xcprivacy` declares; tick exactly these.
 
+Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-store/app-privacy-details/) and [Google](https://support.google.com/googleplay/android-developer/answer/10787469) both mean the user's own contacts (phone, address book, social graph), which no app reads; the customer, guest, supplier and emergency contact records are declared as Name, Email Address, Phone Number and Physical Address.
+
 | Data type | Hookka Worker | Hookka ERP | Houzs ERP | The Conts ERP | Houzs HR | Connects |
 | --- | --- | --- | --- | --- | --- | --- |
 | Name | yes | yes | yes | yes | yes | yes |
 | Email Address | no | yes | yes | yes | yes | yes |
-| Phone Number | no | no | no | no | yes | no |
-| Physical Address | no | no | no | no | yes | no |
-| User ID (employee number) | yes | no | no | no | no | no |
-| Contacts | no | no | no | no | yes | yes |
+| Phone Number | no | yes | yes | yes | yes | yes |
+| Physical Address | no | yes | yes | yes | yes | no |
+| User ID (employee number, staff code) | yes | no | yes | yes | no | no |
+| Contacts | no | no | no | no | no | no |
 | Photos or Videos | yes | yes | yes | yes | yes | yes |
 | Audio Data | no | no | no | no | no | yes |
-| Emails or Text Messages | no | no | no | no | no | yes |
+| Emails or Text Messages | no | yes | yes | yes | no | yes |
 | Precise Location | yes | no | yes | yes | yes | no |
-| Payment Info (bank account) | no | no | no | no | yes | no |
+| Payment Info (bank account) | yes | yes | yes | yes | yes | no |
 | Other Financial Info | yes | yes | yes | yes | yes | yes |
 | Health | no | no | no | no | yes | no |
 | Sensitive Info (race, religion) | no | no | no | no | yes | no |
@@ -219,26 +220,28 @@ For all six: data is collected; every item is linked to the user; none is used f
 
 ## Google Play: Data safety
 
-For all six: data is collected; it is encrypted in transit; none is "shared" (hosting, database, email, error monitoring and AI providers work for us as service providers; for Connects, messages go through WhatsApp because the staff member sends them; Houzs HR sends payroll filings to government bodies and the bank as the law requires); users can ask for deletion (the app's privacy page, section `#delete`). Purpose for every row: app functionality and account management; for diagnostics also fraud prevention, security and compliance.
+For all six: data is collected; it is encrypted in transit; none is "shared" (hosting, database, email, error monitoring and AI providers work for us as service providers; for Connects, messages go through WhatsApp because the staff member sends them; in the three ERPs, email goes to the people the staff member addresses it to; Houzs HR sends payroll filings to government bodies and the bank as the law requires); users can ask for deletion ("Request account removal" in the app, or the email on the privacy page, section `#delete`). Purpose for every row: app functionality and account management; for diagnostics also fraud prevention, security and compliance.
 
 | Data type | Hookka Worker | Hookka ERP | Houzs ERP | The Conts ERP | Houzs HR | Connects |
 | --- | --- | --- | --- | --- | --- | --- |
 | Personal info: name | yes | yes | yes | yes | yes | yes |
 | Personal info: email address | no | yes | yes | yes | yes | yes |
-| Personal info: user IDs (employee number) | yes | no | no | no | no | no |
-| Personal info: address; phone number | no | no | no | no | yes | no |
+| Personal info: user IDs (employee number, staff code) | yes | no | yes | yes | no | no |
+| Personal info: address | no | yes | yes | yes | yes | no |
+| Personal info: phone number | no | yes | yes | yes | yes | yes |
 | Personal info: race and ethnicity; religious beliefs | no | no | no | no | yes | no |
 | Personal info: other info (identity card, date of birth, family) | no | no | no | no | yes | no |
-| Financial info: user payment info (bank account) | no | no | no | no | yes | no |
+| Financial info: user payment info (bank account) | yes | yes | yes | yes | yes | no |
 | Financial info: other financial info (payslips, business records, payment slips) | yes | yes | yes | yes | yes | yes |
 | Health and fitness: health info (medical certificates and claims) | no | no | no | no | yes | no |
 | Location: approximate and precise | yes | no | yes | yes | yes | no |
+| Messages: emails | no | yes | yes | yes | no | no |
 | Messages: other in-app messages | no | no | no | no | no | yes |
 | Photos and videos: photos | yes | yes | yes | yes | yes | yes |
 | Photos and videos: videos | no | yes | yes | yes | no | yes |
 | Audio files: voice or sound recordings | no | no | no | no | no | yes |
 | Files and docs | no | yes | yes | yes | yes | yes |
-| Contacts | no | no | no | no | yes | yes |
+| Contacts | no | no | no | no | no | no |
 | App activity: other user-generated content | no | yes | yes | yes | yes | yes |
 | App info and performance: crash logs, diagnostics | yes | yes | yes | yes | yes | yes |
 
@@ -294,9 +297,9 @@ If the letter is not accepted, that company opens its own developer account.
 > Thank you. We have checked the review account: it signs in from outside Malaysia with no code. Steps: STEPS. The server is running. A screen recording of the function on a real device is attached.
 
 **Apple 5.1.1(v), if raised (account deletion)**
-> Users cannot create accounts in the app: the company creates each one for its employee and removes it. An employee can ask for deletion at any time at it@houzscentury.com, as the privacy policy says.
+> Users cannot create accounts in the app: the company creates each one for its employee and removes it. An employee can ask for removal inside the app at any time: WHERE > "Request account removal", which sends the request to TEAM. The privacy policy also gives it@houzscentury.com. The review account shows the item.
 
-If Apple insists, add a "Request account removal" item to the profile screen of that system.
+WHERE and TEAM: Hookka Worker: Me screen, IT. Hookka ERP: Change password screen, IT. Houzs ERP: your profile, IT. The Conts ERP: My account (field staff: Me), IT. Houzs HR: Settings, HR. Connects: your profile, IT. Do not press the send button with a review account on a live system. Send this reply only once that system's release with the item is live.
 
 **Google: web view or "webview spam"**
 > APP is our own company's system, shown by the company that operates it (or with the written permission of its related company, attached). It is not for affiliate traffic. It adds app lock, printing, file viewing and an offline page, and uses the camera, location or microphone where the work needs it.
