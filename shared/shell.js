@@ -3,6 +3,11 @@
 (function () {
   if (window.top !== window || window.__shell) return;
 
+  // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
+  var media = window.matchMedia;
+  window.matchMedia = function (q) { return media.call(window, /display-mode:\s*standalone/.test(q) ? "all" : q); };
+  try { Object.defineProperty(navigator, "standalone", { value: true, configurable: true }); } catch (e) {}
+
   var blobs = Object.create(null);
   var create = URL.createObjectURL;
   var revoke = URL.revokeObjectURL;

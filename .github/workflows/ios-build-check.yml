@@ -11,7 +11,7 @@ jobs:
   build:
     # App Store uploads need Xcode 26 or later, which is the default on macos-26.
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -25,6 +25,11 @@ jobs:
           node-version: 22
       - run: node --test ci/geolocation-shim.test.mjs
       - run: node shared/sync.mjs --check
+      - name: Start the iPhone simulator while the apps compile
+        run: |
+          udid=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const a=Object.keys(d).filter(k=>k.includes("iOS")).sort().reverse().flatMap(k=>d[k]).filter(x=>x.name.startsWith("iPhone"));console.log(a[0].udid)')
+          echo "udid=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
       - name: Compile each app and check it is the right app
         run: |
           set -uo pipefail
@@ -53,12 +58,12 @@ jobs:
           done
           [ -z "$failed" ] || { echo "::error::failed:$failed"; exit 1; }
       - name: Open each app on an iPhone simulator
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           mkdir -p shots
-          udid=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const a=Object.keys(d).filter(k=>k.includes("iOS")).sort().reverse().flatMap(k=>d[k]).filter(x=>x.name.startsWith("iPhone"));console.log(a[0].udid)')
-          xcrun simctl boot "$udid"
-          xcrun simctl bootstatus "$udid" -b
+          # bootstatus can wait forever on a runner, so it gets five minutes.
+          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$udid" | tail -3 || echo "::warning::simulator did not report ready"
           for app in $APPS; do
             built="$RUNNER_TEMP/$app/Build/Products/Release-iphonesimulator/App.app"
             id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$built/Info.plist")

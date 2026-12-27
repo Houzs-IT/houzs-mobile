@@ -3,7 +3,7 @@
   "appName": "Houzs HR",
   "webDir": "www",
   "server": {
-    "url": "https://hrms.houzscentury.com",
+    "url": "https://hrms.houzscentury.com/myhouzs",
     "allowNavigation": [
       "hrms.houzscentury.com"
     ],
