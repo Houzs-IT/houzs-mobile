@@ -51,7 +51,9 @@ For each app:
 | 4 | Claude, owner says yes | The same with `--apply`. Run it again if a step failed; it repeats safely. |
 | 5 | Claude | By hand: App Privacy (`14-app-privacy.txt`) and publish it; turn off Mac and Vision Pro; add the attachments (QR picture, authorisation letter); choose the build. |
 | 6 | Owner | Type the review sign-in. Check the version page. |
-| 7 | Owner | Submit for review. Release is manual: press release after approval. |
+| 7 | Owner | Submit for review. Release is manual. |
+| 8 | Owner, Claude fills it in | The same day: send the [unlisted app request](https://developer.apple.com/contact/request/unlisted-app/). Apple declines it before the app is submitted for review. |
+| 9 | Owner | After approval, check that Pricing and Availability says Unlisted, then press release and give staff the link. Never release while it says Public. |
 
 Environment for step 3 (the last four lines are the person App Review can call):
 

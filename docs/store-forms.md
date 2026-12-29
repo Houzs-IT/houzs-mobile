@@ -75,7 +75,7 @@ Second account, where the block asks for one (console only): user name _________
 Used by factory workers of Hookka Industries Sdn Bhd and Hookka Manufacturing Sdn Bhd. Published by their related company, Houzs Century Sdn. Bhd., with their permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 Hookka Worker and Hookka ERP are two apps for two different groups at the same company, and they use the same company system. Hookka Worker is the shop-floor app: factory workers sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse.
-Anyone can find and download the app, but using it needs an account that the company gives to its staff.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
 The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are switched off in that copy, so that nothing real is read or sent.
 
@@ -98,7 +98,7 @@ The location prompt appears when the home screen first opens, and the camera pro
 Used by office and supervisory staff of Hookka Industries Sdn Bhd and Hookka Manufacturing Sdn Bhd. Published by their related company, Houzs Century Sdn. Bhd., with their permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 It is a separate app from Hookka Worker: this is the office system (orders, production, warehouse, delivery), with a different sign-in (work email), different users and different screens.
-Anyone can find and download the app, but using it needs an account that the company gives to its staff.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
 The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are switched off in that copy, so that nothing real is read or sent.
 
@@ -120,7 +120,7 @@ The camera and microphone prompts appear the first time a function needs them (t
 Used by employees of Houzs Century Sdn. Bhd. and its related companies: office staff, drivers and helpers.
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 It is a separate app and system from our other apps: the retail business system of Houzs Century, with its own database and its own screens.
-Anyone can find and download the app, but using it needs an account that the company gives to its staff.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
 Sign-in: email and password. One review account covers everything below; no second account or PIN is needed. (Drivers and helpers of the company normally sign in with a staff code and PIN.)
 
@@ -147,7 +147,7 @@ The camera, location and microphone prompts appear the first time a function nee
 Used by staff of The Conts Sdn Bhd, which manages short-stay rental units: office staff and field staff (cleaners, technicians and renovation workers). Published by its related company, Houzs Century Sdn. Bhd., with its permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and its own users. The app also has supply and renovation screens (sales orders, purchasing, stock, transport and renovation projects) that carry the name and logo Dream Crafter; only staff given access see them.
-Anyone can find and download the app, but using it needs an account that the company gives to its staff.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
 Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID and 6-digit PIN (second account).
 The review accounts work on a separate copy with invented data. Closed to them: the supply chain screens (Dream Crafter), service cases, projects and renovation, the ledger, mail, meetings, claims, integrations, system health, import, and password changes. Those run on another system, hold the company's books or send things outside. There is no renovation worker account, and screens that read the books show nothing.
@@ -169,7 +169,7 @@ The camera, location and microphone prompts appear the first time a function nee
 Used by employees and HR staff of the Houzs group companies.
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 It is a separate app and system from our other apps: the HR system, holding personnel and payroll records apart from the business systems.
-Anyone can find and download the app, but using it needs an account that the company gives to its staff.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
 Sign-in: email and password.
 
@@ -191,7 +191,7 @@ The camera, location and microphone prompts appear the first time a function nee
 Used by customer service staff of Houzs Century Sdn. Bhd. and its related companies. Customers do not use this app.
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
 It is a separate app from our other apps: the customer service messaging platform, with its own screens. Staff sign in with their company's ERP account (for Houzs staff the same email and password as Houzs ERP), but the screens and the work are different. If a sign-in has no access, a "Request access" button appears; it only sends a request for the company to approve and does not create an account.
-Anyone can find and download the app, but using it needs an account that the company gives to its staff.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
 Sign-in: staff email and password. No code is asked for the review account. The sign-in page runs a security check by itself; wait for it, then press Sign In.
 
@@ -317,7 +317,7 @@ Reason, for Hookka and The Conts where salary advances appear: they are the empl
 2. Review accounts and demo data made; every line of the review notes tried on devices; screenshots taken.
 3. Hookka Worker first, on both stores. Wait for the answer.
 4. Then one at a time, each after the one before is approved: Houzs HR, Houzs ERP, Hookka ERP, The Conts ERP, Connects last (robot check on its sign-in).
-5. Apple, for each app: create it as Public with manual release, paste the note and submit. The owner decided on 27 December 2026 that all six are public on both stores; do not send the unlisted app request unless Apple refuses under 3.2 and the owner agrees.
+5. Apple, for each app: the owner decided on 29 December 2026 that the Apple apps are unlisted (download by link only, not in search). Apple offers no such choice when the app is made: set the distribution method to Public with manual release, submit with the note (it says the app is for unlisted distribution), then send the [unlisted app request](https://developer.apple.com/contact/request/unlisted-app/) the same day. Do not release the app until its distribution method reads Unlisted. Apple's help says an approved app's method cannot be changed except from public to unlisted, so count on a new app record if one is ever to be public. Google stays public. ([How it works](https://developer.apple.com/support/unlisted-app-distribution/), read on 29 December 2026.)
 6. If one is refused for something all six share, fix it in all six before sending the next.
 
 ## Refusals and ready replies
@@ -326,11 +326,9 @@ Reply in the same thread, fix what is true in the complaint first, and do not re
 
 **Apple 3.2 (app for a specific business, not for the public)**
 
-First reply, asking for a public listing:
-> Thank you. APP is used by the staff of COMPANY on their own phones, which the company does not manage, so they need to find and install it from the App Store. Anyone may download it; an account from the company is needed to use it, and the review account shows every function. Could you tell us what would let the app stay publicly listed?
+> Thank you. APP is an employee app of COMPANY, used on the staff's own phones, which the company does not manage. We have asked for unlisted distribution of APP (request dated DATE). Please review it for unlisted distribution.
 
-If Apple still refuses, ask the owner before anything else. Only with the owner's yes, send the [unlisted app request](https://developer.apple.com/contact/request/unlisted-app/) ([how it works](https://developer.apple.com/support/unlisted-app-distribution/)) and reply:
-> Thank you. We have asked for unlisted distribution of APP (request dated DATE). Please review it for unlisted distribution.
+If Apple refuses the unlisted request itself, ask the owner: the other way is a private custom app through Apple Business, which needs an account there and a new app record.
 
 **Apple 4.2 (minimum functionality, a website in an app)**
 > Thank you. APP is a work tool our staff use daily, and it uses the phone beyond a website: SELFIE AND LOCATION CLOCK-IN / QR SCAN / PHONE UNLOCK LOCK / PRINT SHEET AND FILE VIEWER / OFFLINE PAGE. The review notes say where each one is; the review account reaches all of them. Could you tell us which part you found insufficient?
