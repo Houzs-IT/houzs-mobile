@@ -146,8 +146,9 @@ public final class AppLock implements DefaultLifecycleObserver {
 
     /**
      * Android 12 and earlier: only FLAG_SECURE hides the recent-apps picture, and it stops screenshots too,
-     * so it is on only while the app is not in front. On the emulator, leaving by Home needed the pause and
-     * opening the recent apps needed the loss of focus.
+     * so it is on only while the app is not in front. That is often too late: on emulators of Android 7,
+     * 10, 12 and 12L the recent apps still showed the page in many tries. Hiding it for sure would mean no
+     * screenshots at all on those phones.
      */
     private void hideFromRecents(boolean away) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return;

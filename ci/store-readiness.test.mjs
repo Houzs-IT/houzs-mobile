@@ -81,7 +81,9 @@ test("the recent-apps view gets no picture of the screen", () => {
 test("an Android web view too old for the helper script is said, not passed over", () => {
   for (const app of apps) {
     const java = read(`apps/${app}/android/app/src/main/java/com/houzscentury/shell/ShellPlugin.java`);
-    assert.match(java, /} else {\s*web\.post\(this::askForNewerWebView\);/, app);
+    assert.match(java, /} else {\s*web\.post\(this::requireNewerWebView\);/, app);
+    // The first-launch notice may not be skipped: the message stays, and offers the browser instead.
+    assert.match(java, /void requireNewerWebView\(\)[\s\S]*?setCancelable\(false\)[\s\S]*?BUTTON_NEGATIVE[\s\S]*?ACTION_VIEW/, app);
     assert.match(java, /market:\/\/details\?id=/, app);
   }
 });
