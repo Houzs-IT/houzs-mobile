@@ -1,6 +1,6 @@
 # Upload day
 
-One app at a time, in this order: **Hookka Worker**, then Houzs HR, Houzs ERP, Hookka ERP, The Conts ERP, Connects. Send the next one only after the one before is approved. The answers behind every step are in [store-forms.md](store-forms.md) and [store-listings.md](store-listings.md).
+One app at a time, in this order: **Houzs ERP**, then Connects, Houzs HR, Hookka Worker, Hookka ERP, The Conts ERP. Send the next one only after the one before is approved. The answers behind every step are in [store-forms.md](store-forms.md) and [store-listings.md](store-listings.md).
 
 "Owner" = only the owner can do it (accounts, agreements, passwords, keys, the Submit button). "Claude" = can do it, and asks before anything that is sent or published.
 
@@ -17,21 +17,21 @@ The scripts have not met the real App Store Connect or the real pepk yet. Read w
 | 5 | Claude, owner says yes | Merge `feat/shell-1.1` into `main`. The iPhone release runs from `main` only, and until the merge `main` builds version 1.0. |
 | 6 | Claude | `node scripts/store-pack.mjs ~/Desktop/上架资料/提交包` |
 
-## Google Play (Hookka Worker first)
+## Google Play (Houzs ERP first)
 
 | # | Who | Step |
 | --- | --- | --- |
 | 1 | Claude | Create app: name, English, App, Free. Owner accepts the declarations. |
 | 2 | Owner | App signing: choose **use an existing app signing key** (do this before the first upload). Download `pepk.jar` and the encryption public key into Downloads. |
-| 3 | Owner | `bash scripts/google-key.sh hookka-worker`, then upload the zip it names on the same page. |
-| 4 | Claude | Store listing: texts and pictures from `提交包/hookka-worker/google/`. |
-| 5 | Claude | App content: privacy policy, ads (none), app access (instructions from the pack), content rating, target audience 18+, data safety, advertising ID (No), financial features (none), precise location declaration. |
+| 3 | Owner | `bash scripts/google-key.sh houzs-erp`, then upload the zip it names on the same page. |
+| 4 | Claude | Store listing: texts and pictures from `提交包/houzs-erp/google/` (tablet pictures: `tablet-screenshots-9x16`). |
+| 5 | Claude | App content: privacy policy, ads (none), app access (instructions from the pack), content rating (`09-content-rating.txt`), target audience 18+, data safety (`08-data-safety.txt`; Houzs ERP also `10-data-safety-detail.txt`), advertising ID (No), financial features (none), precise location declaration. |
 | 6 | Owner | Type the review sign-in under App access. |
 | 7 | Claude | Countries: Malaysia only. |
-| 8 | Claude, owner says yes | Upload `安装包-1.1.0/hookka-worker-1.1.0.aab` (check it is the newest build) to a production release. |
+| 8 | Claude, owner says yes | Upload `安装包-1.1.0/houzs-erp-1.1.0.aab` (check it is the newest build) to a production release. |
 | 9 | Owner | Send for review. |
 
-## Apple (Hookka Worker first)
+## Apple (Houzs ERP first)
 
 Once, before the first app:
 
@@ -47,7 +47,7 @@ For each app:
 | --- | --- | --- |
 | 1 | Owner or Claude | Register the bundle ID (column 2 of `apps.tsv`), then App Store Connect > Apps > + > New App, primary language English. |
 | 2 | Claude, owner says yes | GitHub > Actions > iOS release > the app, upload on. Run from `main`. |
-| 3 | Claude | Plan: `node scripts/apple-metadata.mjs hookka-worker` (environment below). Read it. |
+| 3 | Claude | Plan: `node scripts/apple-metadata.mjs houzs-erp` (environment below). Read it. |
 | 4 | Claude, owner says yes | The same with `--apply`. Run it again if a step failed; it repeats safely. |
 | 5 | Claude | By hand: App Privacy (`14-app-privacy.txt`) and publish it; turn off Mac and Vision Pro; add the attachments (QR picture, authorisation letter); choose the build. |
 | 6 | Owner | Type the review sign-in. Check the version page. |

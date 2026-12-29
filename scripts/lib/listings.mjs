@@ -95,6 +95,8 @@ export function load(listingsMd = read("docs/store-listings.md"), formsMd = read
       sharedLocation: yes("Shared location"),
       appPrivacy: column(forms["Apple: App Privacy"] ?? "", app.name),
       dataSafety: column(forms["Google Play: Data safety"] ?? "", app.name),
+      contentRating: column(forms["Google Play: content rating"] ?? "", app.name),
+      dataDetail: table(forms[`Google Play: every data type, ${app.name}`] ?? "").slice(1),
     };
   });
 }
@@ -126,7 +128,8 @@ export function problems(all) {
     for (const field of ["copyright", "privacyUrl", "supportUrl", "email", "appAccess", "primaryCategory", "secondaryCategory", "googleCategory"])
       if (!app[field]) out.push(`${app.dir}: ${field} is missing`);
     for (const field of ["messaging", "sharedLocation"]) if (app[field] === null) out.push(`${app.dir}: age rating answer "${field}" is missing`);
-    for (const field of ["appPrivacy", "dataSafety"]) if (!app[field].length) out.push(`${app.dir}: ${field} column is missing`);
+    if (chars(app.appAccess) > 500) out.push(`${app.dir}: appAccess is ${chars(app.appAccess)} characters, limit 500`);
+    for (const field of ["appPrivacy", "dataSafety", "contentRating"]) if (!app[field].length) out.push(`${app.dir}: ${field} column is missing`);
   }
   return out;
 }
