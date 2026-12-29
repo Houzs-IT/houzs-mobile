@@ -27,7 +27,9 @@
     "application/pdf": "pdf", "text/csv": "csv", "text/html": "html", "text/plain": "txt", "application/json": "json", "application/zip": "zip",
     "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg", "application/vnd.ms-excel": "xls",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx", "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx", "application/vnd.ms-powerpoint": "ppt",
+    "image/gif": "gif", "image/heic": "heic", "image/heif": "heif", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/3gpp": "3gp"
   };
   function fileName(name, type) {
     name = String(name || "").replace(/[\\/:*?"<>|%#\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "").slice(-120) || "file";
@@ -75,11 +77,13 @@
       if (!r.ok) throw new Error(String(r.status));
       var disposition = r.headers.get("content-disposition") || "";
       var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disposition);
-      var fallback = here.protocol.indexOf("http") === 0 ? here.pathname.split("/").pop() : "";
+      // A file link may lead on to the storage address, whose last part is the real file name.
+      var end = new URL(r.url || here.href);
+      var fallback = end.protocol.indexOf("http") === 0 ? end.pathname.split("/").pop() : "";
       var found = name || (given && given[1]) || fallback;
       try { found = decodeURIComponent(found); } catch (e) {}
       return r.blob().then(function (b) {
-        if (!asWindow || !/^text\/html/i.test(b.type) || /^\s*attachment/i.test(disposition)) return openFile(b, found);
+        if (!asWindow || end.origin !== location.origin || !/^text\/html/i.test(b.type) || /^\s*attachment/i.test(disposition)) return openFile(b, found);
         return b.text().then(function (html) {
           var d = popup().document;
           d.open();
@@ -87,6 +91,10 @@
           d.close();
         });
       });
+    }, function (e) {
+      // The storage refused to be read by the page: open the file in place, as 1.0 did.
+      if (!asWindow || here.protocol.indexOf("http") !== 0 || navigator.onLine === false) throw e;
+      location.assign(here.href);
     }).catch(tell);
   }
 

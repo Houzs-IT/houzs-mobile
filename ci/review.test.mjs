@@ -12,7 +12,7 @@ const SITE = "https://site.test";
 const tick = () => new Promise((r) => setTimeout(r, 10));
 
 /** shell.js in a page of the site, with what it sent where. */
-function page({ platform = "ios", type = "application/pdf", disposition = "" } = {}) {
+function page({ platform = "ios", type = "application/pdf", disposition = "", end = "", refused = false, onLine = true } = {}) {
   const went = [], fetched = [], opened = [], outside = [], written = [], listeners = {};
   const at = Object.assign(new URL(`${SITE}/orders`), { assign: (u) => went.push(u) });
   const element = () => {
@@ -33,11 +33,12 @@ function page({ platform = "ios", type = "application/pdf", disposition = "" } =
     readAsDataURL() { this.result = "data:x;base64,AA=="; setTimeout(() => this.onload(), 0); }
   }
   vm.runInNewContext(read("shared/shell.js"), {
-    window, navigator: {}, location: at, FileReader, Blob,
+    window, navigator: { onLine }, location: at, FileReader, Blob,
     document: { createElement: element, body: element(), addEventListener: (t, fn) => (listeners[t] = fn) },
     fetch: async (url, options) => {
       fetched.push({ url, credentials: options.credentials });
-      return { ok: true, headers: { get: () => disposition }, blob: async () => ({ type, text: async () => "<p>report</p>" }) };
+      if (refused) throw new TypeError("Load failed");
+      return { ok: true, url: end || new URL(url, SITE).href, headers: { get: () => disposition }, blob: async () => ({ type, text: async () => "<p>report</p>" }) };
     },
     URL: Object.assign(function (u, b) { return new URL(u, b); }, { createObjectURL() {}, revokeObjectURL() {} }),
     HTMLAnchorElement: { prototype: {} }, alert: () => {}, setTimeout, Promise, Object, Array, Number, String,
@@ -86,6 +87,28 @@ test("iPhone: a printable web page from /api/ is shown in a window with Close, a
   saved.window.open("/api/export", "_blank");
   await tick();
   assert.deepEqual([saved.written.length, saved.opened], [0, ["downloads/a.html"]]);
+});
+
+test("iPhone: a file link that leads to the storage address keeps the real file name, and no other site's page is shown", async () => {
+  const film = page({ type: "video/mp4", end: "https://storage.test/sign/photos/site-1?token=x" });
+  film.window.open("/api/files/7/download", "_blank");
+  await tick();
+  assert.deepEqual(film.opened, ["downloads/site-1.mp4"]);
+  const html = page({ type: "text/html", end: "https://storage.test/sign/a.html" });
+  html.window.open("/api/files/8/download", "_blank");
+  await tick();
+  assert.deepEqual([html.written.length, html.opened], [0, ["downloads/a.html"]]);
+});
+
+test("iPhone: a file the page may not read opens in place, but not without a connection", async () => {
+  const s = page({ refused: true });
+  s.window.open("/api/files/7/download", "_blank");
+  await tick();
+  assert.deepEqual(s.went, [`${SITE}/api/files/7/download`]);
+  const off = page({ refused: true, onLine: false });
+  off.window.open("/api/files/7/download", "_blank");
+  await tick();
+  assert.deepEqual(off.went, []);
 });
 
 test("Android: the same file link is left as it was, for the web view to download", async () => {
