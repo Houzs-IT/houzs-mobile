@@ -117,8 +117,10 @@ test("Android: an update is not a first launch, and the old recent-apps card is 
     const java = read(`apps/${app}/android/app/src/main/java/com/houzscentury/shell/AppLock.java`);
     assert.match(java, /boolean first = !prefs\.getBoolean\("launched", false\) && shell\.getInt\("consent", 0\) == 0 && !updated\(\);/, app);
     assert.match(java, /lastUpdateTime != info\.firstInstallTime/, app);
-    assert.match(java, /onPause[^}]*SDK_INT < Build\.VERSION_CODES\.TIRAMISU[^}]*addFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\)/, app);
-    assert.match(java, /onResume[^}]*SDK_INT < Build\.VERSION_CODES\.TIRAMISU[^}]*clearFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\)/, app);
+    assert.match(java, /addOnWindowFocusChangeListener\(front -> hideFromRecents\(!front\)\)/, app);
+    assert.match(java, /SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) return;\s*if \(away && secured\(\)\) [^;]*addFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\);\s*else [^;]*clearFlags/, app);
+    assert.match(java, /onPause\([^}]*hideFromRecents\(true\)/, app);
+    assert.match(java, /onResume\([^}]*hideFromRecents\(false\)/, app);
   }
 });
 

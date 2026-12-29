@@ -108,6 +108,8 @@ public final class AppLock implements DefaultLifecycleObserver {
         locked = !first && !recent;
         askOnResume = locked;
 
+        web.getViewTreeObserver().addOnWindowFocusChangeListener(front -> hideFromRecents(!front));
+
         activity.getSavedStateRegistry().registerSavedStateProvider(STATE, () -> {
             Bundle state = new Bundle();
             if (!locked) state.putLong(LEFT_AT, leftAt > 0 ? leftAt : SystemClock.elapsedRealtime());
@@ -142,20 +144,25 @@ public final class AppLock implements DefaultLifecycleObserver {
         show();
     }
 
+    /**
+     * Android 12 and earlier: only FLAG_SECURE hides the recent-apps picture, and it stops screenshots too,
+     * so it is on only while the app is not in front. On the emulator, leaving by Home needed the pause and
+     * opening the recent apps needed the loss of focus.
+     */
+    private void hideFromRecents(boolean away) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return;
+        if (away && secured()) activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        else activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
+
     @Override
     public void onPause(@NonNull LifecycleOwner owner) {
-        // Android 12 and earlier: only this hides the recent-apps picture. It also stops screenshots,
-        // so it is on only while the app is not in front.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && secured()) {
-            activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        }
+        hideFromRecents(true);
     }
 
     @Override
     public void onResume(@NonNull LifecycleOwner owner) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        }
+        hideFromRecents(false);
         if (locked && askOnResume) {
             askOnResume = false;
             ask();
