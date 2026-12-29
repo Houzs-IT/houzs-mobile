@@ -9,8 +9,8 @@ const HOOKKA_FACTORY = 'Hookka Manufacturing Sdn Bhd (202501018549)'
 const CONTS = 'The Conts Sdn Bhd (202301027399)'
 
 const account = {
-  en: ['Account data', 'Your name, work email and password, to sign you in.'],
-  ms: ['Data akaun', 'Nama, e-mel kerja dan kata laluan anda, untuk log masuk.'],
+  en: ['Account data', 'Your name, work email, password and account or employee number, to sign you in and to know which records are yours.'],
+  ms: ['Data akaun', 'Nama, e-mel kerja, kata laluan dan nombor akaun atau nombor pekerja anda, untuk log masuk dan untuk mengenal pasti rekod anda.'],
 }
 const logs = {
   en: ['Technical logs', 'Sign-in times, internet address, errors and performance data, to keep the system secure and reliable.'],
