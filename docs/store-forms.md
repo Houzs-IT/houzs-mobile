@@ -85,6 +85,7 @@ Sign-in: enter the employee number and 6-digit PIN. A forgotten PIN is reset fro
 - QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________ (scan with this button in the app; the phone's own camera opens a web browser instead).
 - Document: Pay > "Save payslip as PDF" opens this month's payslip (the month marked "now") inside the app.
 - Print: on that payslip tap "Print, save" at the top to open the phone's print sheet.
+- Report a message or person: on Home, open the notice "Welcome to the demo factory"; "Report message" and "Report this person" are under it.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -107,6 +108,7 @@ Sign-in: work email and password.
 - QR scan: menu button (top left) > Warehouse, then the scan icon beside "Find rack", and point the camera at the attached sample QR: ______________
 - Camera: Delivery > open DO-DEMO-05 > Proof of delivery > Capture POD > Add photos.
 - Document download: Sales > open an order > the three-dot button > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
+- Report: Announcements > "Welcome to the demo factory" has "Report message" and "Report this person". AI answers have "Report this answer"; AI is switched off in this copy.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -127,6 +129,7 @@ Sign-in: email and password. One review account covers everything below; no seco
 The review account is locked to a demo company with invented data. It can open the delivery run, Punch In / Out, one demo sales order, a demo service case and the calendar; other functions are closed to it.
 
 Closed to it: the Projects screen (a project behind a calendar event does not open), purchasing and goods received, office delivery planning, accounting, HR, fleet records, mail, announcements and the rest. Staff use them, as the description says. They are off for this account because its password is given to people outside the company, and much of the system holds real records shared across the group's companies.
+Reporting: staff have "Report message" and "Report this person" on project chat and "Report this answer" under AI answers. Project chat and the AI assistant are closed to this account, so it does not show them.
 
 - Delivery run and trip location: round Menu button > Last Mile Delivery (Driver). The demo stop is under Today or History. A trip is in progress, so the screen asks for location, then shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
 - Vehicle breakdown: a driver's breakdown report also records the location. The demo company has no lorry, so this account cannot file one.
@@ -151,6 +154,7 @@ This app is intended for unlisted distribution: it is an employee app, and staff
 
 Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID and 6-digit PIN (second account).
 The review accounts work on a separate copy with invented data. Closed to them: the supply chain screens (Dream Crafter), service cases, projects and renovation, the ledger, mail, meetings, claims, integrations, system health, import, and password changes. Those run on another system, hold the company's books or send things outside. There is no renovation worker account, and screens that read the books show nothing.
+Reporting: staff have "Report message" and "Report this person" on project chat. Project chat is part of the closed screens, so the review accounts do not show them.
 
 - Selfie and location clock-in: sign in as Worker > Clock > Clock in with a selfie. The location is saved when the phone gives it.
 - Camera: sign in as Worker (a cleaner) > Jobs > open a job under Today or Tomorrow > Start job > add an After photo.
@@ -196,6 +200,7 @@ This app is intended for unlisted distribution: it is an employee app, and staff
 Sign-in: staff email and password. No code is asked for the review account. The sign-in page runs a security check by itself; wait for it, then press Sign In.
 
 The review account opens Service (the customer conversations) and its own settings only. Closed to it: Contacts, Internal chat, Dashboard, Payments (payment slips), Campaigns, Broadcast, Drip, Automations, Logs and the company's settings. Staff use them, as the description says. They are off for this account because its password is given to people outside the company, so it sees only invented conversations.
+Reporting: staff have "Report message", "Report this person" and, in one-to-one chats, "Block this person" in internal chat, and "Report this answer" on AI replies. Internal chat is closed to this account and its demo conversations have no AI replies, so it does not show these.
 
 - Voice message: open a demo conversation and record with the microphone button. The demo company has no WhatsApp number connected, so no real person receives anything.
 - Camera and files: in a conversation use the attach button to take a photo or choose a file.
@@ -213,12 +218,12 @@ Play Console > App content > App access > "All or some functionality is restrict
 
 | App | Instructions |
 | --- | --- |
-| Hookka Worker | Staff only; accounts are made by the company. Enter the employee number and 6-digit PIN. No code is sent. Home: Clock in (selfie and location), Scan job card (sample QR picture supplied). Pay: payslip PDF. |
-| Hookka ERP | Staff only; accounts are made by the company. Sign in with email and password. No code is sent. Menu > Warehouse > scan icon (sample QR picture supplied). |
-| Houzs ERP | Staff only. One account: email and password. No code is sent. Menu: Last Mile Delivery (Driver) (trip location sharing) and Punch In / Out. The stop is under Today or History. Orders: DEMO-SO-1 > PDF. Tabs: Service, Calendar. Other screens, Projects included, are closed to this account: they hold live company and customer records. |
-| The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts. |
+| Hookka Worker | Staff only; accounts are made by the company. Enter the employee number and 6-digit PIN. No code is sent. Home: Clock in (selfie and location), Scan job card (sample QR picture supplied). Pay: payslip PDF. Report links: under the demo notice on Home. |
+| Hookka ERP | Staff only; accounts are made by the company. Sign in with email and password. No code is sent. Menu > Warehouse > scan icon (sample QR picture supplied). Report links: under the demo notice in Announcements. |
+| Houzs ERP | Staff only. One account: email and password. No code is sent. Menu: Last Mile Delivery (Driver) (trip location sharing) and Punch In / Out. The stop is under Today or History. Orders: DEMO-SO-1 > PDF. Tabs: Service, Calendar. Other screens, Projects included, are closed to this account: they hold live company and customer records. Report links (project chat, AI answers) are on closed screens. |
+| The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts; report links (project chat) are there. |
 | Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
-| Connects | Staff only. Sign in with email and password. No code is sent. The account opens Service only. The demo conversations are invented and nothing is sent to real people. |
+| Connects | Staff only. Sign in with email and password. No code is sent. The account opens Service only. The demo conversations are invented and nothing is sent to real people. Report and block are in internal chat, closed to this account. |
 
 ## Apple: age rating questionnaire
 
@@ -324,7 +329,7 @@ Play Console > App content > Content ratings. Pick the category for utility, pro
 | Users can buy digital goods | No | No | No | No | No | No |
 | Web browser or search engine | No | No | No | No | No | No |
 | News or educational product | No | No | No | No | No | No |
-| In-app way to report content or users, or block a person (Yes only once it is live in that system) | No | No | Yes | No | No | Yes |
+| In-app way to report content or users, or block a person (Yes only once it is live in that system) | Yes | Yes | Yes | Yes | No | Yes |
 
 ## Google Play: every data type, Houzs ERP
 
