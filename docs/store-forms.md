@@ -199,8 +199,8 @@ This app is intended for unlisted distribution: it is an employee app, and staff
 
 Sign-in: staff email and password. No code is asked for the review account. The sign-in page runs a security check by itself; wait for it, then press Sign In.
 
-The review account opens Service (the customer conversations) and its own settings only. Closed to it: Contacts, Internal chat, Dashboard, Payments (payment slips), Campaigns, Broadcast, Drip, Automations, Logs and the company's settings. Staff use them, as the description says. They are off for this account because its password is given to people outside the company, so it sees only invented conversations.
-Reporting: staff have "Report message", "Report this person" and, in one-to-one chats, "Block this person" in internal chat, and "Report this answer" on AI replies. Internal chat is closed to this account and its demo conversations have no AI replies, so it does not show these.
+The review account works in a demo company. It opens the same screens as an administrator, filled with invented people, chats, payment slips and files. A button that would send, cost or change something outside the demo company answers "Demo company: nothing was sent." Three things cannot be completed with it: connecting an outside AI app, entering another company, and opening the company's WhatsApp Manager.
+Reporting: tap Internal, open Demo Colleague One, then the three dots at the top, to report or block the person; the three dots beside a message report that message. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot.
 
 - Voice message: open a demo conversation and record with the microphone button. The demo company has no WhatsApp number connected, so no real person receives anything.
 - Camera and files: in a conversation use the attach button to take a photo or choose a file.
@@ -223,7 +223,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | Houzs ERP | Staff only. One account: email and password. No code is sent. Menu: Last Mile Delivery (Driver) (trip location sharing) and Punch In / Out. The stop is under Today or History. Orders: DEMO-SO-1 > PDF. Tabs: Service, Calendar. Other screens, Projects included, are closed to this account: they hold live company and customer records. Report links (project chat, AI answers) are on closed screens. |
 | The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts; report links (project chat) are there. |
 | Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
-| Connects | Staff only. Sign in with email and password. No code is sent. The account opens Service only. The demo conversations are invented and nothing is sent to real people. Report and block are in internal chat, closed to this account. |
+| Connects | This app is for company staff only. Sign in with the email and password we gave you; no code is needed. Wait until the security check has finished, then tap Sign In. You are in a demo company: its people, chats and files are invented. Nothing you do is sent to real people. To report or block a colleague, tap Internal, open Demo Colleague One, then the three dots at the top. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot. |
 
 ## Apple: age rating questionnaire
 
