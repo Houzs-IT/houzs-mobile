@@ -307,7 +307,7 @@ Required or optional: name, sign-in data, app interactions and diagnostics are r
 
 Account creation: the company creates the accounts; an invited person only chooses a password. Answer the data deletion questions and give the `#delete` link of the app's privacy page.
 
-Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: "no" to all content questions, and "users can communicate" for Connects, Houzs ERP, Hookka ERP and The Conts; not a news, government or lending app; no health features (Hookka Worker, Houzs HR, Houzs ERP and The Conts ERP only store leave and claim details).
+Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: see the next section; not a news, government or lending app; no health features (the apps marked "health info" above only store leave and claim details).
 
 ## Google Play: content rating
 
