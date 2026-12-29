@@ -93,9 +93,16 @@ test("each iPhone privacy manifest declares what the store form's Apple table sa
   const forms = read("docs/store-forms.md");
   const table = forms.slice(forms.indexOf("## Apple: App Privacy"), forms.indexOf("## Google Play: Data safety"));
   const order = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"];
-  const rows = { Health: "Health", "Other User Content": "OtherUserContent", "Audio Data": "AudioData" };
+  const rows = {
+    Name: "Name", "Email Address": "EmailAddress", "Phone Number": "PhoneNumber", "Physical Address": "PhysicalAddress",
+    "User ID": "UserID", Contacts: "Contacts", "Photos or Videos": "PhotosorVideos", "Audio Data": "AudioData",
+    "Emails or Text Messages": "EmailsOrTextMessages", "Precise Location": "PreciseLocation", "Payment Info": "PaymentInfo",
+    "Other Financial Info": "OtherFinancialInfo", Health: "Health", "Sensitive Info": "SensitiveInfo",
+    "Other User Content": "OtherUserContent", "Other Data Types": "OtherDataTypes", "Crash Data": "CrashData",
+    "Performance Data": "PerformanceData", "Product Interaction": "ProductInteraction",
+  };
   for (const [name, key] of Object.entries(rows)) {
-    const cells = table.split("\n").find((l) => l.startsWith(`| ${name} |`)).split("|").slice(2, -1).map((c) => c.trim());
+    const cells = table.split("\n").find((l) => l.startsWith(`| ${name} |`) || l.startsWith(`| ${name} (`)).split("|").slice(2, -1).map((c) => c.trim());
     order.forEach((app, i) => {
       const declared = read(`apps/${app}/ios/App/App/PrivacyInfo.xcprivacy`).includes(`<string>NSPrivacyCollectedDataType${key}</string>`);
       assert.equal(declared, cells[i] === "yes", `${app}: ${name}`);

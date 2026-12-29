@@ -247,7 +247,7 @@ All six: the app uses only the encryption built into iOS and Android (HTTPS and 
 
 ## Apple: App Privacy
 
-For all six: data is collected; every item is linked to the user; none is used for tracking; the only purpose is App Functionality. This is what each `PrivacyInfo.xcprivacy` declares; tick exactly these.
+For all six: data is collected; every item is linked to the user; none is used for tracking; the purpose is App Functionality, and for Product Interaction also Analytics. This is what each `PrivacyInfo.xcprivacy` declares; tick exactly these.
 
 Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-store/app-privacy-details/) and [Google](https://support.google.com/googleplay/android-developer/answer/10787469) both mean the user's own contacts (phone, address book, social graph), which no app reads; the customer, guest, supplier and emergency contact records are declared as Name, Email Address, Phone Number and Physical Address.
 
@@ -257,7 +257,7 @@ Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-s
 | Email Address | no | yes | yes | yes | yes | yes |
 | Phone Number | yes | yes | yes | yes | yes | yes |
 | Physical Address | no | yes | yes | yes | yes | yes |
-| User ID (employee number, staff code) | yes | no | yes | yes | no | no |
+| User ID (employee number, staff code) | yes | yes | yes | yes | yes | yes |
 | Contacts | no | no | no | no | no | no |
 | Photos or Videos | yes | yes | yes | yes | yes | yes |
 | Audio Data | no | yes | yes | yes | yes | yes |
@@ -265,14 +265,13 @@ Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-s
 | Precise Location | yes | no | yes | yes | yes | no |
 | Payment Info (bank account) | yes | yes | yes | yes | yes | no |
 | Other Financial Info | yes | yes | yes | yes | yes | yes |
-| Health | yes | no | yes | yes | yes | no |
+| Health | yes | yes | yes | yes | yes | no |
 | Sensitive Info (race, religion) | no | no | no | no | yes | no |
 | Other User Content | yes | yes | yes | yes | yes | yes |
 | Other Data Types (identity card or passport number, date of birth and the like) | no | yes | yes | yes | yes | no |
 | Crash Data | yes | yes | yes | yes | yes | yes |
 | Performance Data | yes | yes | yes | yes | yes | yes |
-
-Also true of the web systems, and not in the 1.1.0 privacy manifests, so not in the table (owner to decide before submitting): Usage Data > Product Interaction (which screens are opened; App Functionality and Analytics) for every app except Houzs HR, and Health for Hookka ERP (office HR screens show medical leave and its reason).
+| Product Interaction (screens opened; App Functionality and Analytics) | yes | yes | yes | yes | no | yes |
 
 ## Google Play: Data safety
 
@@ -325,7 +324,7 @@ Play Console > App content > Content ratings. Pick the category for utility, pro
 | Users can buy digital goods | No | No | No | No | No | No |
 | Web browser or search engine | No | No | No | No | No | No |
 | News or educational product | No | No | No | No | No | No |
-| In-app way to report content or users, or block a person (Yes only once it is live in that system) | No | No | No | No | No | No |
+| In-app way to report content or users, or block a person (Yes only once it is live in that system) | No | No | Yes | No | No | Yes |
 
 ## Google Play: every data type, Houzs ERP
 
