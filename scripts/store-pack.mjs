@@ -83,7 +83,10 @@ export function pack(out, pictures = defaultDir, all = load()) {
       ["contact-email", app.email],
       ["privacy-policy-url", app.privacyUrl],
       ["app-access-instructions", app.appAccess],
-      ["data-safety", `Collected, encrypted in transit, not shared, deletion can be requested.\n\n${answers(app.dataSafety)}`],
+      ["data-safety", `Collected, encrypted in transit, not shared, deletion can be requested.\nPurposes: app functionality, account management. App interactions: app functionality, analytics. Diagnostics: also analytics, fraud prevention and security.\n\n${answers(app.dataSafety)}`],
+      ["content-rating", app.contentRating.map(([question, answer]) => `${answer.padEnd(3)}  ${question}`).join("\n")],
+      ...(app.dataDetail.length ? [["data-safety-detail", app.dataDetail.map(([type, collected, shared, ephemeral, need, why]) =>
+        collected === "yes" ? `${type}\n  Collected: yes. Shared: ${shared}. Ephemeral: ${ephemeral}. ${need === "required" ? "Required" : "Optional"}. Purposes: ${why}.` : `${type}\n  Collected: no. Shared: no.`).join("\n")]] : []),
     ]);
     blank(join(google, "sign-in.txt"));
     for (const file of ["icon-512.png", "feature-graphic.png"]) copyFileSync(join(assets, app.dir, file), join(google, file));

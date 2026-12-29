@@ -95,7 +95,7 @@ Apple description:
 ```text
 Houzs ERP is the staff app of the retail business system of Houzs Century Sdn. Bhd.
 
-It is for employees of Houzs Century and its related companies only. The company creates each account; there is no public sign-up and nothing is sold in the app.
+It is for staff and authorised delivery partners of Houzs Century and its related companies only. The company creates each account; there is no public sign-up and nothing is sold in the app.
 
 Office staff sign in with their work email. Depending on your role you can work on:
 - sales orders, projects and exhibitions

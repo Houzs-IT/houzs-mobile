@@ -13,7 +13,8 @@ export const appleSets = [
 ];
 export const googleSets = [
   { folder: "android-phone", width: 1080, height: 1920, as: "phone-screenshots" },
-  { folder: "android-tablet", width: 1600, height: 2560, as: "tablet-screenshots" },
+  // Google asks for 9:16.
+  { folder: "android-tablet-9x16", width: 1620, height: 2880, as: "tablet-screenshots-9x16" },
 ];
 export const perFolder = 5;
 
