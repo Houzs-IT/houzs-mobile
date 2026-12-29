@@ -22,7 +22,7 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 - Connects: a demo company with invented conversations and no WhatsApp number connected, so that nothing is sent (Actions > "Store review account"; the sign-in is the Houzs ERP account of the same address, so set up both). The demo conversations hold text only. Check that the sign-in robot check passes inside the app on a phone outside Malaysia.
 - Try every line of each review note on a real iPhone, an iPad and an Android phone with the review account. None of the notes has been tried on a device yet.
 - iOS release (UNTESTED, no Apple account yet): the workflow signs without a registered device. If Apple refuses that, register one iPhone on the team first (Certificates, Identifiers & Profiles > Devices).
-- Play Console, when creating each app: choose to use our existing signing key. Otherwise staff who installed the direct download must uninstall it before they can install from Play.
+- Play Console: Google keeps the app signing key (the default); our own key only signs the upload. A phone that has the direct download must uninstall it before installing from Play.
 
 ## Console questions for all six
 
