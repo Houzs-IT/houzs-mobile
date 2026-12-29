@@ -1,7 +1,13 @@
 # Signs one app and sends it to App Store Connect. Started by hand, never by a push.
 # It needs the environment "app-store" with four secrets, made once the Apple account exists:
 #   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the whole .p8 file; App Manager keys cannot sign, so Admin).
-# UNTESTED until then: the steps before signing are the ones ios-build-check.yml runs.
+# UNTESTED until then: only the steps up to the archive are ones ios-build-check.yml runs.
+# Signing: the archive is made unsigned, and exportArchive signs it for the App Store with the API key.
+# Apple's App Store profiles list no devices, while signing the archive itself would need a development
+# profile, which needs one. Apple does not describe exporting an unsigned archive: if it is refused,
+# register one iPhone on the team and sign the archive as well.
+# Build number: <this workflow's run number + 5>.<attempt>, so it rises and is above the project's 5.
+# Renaming this file starts the run number again: then raise the 5.
 name: iOS release
 on:
   workflow_dispatch:
@@ -56,9 +62,11 @@ jobs:
           npm ci --no-fund --no-audit
           npx cap sync ios
           key=(-allowProvisioningUpdates -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          build="$((GITHUB_RUN_NUMBER + 5)).$GITHUB_RUN_ATTEMPT"
+          echo "build number $build"
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" "${key[@]}" archive > "$RUNNER_TEMP/archive.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/archive.log" | head -30; exit 1; }
+            DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$build" CODE_SIGNING_ALLOWED=NO archive > "$RUNNER_TEMP/archive.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/archive.log" | head -30; exit 1; }
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

@@ -103,12 +103,10 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "printPage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consent", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise)
     ]
     private var paper: WKWebView?
     private var title = "Document"
     private static var cleared = false
-    private static var toldApproximate = false
 
     /// The last download can be a payslip. It goes when the app starts again from nothing.
     override func load() {
@@ -123,18 +121,6 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func consent(_ call: CAPPluginCall) {
         if let version = call.getInt("version") { UserDefaults.standard.set(version, forKey: "shellConsent") }
         call.resolve(["version": UserDefaults.standard.integer(forKey: "shellConsent")])
-    }
-
-    /// True once per launch when the person turned precise location off.
-    @objc func approximateLocation(_ call: CAPPluginCall) {
-        DispatchQueue.main.async {
-            let manager = CLLocationManager()
-            let status = manager.authorizationStatus
-            let allowed = status == .authorizedWhenInUse || status == .authorizedAlways
-            let tell = allowed && manager.accuracyAuthorization == .reducedAccuracy && !ShellPlugin.toldApproximate
-            if tell { ShellPlugin.toldApproximate = true }
-            call.resolve(["tell": tell])
-        }
     }
 
     @objc func printPage(_ call: CAPPluginCall) {
@@ -195,7 +181,6 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 }
 
-import CoreLocation
 import LocalAuthentication
 
 /// The phone's own unlock (Face ID, Touch ID or the passcode) when the app is opened, or comes back

@@ -28,6 +28,9 @@ for (const app of ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "hou
   put(base + "ios/App/App/SceneDelegate.swift", read("shared/SceneDelegate.swift"));
   const delegate = base + "ios/App/App/AppDelegate.swift";
   const swift = read(delegate);
-  put(delegate, swift.slice(0, swift.indexOf("class MainViewController")) + read("shared/AppDelegate.tail.swift"));
+  // An app that asks for no location carries none of the location code (the marked blocks).
+  const tail = read("shared/AppDelegate.tail.swift")
+    .replace(located.includes(app) ? /^ *\/\/ \[\/?location\]\n/gm : /^ *\/\/ \[location\]\n[^]*?^ *\/\/ \[\/location\]\n/gm, "");
+  put(delegate, swift.slice(0, swift.indexOf("class MainViewController")) + tail);
 }
 if (check && stale) process.exit(1);

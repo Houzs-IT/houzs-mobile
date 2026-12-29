@@ -62,6 +62,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Takes your clock-in selfie and photos of jobs, deliveries, receipts and documents.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Records where you are when you clock in or out with a selfie. The app reads your location only while it is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Records where you are when you clock in or out with a selfie.</string>
 	<key>NSMicrophoneUsageDescription</key>

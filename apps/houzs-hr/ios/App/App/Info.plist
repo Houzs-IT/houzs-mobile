@@ -62,6 +62,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Takes your clock-in selfie and photos of claim receipts and leave documents.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Checks how far you are from the office when you clock in or out. The app reads your location only while it is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Checks how far you are from the office when you clock in or out.</string>
 	<key>NSMicrophoneUsageDescription</key>

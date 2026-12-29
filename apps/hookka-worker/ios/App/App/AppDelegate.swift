@@ -103,7 +103,7 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "printPage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consent", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise),
     ]
     private var paper: WKWebView?
     private var title = "Document"

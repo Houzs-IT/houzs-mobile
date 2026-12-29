@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -15,6 +17,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -90,10 +93,12 @@ public final class AppLock implements DefaultLifecycleObserver {
             if (result.getResultCode() == Activity.RESULT_OK) unlock();
         });
 
-        // Nobody has signed in yet on the very first launch after install.
+        // Nobody has signed in yet on the very first launch after install. An update is not one: the
+        // version before may have left someone signed in.
         SharedPreferences prefs = activity.getSharedPreferences("applock", Context.MODE_PRIVATE);
-        boolean first = !prefs.getBoolean("launched", false);
-        if (first) prefs.edit().putBoolean("launched", true).apply();
+        SharedPreferences shell = activity.getSharedPreferences("shell", Context.MODE_PRIVATE); // ShellPlugin's
+        boolean first = !prefs.getBoolean("launched", false) && shell.getInt("consent", 0) == 0 && !updated();
+        prefs.edit().putBoolean("launched", true).apply();
 
         // Android may close the app while the camera is in front. The saved state says when it left.
         Bundle saved = activity.getSavedStateRegistry().consumeRestoredStateForKey(STATE);
@@ -108,6 +113,15 @@ public final class AppLock implements DefaultLifecycleObserver {
             if (!locked) state.putLong(LEFT_AT, leftAt > 0 ? leftAt : SystemClock.elapsedRealtime());
             return state;
         });
+    }
+
+    private boolean updated() {
+        try {
+            PackageInfo info = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
+            return info.lastUpdateTime != info.firstInstallTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return true;
+        }
     }
 
     @Override
@@ -129,7 +143,19 @@ public final class AppLock implements DefaultLifecycleObserver {
     }
 
     @Override
+    public void onPause(@NonNull LifecycleOwner owner) {
+        // Android 12 and earlier: only this hides the recent-apps picture. It also stops screenshots,
+        // so it is on only while the app is not in front.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && secured()) {
+            activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
+    }
+
+    @Override
     public void onResume(@NonNull LifecycleOwner owner) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
         if (locked && askOnResume) {
             askOnResume = false;
             ask();

@@ -24,6 +24,7 @@ Six apps, one developer account: Houzs Century Sdn. Bhd. Limits as read from the
 - Marketing URL: (leave empty)
 - Copyright: 2026 Hookka Industries Sdn Bhd
 - Privacy policy URL: https://houzs-it.github.io/houzs-mobile/privacy/hookka-worker.html
+- Needs: Android 7 or newer (version 1.1.0).
 
 Apple description:
 

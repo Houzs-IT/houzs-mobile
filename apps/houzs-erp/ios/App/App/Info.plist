@@ -62,6 +62,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Takes your clock-in selfie, delivery and service photos, and scans QR codes.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Records where you are when you clock in or out, arrive at a delivery stop, start a trip or report a vehicle breakdown. The app reads your location only while it is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Records where you are when you clock in or out, arrive at a delivery stop, start a trip or report a vehicle breakdown.</string>
 	<key>NSMicrophoneUsageDescription</key>

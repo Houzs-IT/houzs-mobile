@@ -62,6 +62,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Takes your clock-in selfie and photos of work problems, and scans job card QR codes.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Records where you are when you clock in or out, to confirm you are at the factory. The app reads your location only while it is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Records where you are when you clock in or out, to confirm you are at the factory.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
