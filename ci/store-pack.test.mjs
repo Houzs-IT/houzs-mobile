@@ -19,6 +19,7 @@ test("writes a folder per app, keeps a filled-in sign-in, refuses bad pictures",
   const apple = join(out, "hookka-worker", "apple");
   assert.equal(readFileSync(join(apple, "01-name.txt"), "utf8"), "Hookka Worker\n");
   assert.equal(readdirSync(join(apple, "screenshots", "iphone")).length, 5);
+  assert.equal(readdirSync(join(apple, "screenshots", "iphone-large")).length, 5);
   assert.equal(readdirSync(join(out, "connects", "google", "tablet-screenshots-9x16")).length, 5);
   for (const set of googleSets.filter((s) => s.folder.includes("tablet"))) assert.equal(set.width * 16, set.height * 9, "tablet pictures are 9:16");
   const google = (app, file) => readFileSync(join(out, app, "google", file), "utf8");
