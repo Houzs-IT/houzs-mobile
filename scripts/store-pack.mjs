@@ -69,7 +69,7 @@ export function pack(out, pictures = defaultDir, all = load()) {
       ["copyright", app.copyright],
       ["review-notes", note],
       ["age-rating", `Messaging and chat: ${app.messaging ? "Yes" : "No"}\nShared location: ${app.sharedLocation ? "Yes" : "No"}\nEvery other question: No / None\nMade for Kids: not chosen\nContent rights: no third-party content`],
-      ["app-privacy", `Data is collected, linked to the user, not used for tracking, purpose App Functionality.\n\n${answers(app.appPrivacy)}`],
+      ["app-privacy", `Data is collected, linked to the user, not used for tracking, purpose App Functionality (Product Interaction, where ticked: also Analytics).\n\n${answers(app.appPrivacy)}`],
       ["price-availability", "Price: Free\nCountries: Malaysia only\nRelease: manual\nApple silicon Mac and Apple Vision Pro: clear \"Make this app available\" on both"],
     ]);
     blank(join(apple, "sign-in.txt"));
