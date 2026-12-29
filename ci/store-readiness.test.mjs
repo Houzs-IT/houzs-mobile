@@ -71,7 +71,7 @@ test("an iPhone app that may record a video says why it wants the microphone", (
 // The phone code cannot run here, so these only check that the calls are there. The build compiles them.
 test("the recent-apps view gets no picture of the screen", () => {
   for (const app of apps) {
-    assert.match(read(`apps/${app}/android/app/src/main/java/com/houzscentury/shell/AppLock.java`), /setRecentsScreenshotEnabled\(!secured\(\)\)/, app);
+    assert.match(read(`apps/${app}/android/app/src/main/java/com/houzscentury/shell/AppLock.java`), /setRecentsScreenshotEnabled\(!hide\)/, app);
     const swift = read(`apps/${app}/ios/App/App/AppDelegate.swift`);
     assert.match(swift, /leftAt = now\(\)\s*hide\(\)/, `${app}: covered on leaving`);
     assert.match(swift, /shade\?\.isHidden = true\s*shade = nil/, `${app}: uncovered on return`);

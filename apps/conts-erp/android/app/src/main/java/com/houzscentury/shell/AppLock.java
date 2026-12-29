@@ -108,7 +108,7 @@ public final class AppLock implements DefaultLifecycleObserver {
         locked = !first && !recent;
         askOnResume = locked;
 
-        web.getViewTreeObserver().addOnWindowFocusChangeListener(front -> hideFromRecents(!front));
+        hideFromRecents();
 
         activity.getSavedStateRegistry().registerSavedStateProvider(STATE, () -> {
             Bundle state = new Bundle();
@@ -128,8 +128,7 @@ public final class AppLock implements DefaultLifecycleObserver {
 
     @Override
     public void onStart(@NonNull LifecycleOwner owner) {
-        // Android 13 and later: the recent-apps view keeps no picture of the screen. Screenshots still work.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(!secured());
+        hideFromRecents();
         if (!locked && leftAt > 0 && SystemClock.elapsedRealtime() - leftAt >= LIMIT_MS) {
             locked = true;
         }
@@ -145,25 +144,20 @@ public final class AppLock implements DefaultLifecycleObserver {
     }
 
     /**
-     * Android 12 and earlier: only FLAG_SECURE hides the recent-apps picture, and it stops screenshots too,
-     * so it is on only while the app is not in front. That is often too late: on emulators of Android 7,
-     * 10, 12 and 12L the recent apps still showed the page in many tries. Hiding it for sure would mean no
-     * screenshots at all on those phones.
+     * The recent-apps view shows no page of the app (a payslip, a customer) on a phone with a screen lock.
+     * Android 13 and later: screenshots still work. Android 12 and earlier have only FLAG_SECURE, which stops
+     * screenshots too. Switching it on when the app leaves the front was too late in many tries on emulators
+     * of Android 7, 10, 12 and 12L, so there it stays on (the owner's choice, 29 Dec 2026).
      */
-    private void hideFromRecents(boolean away) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return;
-        if (away && secured()) activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    private void hideFromRecents() {
+        boolean hide = secured();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(!hide);
+        else if (hide) activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         else activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
 
     @Override
-    public void onPause(@NonNull LifecycleOwner owner) {
-        hideFromRecents(true);
-    }
-
-    @Override
     public void onResume(@NonNull LifecycleOwner owner) {
-        hideFromRecents(false);
         if (locked && askOnResume) {
             askOnResume = false;
             ask();

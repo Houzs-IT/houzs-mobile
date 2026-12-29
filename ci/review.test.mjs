@@ -135,15 +135,14 @@ test("iPhone: an app that reads the location has both purpose texts, the others 
 });
 
 // The phone code cannot run here, so these only check that the calls are there.
-test("Android: an update is not a first launch, and the old recent-apps card is hidden only while away", () => {
+test("Android: an update is not a first launch, and the recent-apps card never shows the page", () => {
   for (const app of apps) {
     const java = read(`apps/${app}/android/app/src/main/java/com/houzscentury/shell/AppLock.java`);
     assert.match(java, /boolean first = !prefs\.getBoolean\("launched", false\) && shell\.getInt\("consent", 0\) == 0 && !updated\(\);/, app);
     assert.match(java, /lastUpdateTime != info\.firstInstallTime/, app);
-    assert.match(java, /addOnWindowFocusChangeListener\(front -> hideFromRecents\(!front\)\)/, app);
-    assert.match(java, /SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) return;\s*if \(away && secured\(\)\) [^;]*addFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\);\s*else [^;]*clearFlags/, app);
-    assert.match(java, /onPause\([^}]*hideFromRecents\(true\)/, app);
-    assert.match(java, /onResume\([^}]*hideFromRecents\(false\)/, app);
+    // Android 12 and earlier: on all the time, because switching it on while leaving came too late.
+    assert.match(java, /boolean hide = secured\(\);\s*if \(Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.TIRAMISU\) activity\.setRecentsScreenshotEnabled\(!hide\);\s*else if \(hide\) [^;]*addFlags\(WindowManager\.LayoutParams\.FLAG_SECURE\);\s*else [^;]*clearFlags/, app);
+    assert.match(java, /void onStart\([^}]*?hideFromRecents\(\);/, app);
   }
 });
 
