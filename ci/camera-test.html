@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><title>Camera test</title><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="font:20px sans-serif;padding:80px 20px"><h2>Camera test</h2><p id="r">asking</p><video id="v" autoplay playsinline muted style="width:100%"></video>
+<script>
+  var r = document.getElementById("r");
+  setTimeout(function () {
+    if (!navigator.mediaDevices) { r.textContent = "no mediaDevices here"; return; }
+    navigator.mediaDevices.getUserMedia({ video: true }).then(function (s) {
+      document.getElementById("v").srcObject = s;
+      r.textContent = "camera running: " + s.getVideoTracks()[0].label;
+    }, function (e) { r.textContent = "FAILED " + e.name + " " + e.message; });
+  }, 1500);
+</script></body></html>

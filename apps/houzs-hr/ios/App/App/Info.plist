@@ -22,10 +22,25 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
-	<key>UIMainStoryboardFile</key>
-	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>armv7</string>
@@ -47,8 +62,16 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Takes your clock-in selfie and photos of claim receipts and leave documents.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Checks how far you are from the office when you clock in or out. The app reads your location only while it is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Checks how far you are from the office when you clock in or out.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Records the sound when you record a video to attach.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves a picture to your photos when you choose Save Image.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Unlocks the app with Face ID when you open it or come back to it.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

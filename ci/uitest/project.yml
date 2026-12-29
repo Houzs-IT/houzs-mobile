@@ -1,0 +1,33 @@
+# XcodeGen: an empty host app and the UI tests that drive an installed shell by its bundle id.
+name: Shots
+options:
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: ci.shots.host
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      TARGETED_DEVICE_FAMILY: "1,2"
+  Shots:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Host
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: ci.shots.tests
+      GENERATE_INFOPLIST_FILE: YES
+      TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  Shots:
+    build:
+      targets:
+        Host: all
+        Shots: [test]
+    test:
+      targets: [Shots]

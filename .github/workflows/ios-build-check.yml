@@ -5,100 +5,145 @@ on:
       apps:
         description: "space separated app folders"
         default: "hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects"
+      pictures:
+        description: "also run the apps on simulators"
+        type: boolean
+        default: true
+      depth_only:
+        description: "only the deeper Hookka Worker checks, no pictures per device"
+        type: boolean
+        default: false
 permissions:
   contents: read
+env:
+  LANG: en_US.UTF-8
 jobs:
-  build:
-    # App Store uploads need Xcode 26 or later, which is the default on macos-26.
-    runs-on: macos-26
-    timeout-minutes: 45
-    defaults:
-      run:
-        shell: bash
-    env:
-      APPS: ${{ inputs.apps }}
-      LANG: en_US.UTF-8
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test ci/geolocation-shim.test.mjs
+      - run: node --test ci/*.test.mjs
       - run: node shared/sync.mjs --check
-      - name: Start the iPhone simulator while the apps compile
+      - id: list
+        env:
+          APPS: ${{ inputs.apps }}
+        run: echo "apps=$(node -p 'JSON.stringify(process.env.APPS.trim().split(/\s+/))')" >> "$GITHUB_OUTPUT"
+  compile:
+    needs: plan
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # GitHub has few of these machines and gives up on a job that waits 15 minutes for one, so
+      # only a few jobs ask for a machine at once.
+      max-parallel: 2
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.apps) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      APP: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compile
         run: |
-          udid=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const a=Object.keys(d).filter(k=>k.includes("iOS")).sort().reverse().flatMap(k=>d[k]).filter(x=>x.name.startsWith("iPhone"));console.log(a[0].udid)')
-          echo "udid=$udid" >> "$GITHUB_ENV"
-          xcrun simctl boot "$udid"
-      - name: Compile each app and check it is the right app
-        run: |
-          set -uo pipefail
+          set -eu
           xcodebuild -version
-          failed=""
-          for app in $APPS; do
-            echo "::group::$app"
-            (
-              set -e
-              cd "apps/$app"
-              npm ci --no-fund --no-audit
-              npx cap sync ios
-              xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
-                -sdk iphonesimulator -configuration Release \
-                -derivedDataPath "$RUNNER_TEMP/$app" \
-                ONLY_ACTIVE_ARCH=YES ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/$app.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/$app.log" | head -30; exit 1; }
-              built="$RUNNER_TEMP/$app/Build/Products/Release-iphonesimulator/App.app"
-              id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$built/Info.plist")
-              url=$(node -p "JSON.parse(require('fs').readFileSync('$built/capacitor.config.json')).server.url")
-              test "$id" = "$(node -p "require('./capacitor.config.json').appId")"
-              test "$url" = "$(node -p "require('./capacitor.config.json').server.url")"
-              echo "OK $app $id $url"
-            )
-            [ $? -eq 0 ] || failed="$failed $app"
-            echo "::endgroup::"
-          done
-          [ -z "$failed" ] || { echo "::error::failed:$failed"; exit 1; }
-      - name: Open each app on an iPhone simulator
-        timeout-minutes: 15
+          cd "apps/$APP"
+          npm ci --no-fund --no-audit
+          npx cap sync ios
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
+            -sdk iphonesimulator -configuration Release -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|FAILED' "$RUNNER_TEMP/build.log" | head -40; exit 1; }
+      - name: Check it is the right app
         run: |
-          set -euo pipefail
-          mkdir -p shots
-          # bootstatus can wait forever on a runner, so it gets five minutes.
-          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$udid" | tail -3 || echo "::warning::simulator did not report ready"
-          for app in $APPS; do
-            built="$RUNNER_TEMP/$app/Build/Products/Release-iphonesimulator/App.app"
-            id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$built/Info.plist")
-            xcrun simctl install "$udid" "$built"
-            xcrun simctl launch "$udid" "$id"
-            sleep 12
-            xcrun simctl spawn "$udid" launchctl list | grep "$id" || { echo "::error::$app is not running"; exit 1; }
-            xcrun simctl io "$udid" screenshot "shots/$app.png"
-            xcrun simctl terminate "$udid" "$id"
-          done
-          case " $APPS " in *" hookka-worker "*)
-            try_page() {
-              rm -rf "$RUNNER_TEMP/test.app"
-              cp -R "$RUNNER_TEMP/hookka-worker/Build/Products/Release-iphonesimulator/App.app" "$RUNNER_TEMP/test.app"
-              cp "ci/$1.html" "$RUNNER_TEMP/test.app/public/index.html"
-              node -e 'const f=process.argv[1],fs=require("fs"),c=JSON.parse(fs.readFileSync(f));delete c.server;fs.writeFileSync(f,JSON.stringify(c))' "$RUNNER_TEMP/test.app/capacitor.config.json"
-              xcrun simctl uninstall "$udid" com.hookka.worker || true
-              xcrun simctl install "$udid" "$RUNNER_TEMP/test.app"
-              if [ "$1" = geolocation-test ]; then
-                xcrun simctl privacy "$udid" grant location com.hookka.worker
-                xcrun simctl location "$udid" set 3.0300,101.7600
-              fi
-              for n in $(seq 1 "$2"); do
-                xcrun simctl launch "$udid" com.hookka.worker
-                sleep 10
-                xcrun simctl io "$udid" screenshot "shots/$1-$n.png"
-                xcrun simctl terminate "$udid" com.hookka.worker || true
-              done
-            }
-            try_page geolocation-test 2
-            try_page shell-test 4
-          esac
+          set -eu
+          cd "apps/$APP"
+          built="$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator/App.app"
+          id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$built/Info.plist")
+          url=$(node -p "JSON.parse(require('fs').readFileSync('$built/capacitor.config.json')).server.url")
+          test "$id" = "$(node -p "require('./capacitor.config.json').appId")"
+          test "$url" = "$(node -p "require('./capacitor.config.json').server.url")"
+          echo "OK $APP $id $url"
+      - name: No warnings in our own code
+        run: |
+          set -u
+          # Packages (Pods, node_modules) are not ours.
+          # Also not ours: the script phases CocoaPods writes ([CP]), and a search path into the
+          # runner's Metal toolchain that does not exist.
+          ours=$(grep -E 'warning:' "$RUNNER_TEMP/build.log" | grep -E "apps/$APP/ios/App/(App/|App\.xcodeproj)|^warning:" | grep -vE "Run script build phase '\[CP\]|ld: warning: search path '/var/run/" | sort -u || true)
+          echo "all warning lines: $(grep -c 'warning:' "$RUNNER_TEMP/build.log" || true)"
+          [ -z "$ours" ] || { echo "$ours"; echo "::error::warnings in our code"; exit 1; }
+      - run: cd "$RUNNER_TEMP/dd/Build/Products/Release-iphonesimulator" && ditto -c -k --keepParent App.app "$RUNNER_TEMP/$APP.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.app }}
+          path: ${{ runner.temp }}/${{ matrix.app }}.zip
+          retention-days: 3
+  pictures:
+    needs: [plan, compile]
+    # One app that got no runner must not stop the pictures of the others.
+    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.pictures && !inputs.depth_only }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.apps) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-${{ matrix.app }}
+          path: ${{ runner.temp }}
+      - run: ditto -x -k "$RUNNER_TEMP/${{ matrix.app }}.zip" "$RUNNER_TEMP/built"
+      - run: ci/ios-shots.sh pictures "${{ matrix.app }}" "$RUNNER_TEMP/built/App.app"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-screens
+          name: shots-${{ matrix.app }}
+          path: shots
+          if-no-files-found: ignore
+  depth:
+    # After the pictures, so as not to wait for a machine beside them. It runs even if they failed.
+    needs: [plan, compile, pictures]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && inputs.pictures && contains(fromJSON(needs.plan.outputs.apps), 'hookka-worker') }}
+    runs-on: xcode-27
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-hookka-worker
+          path: ${{ runner.temp }}
+      - run: ditto -x -k "$RUNNER_TEMP/hookka-worker.zip" "$RUNNER_TEMP/built"
+      - run: ci/ios-shots.sh depth hookka-worker "$RUNNER_TEMP/built/App.app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-depth
           path: shots
           if-no-files-found: ignore

@@ -1,7 +1,9 @@
 // Runs in every page before the site's own code. A phone web view has no downloads, no second
-// window and no print, so those three are sent to the phone instead. Copied into each app by shared/sync.mjs.
+// window and no print, so those three are sent to the phone instead. It also shows the first-launch
+// notice and says when the location is only approximate. Copied into each app by shared/sync.mjs.
 (function () {
   if (window.top !== window || window.__shell) return;
+  var APP = {"version":1,"host":"hrms.houzscentury.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/houzs-hr.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details; your personal, employment and payroll details; health information such as medical certificates; the camera and files, for your clock-in selfie, claim receipts, leave documents and other attachments; the microphone, for the sound when you record a video; and your location when you clock in or out. The app does not read your location when it is closed or in the background.","ai":"When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk anda; butiran peribadi, pekerjaan dan gaji anda; maklumat kesihatan seperti sijil cuti sakit; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan, dokumen cuti dan lampiran lain; mikrofon, untuk bunyi apabila anda merakam video; serta lokasi anda semasa daftar masuk atau keluar kerja. Aplikasi tidak membaca lokasi anda apabila ia ditutup atau berjalan di latar belakang.","ai":"Apabila kakitangan yang diberi kuasa bertanya kepada pembantu AI tentang rekod syarikat, rekod yang diperlukan untuk menjawab dihantar kepada perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料；个人、雇佣和薪资资料；病假单等健康信息；相机和文件（打卡自拍、报销收据、请假文件和其他附件）；麦克风（录制视频时录音）；以及上下班打卡时的位置。应用关闭或在后台时不会读取您的位置。","ai":"当获授权的员工向 AI 助手询问公司记录时，回答所需的记录会发送给美国的 AI 服务 Anthropic。"}]}; // shared/sync.mjs puts this app's notice here.
 
   // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
   var media = window.matchMedia;
@@ -25,7 +27,9 @@
     "application/pdf": "pdf", "text/csv": "csv", "text/html": "html", "text/plain": "txt", "application/json": "json", "application/zip": "zip",
     "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg", "application/vnd.ms-excel": "xls",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx", "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx", "application/vnd.ms-powerpoint": "ppt",
+    "image/gif": "gif", "image/heic": "heic", "image/heif": "heif", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/3gpp": "3gp"
   };
   function fileName(name, type) {
     name = String(name || "").replace(/[\\/:*?"<>|%#\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "").slice(-120) || "file";
@@ -65,16 +69,32 @@
       });
     }).catch(tell);
   }
-  function openUrl(url, name) {
+  // asWindow: the page asked for a window, so a web page that comes back is shown in one.
+  function openUrl(url, name, asWindow) {
     if (blobs[url]) return openFile(blobs[url], name);
     var here = new URL(url, location.href);
-    return fetch(here.href, { credentials: here.origin === location.origin ? "include" : "omit" }).then(function (r) {
+    return fetch(here.href, { credentials: "same-origin" }).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
-      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(r.headers.get("content-disposition") || "");
-      var fallback = here.protocol.indexOf("http") === 0 ? here.pathname.split("/").pop() : "";
+      var disposition = r.headers.get("content-disposition") || "";
+      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disposition);
+      // A file link may lead on to the storage address, whose last part is the real file name.
+      var end = new URL(r.url || here.href);
+      var fallback = end.protocol.indexOf("http") === 0 ? end.pathname.split("/").pop() : "";
       var found = name || (given && given[1]) || fallback;
       try { found = decodeURIComponent(found); } catch (e) {}
-      return r.blob().then(function (b) { return openFile(b, found); });
+      return r.blob().then(function (b) {
+        if (!asWindow || end.origin !== location.origin || !/^text\/html/i.test(b.type) || /^\s*attachment/i.test(disposition)) return openFile(b, found);
+        return b.text().then(function (html) {
+          var d = popup().document;
+          d.open();
+          d.write(html);
+          d.close();
+        });
+      });
+    }, function (e) {
+      // The storage refused to be read by the page: open the file in place, as 1.0 did.
+      if (!asWindow || here.protocol.indexOf("http") !== 0 || navigator.onLine === false) throw e;
+      location.assign(here.href);
     }).catch(tell);
   }
 
@@ -127,14 +147,127 @@
     return frame.contentWindow;
   }
 
+  /** The first-launch notice. Nothing under it can be touched or read until it is agreed to. */
+  function consent() {
+    if (!APP || location.protocol !== "https:" || location.hostname !== APP.host) return;
+    // Kept twice: the page's storage answers at once, the phone's survives a site clearing its own.
+    var KEY = "shellConsent";
+    try { if (Number(localStorage.getItem(KEY)) >= APP.version) return; } catch (e) {}
+    var host = document.createElement("shell-consent");
+    host.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:block";
+    var root = host.attachShadow({ mode: "open" });
+    var blocked = [], focused = false, watch;
+    function add(parent, tag, text, attrs) {
+      var n = document.createElement(tag);
+      if (text) n.textContent = text;
+      for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+      parent.appendChild(n);
+      return n;
+    }
+    add(root, "style", ".veil{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;padding:12px;box-sizing:border-box;background:#16181c;font:16px/1.45 sans-serif}" +
+      "@supports (font:-apple-system-body){.veil{font:-apple-system-body}}" +
+      ".card{margin:auto;width:100%;max-width:480px;box-sizing:border-box;padding:18px;border-radius:12px;background:#fff;color:#1c1e22;text-align:left;overflow-wrap:break-word}" +
+      "h1{margin:0 0 8px;font-size:1.15em;outline:0}section{margin:0 0 14px}p{margin:0 0 6px}a{display:block;padding:12px 0;color:#1d4ed8}" +
+      "button{display:block;width:100%;min-height:48px;padding:12px;border:0;border-radius:10px;background:#16181c;color:#fff;font:inherit;font-weight:600}");
+    var veil = add(root, "div", "", { "class": "veil" });
+    var card = add(veil, "div", "", { "class": "card", role: "dialog", "aria-modal": "true", "aria-labelledby": "t" });
+    var title = add(card, "h1", "Before you start / Sebelum anda bermula / 开始之前", { id: "t", tabindex: "-1" });
+    APP.parts.forEach(function (part) {
+      var s = add(card, "section", "", { lang: part.lang });
+      add(s, "p", part.staff);
+      add(s, "p", part.data);
+      add(s, "p", part.ai);
+    });
+    // A host the app may not load, so a plain link opens in the phone's browser.
+    add(card, "a", "Privacy policy / Dasar privasi / 隐私政策", { href: APP.privacy });
+    var agree = add(card, "button", "I agree / Saya setuju / 同意", { type: "button" });
+
+    function done() {
+      if (watch) watch.disconnect();
+      watch = null;
+      host.remove();
+      blocked.forEach(function (n) { n.inert = false; });
+      blocked = [];
+      try { localStorage.setItem(KEY, String(APP.version)); } catch (e) {}
+    }
+    function phone(args) {
+      try { return plugin("Shell").consent(args); } catch (e) { return Promise.reject(e); }
+    }
+    // The site may draw late, or swap its whole body, so the notice and the block are put back.
+    function hold() {
+      var page = document.documentElement;
+      if (!page) return;
+      if (host.parentNode !== page) page.appendChild(host);
+      Array.prototype.forEach.call(page.children, function (n) {
+        if (n !== host && n.tagName !== "HEAD" && !n.inert) { n.inert = true; blocked.push(n); }
+      });
+      if (!focused) { focused = true; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); title.focus(); }
+    }
+    agree.addEventListener("click", function () {
+      phone({ version: APP.version }).catch(function () {});
+      done();
+    });
+    watch = new MutationObserver(hold);
+    watch.observe(document, { childList: true, subtree: true });
+    hold();
+    // On Android this file can run before the bridge's own, so the phone is asked a moment later.
+    setTimeout(function () {
+      phone({}).then(function (r) { if (watch && r && r.version >= APP.version) done(); }, function () {});
+    }, 0);
+  }
+  consent();
+
+  // With only an approximate location a clock-in can look far from the work place. The phone
+  // answers yes once per launch.
+  function located() {
+    try {
+      plugin("Shell").approximateLocation().then(function (r) {
+        if (!r || !r.tell) return;
+        setTimeout(function () {
+          alert("Only your approximate location is available. Turn on precise location for this app in your phone settings.\n" +
+            "Hanya lokasi anggaran tersedia. Hidupkan lokasi tepat untuk aplikasi ini dalam tetapan telefon.\n" +
+            "目前只能取得大概位置。请在手机设置里为本应用开启精确位置。");
+        }, 0);
+      }, function () {});
+    } catch (e) {}
+  }
+  var geo = navigator.geolocation;
+  ["getCurrentPosition", "watchPosition"].forEach(function (name) {
+    var real = geo && geo[name];
+    if (!real) return;
+    var seen = false;
+    Object.defineProperty(geo, name, {
+      configurable: true,
+      value: function (ok, fail, options) {
+        if (typeof ok !== "function") return real.call(geo, ok, fail, options);
+        return real.call(geo, function (p) {
+          if (!seen || name !== "watchPosition") { seen = true; located(); }
+          ok(p);
+        }, function (e) {
+          located();
+          if (fail) fail(e);
+        }, options);
+      }
+    });
+  });
+
   function isFile(url) { return /^(blob|data):/i.test(url); }
+  // An iPhone shows a PDF or picture in place of the app's screen, with no way back. On our sites
+  // those are under /api/ or end like a file name. Android downloads them and the page stays.
+  function takesScreen(url) {
+    var u = new URL(url, location.href);
+    var cap = window.Capacitor;
+    return !!cap && !!cap.getPlatform && cap.getPlatform() === "ios" && u.origin === location.origin &&
+      (/^\/api\//.test(u.pathname) || /\.(pdf|png|jpe?g|gif|webp|heic|svg|csv|txt|xlsx?|docx?|pptx?|zip|mp4|mov|m4a|mp3)$/i.test(u.pathname));
+  }
+  function handle() { return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} }; }
   var nativeOpen = window.open;
   window.open = function (url, target, features) {
     var to = url == null ? "" : String(url);
     if (!to || to === "about:blank") return popup();
-    if (isFile(to)) {
-      openUrl(to, "");
-      return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} };
+    if (isFile(to) || takesScreen(to)) {
+      openUrl(to, "", true);
+      return handle();
     }
     // Outside this app the person is not signed in, so our own pages stay inside it.
     if (new URL(to, location.href).origin === location.origin) { location.assign(to); return window; }
@@ -144,10 +277,11 @@
 
   function wanted(a) {
     if (!a || !a.href) return null;
-    if (a.hasAttribute("download") || isFile(a.href)) {
+    var saved = a.hasAttribute("download") || isFile(a.href);
+    if (saved || (a.target === "_blank" && takesScreen(a.href))) {
       var url = a.href, blob = blobs[url], name = a.getAttribute("download");
       // The site may free the blob right after the click, so it is taken now.
-      return function () { return blob ? openFile(blob, name) : openUrl(url, name); };
+      return function () { return blob ? openFile(blob, name) : openUrl(url, name, !saved); };
     }
     if (a.target === "_blank" && a.origin === location.origin) return function () { location.assign(a.href); };
     return null;
@@ -167,5 +301,11 @@
   };
 
   // Android calls this when a page or frame leads to a file it cannot show.
-  window.__shell = { download: function (url, name) { closePopups(); openUrl(url, name); }, fileName: fileName };
+  // The back button asks here first: a window opened here closes before the page goes back.
+  function back() {
+    var close = popups[popups.length - 1];
+    if (close) close();
+    return !!close;
+  }
+  window.__shell = { download: function (url, name) { closePopups(); openUrl(url, name); }, fileName: fileName, back: back, located: located };
 })();

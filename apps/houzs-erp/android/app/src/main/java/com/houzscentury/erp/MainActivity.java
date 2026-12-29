@@ -10,20 +10,22 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.houzscentury.shell.AppLock;
 import com.houzscentury.shell.ShellPlugin;
 
 public class MainActivity extends BridgeActivity {
 
     /**
      * Android 15 and later draw apps under the system bars and no longer shrink them for the
-     * keyboard. Capacitor's own margin option leaves out the keyboard, which then covers the
-     * field being typed in.
+     * keyboard. The page is kept clear of both here, so Capacitor's own SystemBars insets
+     * handling is switched off in capacitor.config.json.
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ShellPlugin.class);
         super.onCreate(savedInstanceState);
         View web = getBridge().getWebView();
+        AppLock.guard(this, web);
         ((View) web.getParent()).setBackgroundColor(Color.rgb(0x16, 0x18, 0x1c));
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);

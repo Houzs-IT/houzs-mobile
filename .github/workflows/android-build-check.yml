@@ -1,0 +1,55 @@
+# Builds the six Android apps, unsigned debug builds: no keystore and no secret is read.
+name: Android build check
+on:
+  pull_request:
+    paths: ["apps/**", "shared/**", "ci/**", ".github/workflows/android-build-check.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/**", "shared/**", "ci/**", ".github/workflows/android-build-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test ci/*.test.mjs
+      - run: node shared/sync.mjs --check
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            apps/*/android/**/*.gradle
+            apps/*/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Build all six
+        run: |
+          set -eu
+          for app in hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects; do
+            echo "::group::$app"
+            (
+              cd "apps/$app"
+              npm ci --no-fund --no-audit
+              npx cap sync android
+              cd android
+              ./gradlew --no-daemon -q assembleDebug
+              apk=app/build/outputs/apk/debug/app-debug.apk
+              # The right app, opening the right system, and no advertising ID (the store form says No).
+              tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+              test "$("$tools/aapt2" dump packagename "$apk")" = "$(node -p "require('../capacitor.config.json').appId")"
+              test "$(unzip -p "$apk" assets/capacitor.config.json | node -p "JSON.parse(require('fs').readFileSync(0)).server.url")" = "$(node -p "require('../capacitor.config.json').server.url")"
+              permissions=$("$tools/aapt2" dump permissions "$apk")
+              if echo "$permissions" | grep -q 'permission.AD_ID'; then echo "::error::$app asks for the advertising ID"; exit 1; fi
+              echo "OK $app"
+            )
+            echo "::endgroup::"
+          done
