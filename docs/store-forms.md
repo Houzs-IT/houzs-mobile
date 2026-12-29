@@ -282,7 +282,7 @@ For all six: data is collected; it is encrypted in transit; none is "shared" (ho
 | --- | --- | --- | --- | --- | --- | --- |
 | Personal info: name | yes | yes | yes | yes | yes | yes |
 | Personal info: email address | no | yes | yes | yes | yes | yes |
-| Personal info: user IDs (employee number, staff code) | yes | no | yes | yes | no | no |
+| Personal info: user IDs (account number, employee number, staff code) | yes | yes | yes | yes | yes | yes |
 | Personal info: address | no | yes | yes | yes | yes | yes |
 | Personal info: phone number | yes | yes | yes | yes | yes | yes |
 | Personal info: race and ethnicity; religious beliefs | no | no | no | no | yes | no |
