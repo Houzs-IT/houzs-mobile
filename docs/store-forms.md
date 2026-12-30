@@ -13,7 +13,7 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 ## Before submitting
 
 - A review account per app, with invented data only, that stays active for later reviews: no forced password change, no two-step sign-in. Its name and password go only into App Store Connect and Play Console, never into this file or the repository.
-- Houzs ERP: one email account, the one `setup-store-review-demo.mjs` makes (ERP repository, `docs/modules/store-review-lock.md`). It has no PIN. The script also makes the employee record in the demo company that Punch In / Out needs. Follow the steps in that file in order, including `STEP=retire-driver` after the password is set. The demo delivery is dated the day the script runs: the delivery screen lists it under Today that day, under History for the rest of that month, and not at all after that.
+- Houzs ERP: one email account. It opens the review copy (ERP repository, `docs/modules/store-review-copy.md`); its password is the copy's, not the locked production account's. Build the copy again shortly before you submit: the delivery stops, approvals and payslips are dated from the day of the build.
 - The Conts: an office account and a worker account (employee ID and PIN). The worker's payslip is for the month before the review copy is built, so build the copy in the month you submit.
 - Both Hookka apps: the review copy is not switched on yet. Switch it on first (ERP repository, `docs/STORE-REVIEW-COPY.md`); until then there are no review accounts.
 - Hookka Worker: the demo worker and a sample job card QR picture (a waiting Upholstery job card, printed from the review copy). The demo worker has one finalised payslip, dated the month the review copy is built, and only the month marked "now" offers to save it. Build the review copy again in the month you submit, and again if a review runs into the next month.
@@ -126,17 +126,15 @@ This app is intended for unlisted distribution: it is an employee app, and staff
 
 Sign-in: email and password. One review account covers everything below; no second account or PIN is needed. (Drivers and helpers of the company normally sign in with a staff code and PIN.)
 
-The review account is locked to a demo company with invented data. It can open the delivery run, Punch In / Out, one demo sales order, a demo service case and the calendar; other functions are closed to it.
+The review account works on a separate full copy of the system: every company, person, order and amount in it is invented, and nothing done there affects real records. Every module opens from the round Menu button. Some finance lists start empty. There are two demo companies: Profile > Company switches between them. Email, company chat, the account book and AI are not connected in the copy: a send is only recorded there, and AI gives a fixed answer that starts "Demo answer".
+Reporting: "Report message" and "Report this person" are on project chat (Menu > Projects, open a project, Chat). "Report this answer" is under AI answers.
 
-Closed to it: the Projects screen (a project behind a calendar event does not open), purchasing and goods received, office delivery planning, accounting, HR, fleet records, mail, announcements and the rest. Staff use them, as the description says. They are off for this account because its password is given to people outside the company, and much of the system holds real records shared across the group's companies.
-Reporting: staff have "Report message" and "Report this person" on project chat and "Report this answer" under AI answers. Project chat and the AI assistant are closed to this account, so it does not show them.
-
-- Delivery run and trip location: round Menu button > Last Mile Delivery (Driver). The demo stop is under Today or History. A trip is in progress, so the screen asks for location, then shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
-- Vehicle breakdown: a driver's breakdown report also records the location. The demo company has no lorry, so this account cannot file one.
+- Delivery run and trip location: round Menu button > Last Mile Delivery (Driver). The demo stops are under Today. A trip is in progress, so the screen asks for location, then shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
+- Vehicle breakdown: a driver's breakdown report also records the location, when the driver files one.
 - Selfie and location clock-in: round Menu button > Punch In / Out > Clock in (take a selfie). The location is saved with the record when the phone gives it.
-- Demo order: Orders > DEMO-SO-1.
+- Demo order: Orders > DEMO-SO-001.
 - Document download: on that order tap PDF > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
-- Service case: the Service tab. Calendar: the Calendar tab, "Demo Furniture Fair".
+- Service case: the Service tab. Calendar: the Calendar tab.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -218,9 +216,9 @@ Play Console > App content > App access > "All or some functionality is restrict
 
 | App | Instructions |
 | --- | --- |
-| Hookka Worker | Staff only; accounts are made by the company. Enter the employee number and 6-digit PIN. No code is sent. Home: Clock in (selfie and location), Scan job card (sample QR picture supplied). Pay: payslip PDF. Report links: under the demo notice on Home. |
-| Hookka ERP | Staff only; accounts are made by the company. Sign in with email and password. No code is sent. Menu > Warehouse > scan icon (sample QR picture supplied). Report links: under the demo notice in Announcements. |
-| Houzs ERP | Staff only. One account: email and password. No code is sent. Menu: Last Mile Delivery (Driver) (trip location sharing) and Punch In / Out. The stop is under Today or History. Orders: DEMO-SO-1 > PDF. Tabs: Service, Calendar. Other screens, Projects included, are closed to this account: they hold live company and customer records. Report links (project chat, AI answers) are on closed screens. |
+| Hookka Worker | Staff only app. Sign in with the employee number and 6-digit PIN; no code is sent. The account opens a full demo copy: all people, jobs and pay are invented, and nothing you do affects real records. Home > Clock in takes a selfie and your location and works from any place. Home > Scan job card: use the sample QR picture supplied, or type a job number from SO-DEMO-J01-01 to SO-DEMO-J20-01. Pay: payslip PDF. Report links: under the demo notice on Home. |
+| Hookka ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all customers, orders, staff and amounts are invented, and nothing you do affects real records. All modules are open from Menu. Mail, meetings, scanning of documents and AI give demo answers; nothing is sent outside. Menu > Warehouse > scan icon uses the camera (sample QR picture supplied). Report links: under the demo notice in Announcements. |
+| Houzs ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all companies, people, orders and amounts are invented, and nothing you do affects real records. All modules are open under the round Menu button; some finance lists start empty. Tabs: Orders, Service, Calendar, Profile. Second demo company: Profile > Company. Location is used only in the driver's delivery run, Fleet Mileage and Punch In / Out. |
 | The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts; report links (project chat) are there. |
 | Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
 | Connects | This app is for company staff only. Sign in with the email and password we gave you; no code is needed. Wait until the security check has finished, then tap Sign In. You are in a demo company: its people, chats and files are invented. Nothing you do is sent to real people. To report or block a colleague, tap Internal, open Demo Colleague One, then the three dots at the top. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot. |
