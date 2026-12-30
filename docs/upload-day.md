@@ -45,7 +45,7 @@ For each app:
 
 | # | Who | Step |
 | --- | --- | --- |
-| 1 | Owner or Claude | Register the bundle ID (column 2 of `apps.tsv`), then App Store Connect > Apps > + > New App, primary language English. |
+| 1 | Owner or Claude | Register the bundle ID (column 2 of `apps.tsv`), then App Store Connect > Apps > + > New App, primary language English. From 1.2 the App ID also needs **Associated Domains** turned on, and the first 1.2 build must be checked with `codesign -d --entitlements - <App.app>`: the release signs only at export, so the link permission may be missing (UNTESTED). |
 | 2 | Claude, owner says yes | GitHub > Actions > iOS release > the app, upload on. Run from `main`. The version sent is the one in the project: `main` with 1.2 merged builds **1.2.0 (build 6)**, and steps 3 and 4 then make a 1.2.0 record. For a 1.1.0 iPhone upload, decide before merging 1.2 (commit `f1e3433` is the last `main` with 1.1.0). |
 | 3 | Claude | Plan: `node scripts/apple-metadata.mjs houzs-erp` (environment below). Read it. |
 | 4 | Claude, owner says yes | The same with `--apply`. Run it again if a step failed; it repeats safely. |
