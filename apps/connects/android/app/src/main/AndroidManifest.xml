@@ -22,6 +22,45 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- links:begin (written by shared/sync.mjs) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="chat.houzscentury.com" />
+                <data android:path="/" />
+                <data android:path="/login" />
+                <data android:pathPrefix="/login/" />
+                <data android:path="/ai-actions" />
+                <data android:pathPrefix="/ai-actions/" />
+                <data android:path="/automations" />
+                <data android:pathPrefix="/automations/" />
+                <data android:path="/broadcast" />
+                <data android:pathPrefix="/broadcast/" />
+                <data android:path="/campaigns" />
+                <data android:pathPrefix="/campaigns/" />
+                <data android:path="/contacts" />
+                <data android:pathPrefix="/contacts/" />
+                <data android:path="/dashboard" />
+                <data android:pathPrefix="/dashboard/" />
+                <data android:path="/drip-campaigns" />
+                <data android:pathPrefix="/drip-campaigns/" />
+                <data android:path="/inbox" />
+                <data android:pathPrefix="/inbox/" />
+                <data android:path="/internal" />
+                <data android:pathPrefix="/internal/" />
+                <data android:path="/it-support" />
+                <data android:pathPrefix="/it-support/" />
+                <data android:path="/logs" />
+                <data android:pathPrefix="/logs/" />
+                <data android:path="/no-access" />
+                <data android:pathPrefix="/no-access/" />
+                <data android:path="/payments" />
+                <data android:pathPrefix="/payments/" />
+                <data android:path="/settings" />
+                <data android:pathPrefix="/settings/" />
+            </intent-filter>
+            <!-- links:end -->
         </activity>
 
         <provider

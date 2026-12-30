@@ -22,8 +22,8 @@ The scripts have not met the real App Store Connect or the real pepk yet. Read w
 | # | Who | Step |
 | --- | --- | --- |
 | 1 | Claude | Create app: name, English, App, Free. Owner accepts the declarations. |
-| 2 | Owner | App signing: choose **use an existing app signing key** (do this before the first upload). Download `pepk.jar` and the encryption public key into Downloads. |
-| 3 | Owner | `bash scripts/google-key.sh houzs-erp`, then upload the zip it names on the same page. |
+| 2 | Claude | App signing: leave Google to keep the signing key (the default). |
+| 3 | Claude | For an app of another company: send its signed letter with the advance notice form (support.google.com/googleplay/android-developer/contact/adv_note), one form per app, and wait for the answer before sending the app for review. |
 | 4 | Claude | Store listing: texts and pictures from `提交包/houzs-erp/google/` (tablet pictures: `tablet-screenshots-9x16`). |
 | 5 | Claude | App content: privacy policy, ads (none), app access (instructions from the pack), content rating (`09-content-rating.txt`), target audience 18+, data safety (`08-data-safety.txt`; Houzs ERP also `10-data-safety-detail.txt`), advertising ID (No), financial features (none), precise location declaration. |
 | 6 | Owner | Type the review sign-in under App access. |
@@ -45,8 +45,8 @@ For each app:
 
 | # | Who | Step |
 | --- | --- | --- |
-| 1 | Owner or Claude | Register the bundle ID (column 2 of `apps.tsv`), then App Store Connect > Apps > + > New App, primary language English. |
-| 2 | Claude, owner says yes | GitHub > Actions > iOS release > the app, upload on. Run from `main`. |
+| 1 | Owner or Claude | Register the bundle ID (column 2 of `apps.tsv`), then App Store Connect > Apps > + > New App, primary language English. From 1.2 the App ID also needs **Associated Domains** turned on, and the first 1.2 build must be checked with `codesign -d --entitlements - <App.app>`: the release signs only at export, so the link permission may be missing (UNTESTED). |
+| 2 | Claude, owner says yes | GitHub > Actions > iOS release > the app, upload on. Run from `main`. The version sent is the one in the project: `main` with 1.2 merged builds **1.2.0 (build 6)**, and steps 3 and 4 then make a 1.2.0 record. For a 1.1.0 iPhone upload, decide before merging 1.2 (commit `f1e3433` is the last `main` with 1.1.0). |
 | 3 | Claude | Plan: `node scripts/apple-metadata.mjs houzs-erp` (environment below). Read it. |
 | 4 | Claude, owner says yes | The same with `--apply`. Run it again if a step failed; it repeats safely. |
 | 5 | Claude | By hand: App Privacy (`14-app-privacy.txt`) and publish it; turn off Mac and Vision Pro; add the attachments (QR picture, authorisation letter); choose the build. |

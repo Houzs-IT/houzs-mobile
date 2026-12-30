@@ -6,6 +6,8 @@ import { join } from "node:path";
 export const defaultDir = join(homedir(), "Desktop", "上架资料", "截图-新");
 
 export const appleSets = [
+  // Apple requires this size (or the older 6.5-inch one) from every iPhone app; the other iPhone sizes do not replace it.
+  { folder: "iphone-large", width: 1320, height: 2868, displayClass: "IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY", platform: "IPHONE_APP_STORE" },
   { folder: "iphone", width: 1206, height: 2622, displayClass: "IPHONE_DYNAMIC_ISLAND_MEDIUM_DISPLAY", platform: "IPHONE_APP_STORE" },
   { folder: "iphone-duo-closed", width: 1398, height: 2034, displayClass: "IPHONE_DUO", platform: "IPHONE_APP_STORE" },
   { folder: "iphone-duo-open", width: 2007, height: 2853, displayClass: "IPHONE_DUO", platform: "IPHONE_APP_STORE" },

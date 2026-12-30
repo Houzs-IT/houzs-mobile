@@ -19,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
+import com.getcapacitor.Bridge;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
 import com.getcapacitor.Plugin;
@@ -29,19 +30,25 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Collections;
+import org.json.JSONArray;
+import org.json.JSONException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.json.JSONObject;
 
 /**
- * Downloads and printing, which an Android web view does not have, the back button, and what shell.js
- * asks the phone to remember. Copied into each app by shared/sync.mjs.
+ * Downloads and printing, which an Android web view does not have, the back button, links tapped in
+ * other apps, the file that says which version is newest, and what shell.js asks the phone to remember. Copied into each app by shared/sync.mjs.
  */
 @CapacitorPlugin(name = "Shell")
 public class ShellPlugin extends Plugin {
 
+    private static final String VERSIONS = "https://houzs-it.github.io/houzs-mobile/app-version.json";
     private static boolean cleared;
+    private static String versions;
     private static boolean toldApproximate;
     private static boolean toldOld;
     /** The oldest Chrome version the six sites are built for. */
@@ -82,6 +89,76 @@ public class ShellPlugin extends Plugin {
                 null
             );
         });
+    }
+
+    /** A tapped link to this app's own pages. Anything else that arrives is ignored, never loaded. */
+    public static void openLink(Bridge bridge, Intent intent) {
+        if (bridge == null || intent == null || !Intent.ACTION_VIEW.equals(intent.getAction())) return;
+        // Reopened from the list of recent apps: that link was followed long ago.
+        if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        try (InputStream in = bridge.getContext().getAssets().open("public/links.json")) {
+            JSONObject own = new JSONObject(text(in, 1 << 16));
+            JSONArray list = own.getJSONArray("paths");
+            String[] paths = new String[list.length()];
+            for (int i = 0; i < paths.length; i++) paths[i] = list.getString(i);
+            String url = Links.accept(intent.getDataString(), own.getString("host"), paths);
+            if (url != null) bridge.getWebView().loadUrl(url);
+        } catch (IOException | JSONException e) {
+            Logger.error("the link was not opened", e);
+        }
+    }
+
+    /**
+     * The installed version and the text of the version file, asked for once each time the app starts.
+     * No text when the file is missing, too big or cannot be reached.
+     */
+    @PluginMethod
+    public void update(PluginCall call) {
+        Context context = getContext();
+        new Thread(() -> {
+            JSObject answer = new JSObject();
+            try {
+                answer.put("current", context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName);
+                String file = versions();
+                if (file != null) answer.put("file", file);
+            } catch (PackageManager.NameNotFoundException e) {
+                Logger.error("no version of our own", e);
+            }
+            call.resolve(answer);
+        }).start();
+    }
+
+    private static synchronized String versions() {
+        if (versions != null) return versions.isEmpty() ? null : versions;
+        versions = "";
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(VERSIONS).openConnection();
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(5000);
+            connection.setUseCaches(false);
+            if (connection.getResponseCode() == 200) {
+                try (InputStream in = connection.getInputStream()) {
+                    versions = text(in, 4096);
+                }
+            }
+        } catch (IOException e) {
+            Logger.debug("the version file was not read: " + e);
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+        return versions.isEmpty() ? null : versions;
+    }
+
+    /** The whole stream as text, or an IOException when it is longer than `most` bytes. */
+    private static String text(InputStream in, int most) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        for (int n; (n = in.read(buffer)) > 0; ) {
+            out.write(buffer, 0, n);
+            if (out.size() > most) throw new IOException("too long");
+        }
+        return out.toString("UTF-8");
     }
 
     /** From the user agent, because some makers number their own web view differently. 0 when it does not say. */
@@ -237,10 +314,8 @@ public class ShellPlugin extends Plugin {
     }
 
     private String asset(String path) throws IOException {
-        try (InputStream in = getContext().getAssets().open(path); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
-            return out.toString("UTF-8");
+        try (InputStream in = getContext().getAssets().open(path)) {
+            return text(in, Integer.MAX_VALUE);
         }
     }
 }

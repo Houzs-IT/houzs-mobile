@@ -1,0 +1,202 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "APPLE_TEAM_ID.com.theconts.erp"
+        ],
+        "components": [
+          {
+            "/": "/"
+          },
+          {
+            "/": "/reset-password"
+          },
+          {
+            "/": "/reset-password/*"
+          },
+          {
+            "/": "/change-password"
+          },
+          {
+            "/": "/change-password/*"
+          },
+          {
+            "/": "/account"
+          },
+          {
+            "/": "/account/*"
+          },
+          {
+            "/": "/accounting"
+          },
+          {
+            "/": "/accounting/*"
+          },
+          {
+            "/": "/beta"
+          },
+          {
+            "/": "/beta/*"
+          },
+          {
+            "/": "/channex"
+          },
+          {
+            "/": "/channex/*"
+          },
+          {
+            "/": "/communication"
+          },
+          {
+            "/": "/communication/*"
+          },
+          {
+            "/": "/engine"
+          },
+          {
+            "/": "/engine/*"
+          },
+          {
+            "/": "/field"
+          },
+          {
+            "/": "/field/*"
+          },
+          {
+            "/": "/finance"
+          },
+          {
+            "/": "/finance/*"
+          },
+          {
+            "/": "/furniture"
+          },
+          {
+            "/": "/furniture/*"
+          },
+          {
+            "/": "/hr"
+          },
+          {
+            "/": "/hr/*"
+          },
+          {
+            "/": "/my-claims"
+          },
+          {
+            "/": "/my-claims/*"
+          },
+          {
+            "/": "/notifications"
+          },
+          {
+            "/": "/notifications/*"
+          },
+          {
+            "/": "/operations"
+          },
+          {
+            "/": "/operations/*"
+          },
+          {
+            "/": "/owner-b"
+          },
+          {
+            "/": "/owner-b/*"
+          },
+          {
+            "/": "/owners"
+          },
+          {
+            "/": "/owners/*"
+          },
+          {
+            "/": "/performance"
+          },
+          {
+            "/": "/performance/*"
+          },
+          {
+            "/": "/portal"
+          },
+          {
+            "/": "/portal/*"
+          },
+          {
+            "/": "/portfolio"
+          },
+          {
+            "/": "/portfolio/*"
+          },
+          {
+            "/": "/procurement"
+          },
+          {
+            "/": "/procurement/*"
+          },
+          {
+            "/": "/projects"
+          },
+          {
+            "/": "/projects/*"
+          },
+          {
+            "/": "/properties"
+          },
+          {
+            "/": "/properties/*"
+          },
+          {
+            "/": "/reports"
+          },
+          {
+            "/": "/reports/*"
+          },
+          {
+            "/": "/reservations"
+          },
+          {
+            "/": "/reservations/*"
+          },
+          {
+            "/": "/sales"
+          },
+          {
+            "/": "/sales/*"
+          },
+          {
+            "/": "/settings"
+          },
+          {
+            "/": "/settings/*"
+          },
+          {
+            "/": "/supply"
+          },
+          {
+            "/": "/supply/*"
+          },
+          {
+            "/": "/system"
+          },
+          {
+            "/": "/system/*"
+          },
+          {
+            "/": "/transport"
+          },
+          {
+            "/": "/transport/*"
+          },
+          {
+            "/": "/worker"
+          },
+          {
+            "/": "/worker/*"
+          }
+        ]
+      }
+    ]
+  }
+}

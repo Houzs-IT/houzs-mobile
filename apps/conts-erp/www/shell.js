@@ -4,6 +4,7 @@
 (function () {
   if (window.top !== window || window.__shell) return;
   var APP = {"version":1,"host":"erp.theconts.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/conts-erp.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details and work records, including guest, unit owner and supplier contacts and guests' identity card or passport numbers; email in the mail screen; payslips, identity card or passport numbers and bank account details; your leave applications and their reasons, which for medical leave can be health information; the camera and files, for your clock-in selfie and photos, videos and files of jobs, deliveries, receipts and documents; the microphone, for the sound when you record a video; and, for field staff (cleaners, technicians and renovation workers), your location when you clock in or out with a selfie. The app does not read your location when it is closed or in the background.","ai":"Some documents, messages and questions are processed by an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan tetamu, pemilik unit dan pembekal serta nombor kad pengenalan atau pasport tetamu; e-mel dalam skrin mel; slip gaji, nombor kad pengenalan atau pasport dan butiran akaun bank; permohonan cuti anda dan sebabnya, yang bagi cuti sakit boleh merupakan maklumat kesihatan; kamera dan fail, untuk swafoto daftar masuk serta gambar, video dan fail kerja, penghantaran, resit dan dokumen; mikrofon, untuk bunyi apabila anda merakam video; dan, bagi kakitangan lapangan (pekerja pembersihan, juruteknik dan pekerja pengubahsuaian), lokasi anda semasa daftar masuk atau keluar kerja dengan swafoto. Aplikasi tidak membaca lokasi anda apabila ia ditutup atau berjalan di latar belakang.","ai":"Sesetengah dokumen, mesej dan soalan diproses oleh perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料和工作记录（包括住客、单位业主和供应商的联系方式，以及住客的身份证或护照号码）；邮件页面中的电子邮件；工资单、身份证或护照号码和银行账户资料；您的请假申请和原因（病假的原因可能属于健康信息）；相机和文件（打卡自拍，以及工作、送货、收据和文件的照片、视频和文件）；麦克风（录制视频时录音）；外勤员工（清洁人员、技术员和装修工人）打卡自拍上下班时，还会使用您的位置。应用关闭或在后台时不会读取您的位置。","ai":"部分文件、信息和提问会由美国的 AI 服务 Anthropic 处理。"}]}; // shared/sync.mjs puts this app's notice here.
+  var UPDATE = {"app":"conts-erp","package":"com.theconts.erp","host":"erp.theconts.com"}; // ...and here which app this is, for the update notice.
 
   // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
   var media = window.matchMedia;
@@ -216,6 +217,63 @@
     }, 0);
   }
   consent();
+
+  // A newer version in the store: a small bar with the store's link, which can be closed. The page is
+  // never covered or blocked, and whatever goes wrong on the way, nothing is shown.
+  function newer(a, b) {
+    var x = a.split("."), y = b.split(".");
+    for (var i = 0; i < 4; i++) {
+      var d = Number(x[i] || 0) - Number(y[i] || 0);
+      if (d) return d > 0;
+    }
+    return false;
+  }
+  function notice(answer) {
+    var VERSION = /^\d{1,6}(\.\d{1,6}){0,3}$/;
+    var platform = window.Capacitor.getPlatform();
+    var entry = JSON.parse(answer.file)[UPDATE.app][platform];
+    var latest = entry && entry.version;
+    if (typeof latest !== "string" || !VERSION.test(latest) || !VERSION.test(answer.current) || !newer(latest, answer.current)) return;
+    // The link is only ever the store's: Android's is made here, the iPhone one has to be Apple's.
+    var store = platform === "android" ? "https://play.google.com/store/apps/details?id=" + UPDATE.package : entry.url;
+    if (platform !== "android" && !(typeof store === "string" && /^https:\/\/apps\.apple\.com\/[\w\/.?=&%-]+$/.test(store))) return;
+    var KEY = "shellUpdateClosed";
+    try { if (localStorage.getItem(KEY) === latest) return; } catch (e) {}
+    var host = document.createElement("shell-update");
+    host.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:2147483646;display:block";
+    var root = host.attachShadow({ mode: "open" });
+    function add(parent, tag, text, attrs) {
+      var n = document.createElement(tag);
+      if (text) n.textContent = text;
+      for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+      parent.appendChild(n);
+      return n;
+    }
+    add(root, "style", ".bar{display:flex;align-items:center;gap:10px;max-width:480px;margin:0 auto;padding:6px 6px 6px 12px;border-radius:10px;background:#16181c;color:#fff;font:14px/1.35 sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)}" +
+      "span{flex:1}a{padding:10px 8px;color:#93c5fd;font-weight:600;text-align:center}" +
+      "button{min-width:40px;min-height:40px;border:0;border-radius:8px;background:#2c3038;color:#fff;font:18px sans-serif}");
+    var bar = add(root, "div", "", { "class": "bar", role: "status" });
+    add(bar, "span", "Please update this app / Sila kemas kini aplikasi / 请更新应用");
+    // A host the app may not load, so the phone opens the store.
+    add(bar, "a", "Update / 更新", { href: store });
+    add(bar, "button", "\u00d7", { type: "button", "aria-label": "Close / Tutup / 关闭" }).addEventListener("click", function () {
+      host.remove();
+      try { localStorage.setItem(KEY, latest); } catch (e) {}
+    });
+    document.documentElement.appendChild(host);
+  }
+  function update() {
+    if (!UPDATE || location.protocol !== "https:" || location.hostname !== UPDATE.host) return;
+    // A moment later than the notice above: on Android the bridge is not there yet.
+    setTimeout(function () {
+      try {
+        plugin("Shell").update().then(function (answer) {
+          try { notice(answer); } catch (e) {}
+        }, function () {});
+      } catch (e) {}
+    }, 0);
+  }
+  update();
 
   // With only an approximate location a clock-in can look far from the work place. The phone
   // answers yes once per launch.

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { generateKeyPairSync, verify } from "node:crypto";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { main } from "../scripts/apple-metadata.mjs";
@@ -30,6 +30,7 @@ function fakeApple({ duo = true } = {}) {
     uploaded: new Map(),
   };
   const groups = [
+    ["PHONE_L", "IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY", "IPHONE_APP_STORE", ["s-iphone-large"]],
     ["PHONE_M", "IPHONE_DYNAMIC_ISLAND_MEDIUM_DISPLAY", "IPHONE_APP_STORE", ["s-iphone"]],
     ...(duo ? [["PHONE_DUO", "IPHONE_DUO", "IPHONE_APP_STORE", ["s-iphone-duo-closed", "s-iphone-duo-open"]]] : []),
     ["PAD_13", "IPAD_13_DISPLAY", "IPAD_APP_STORE", ["s-ipad"]],
@@ -184,7 +185,9 @@ test("plan reads only; apply fills everything; a second apply changes nothing", 
   const { s } = t;
   assert.equal(s.infoLocs[0].attributes.name, "Hookka Worker");
   assert.equal(s.versions[0].attributes.releaseType, "MANUAL");
-  assert.equal(s.versions[0].attributes.versionString, "1.1.0");
+  // The version record must match the build, so it is whatever the iPhone project says.
+  const project = readFileSync(new URL("../apps/hookka-worker/ios/App/App.xcodeproj/project.pbxproj", import.meta.url), "utf8");
+  assert.equal(s.versions[0].attributes.versionString, project.match(/MARKETING_VERSION = ([\d.]+);/)[1]);
   assert.equal(s.versionLocs[0].attributes.marketingUrl, undefined);
   assert.match(s.detail.attributes.notes, /sample QR: sample\.png/);
   assert.equal(s.rating.attributes.sharedLocation, true);
@@ -192,8 +195,8 @@ test("plan reads only; apply fills everything; a second apply changes nothing", 
   assert.deepEqual(s.territories.filter((x) => x.attributes.available).map((x) => x.relationships.territory.data.id), ["MYS"]);
   assert.equal(s.territories.length, 3);
   assert.equal(s.build.attributes.usesNonExemptEncryption, false);
-  assert.equal(s.images.length, 20);
-  assert.deepEqual(["PHONE_M", "PHONE_DUO", "PAD_13"].map((g) => s.placements.filter((p) => p.attributes.placementGroup === g).length), [5, 10, 5]);
+  assert.equal(s.images.length, 25);
+  assert.deepEqual(["PHONE_L", "PHONE_M", "PHONE_DUO", "PAD_13"].map((g) => s.placements.filter((p) => p.attributes.placementGroup === g).length), [5, 5, 10, 5]);
   assert.equal(s.categories.primaryCategory.id, "BUSINESS");
 
   // Nothing is submitted and no sign-in is sent.
@@ -209,7 +212,7 @@ test("plan reads only; apply fills everything; a second apply changes nothing", 
   writeFileSync(join(t.tmp, "hookka-worker", "iphone", "2.png"), fakePng(1206, 2622, 2, "new picture"));
   const third = await t.run("--apply");
   assert.equal(third.code, 0, third.out);
-  assert.equal(s.images.length, 21);
+  assert.equal(s.images.length, 26);
   const names = s.placements.filter((p) => p.attributes.placementGroup === "PHONE_M").map((p) => s.images.find((i) => i.id === p.relationships.image.data.id).attributes.referenceName.split("#")[0]);
   assert.deepEqual(names, [1, 2, 3, 4, 5].map((i) => `hookka-worker/iphone/${i}.png`));
   t.done();
@@ -220,7 +223,7 @@ test("a display Apple's catalogue does not list is said plainly, the rest still 
   const r = await t.run("--apply");
   assert.equal(r.code, 1);
   assert.match(r.out, /no screenshot place for iphone-duo-closed .*iphone-duo-open/);
-  assert.equal(t.s.placements.length, 10);
+  assert.equal(t.s.placements.length, 15);
   assert.ok(t.s.price && t.s.availability);
   t.done();
 });

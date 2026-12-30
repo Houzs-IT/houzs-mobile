@@ -1,0 +1,106 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "APPLE_TEAM_ID.com.houzscentury.connect"
+        ],
+        "components": [
+          {
+            "/": "/"
+          },
+          {
+            "/": "/login"
+          },
+          {
+            "/": "/login/*"
+          },
+          {
+            "/": "/ai-actions"
+          },
+          {
+            "/": "/ai-actions/*"
+          },
+          {
+            "/": "/automations"
+          },
+          {
+            "/": "/automations/*"
+          },
+          {
+            "/": "/broadcast"
+          },
+          {
+            "/": "/broadcast/*"
+          },
+          {
+            "/": "/campaigns"
+          },
+          {
+            "/": "/campaigns/*"
+          },
+          {
+            "/": "/contacts"
+          },
+          {
+            "/": "/contacts/*"
+          },
+          {
+            "/": "/dashboard"
+          },
+          {
+            "/": "/dashboard/*"
+          },
+          {
+            "/": "/drip-campaigns"
+          },
+          {
+            "/": "/drip-campaigns/*"
+          },
+          {
+            "/": "/inbox"
+          },
+          {
+            "/": "/inbox/*"
+          },
+          {
+            "/": "/internal"
+          },
+          {
+            "/": "/internal/*"
+          },
+          {
+            "/": "/it-support"
+          },
+          {
+            "/": "/it-support/*"
+          },
+          {
+            "/": "/logs"
+          },
+          {
+            "/": "/logs/*"
+          },
+          {
+            "/": "/no-access"
+          },
+          {
+            "/": "/no-access/*"
+          },
+          {
+            "/": "/payments"
+          },
+          {
+            "/": "/payments/*"
+          },
+          {
+            "/": "/settings"
+          },
+          {
+            "/": "/settings/*"
+          }
+        ]
+      }
+    ]
+  }
+}
