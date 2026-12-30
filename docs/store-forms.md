@@ -124,7 +124,7 @@ The company creates and removes every account. There is no public sign-up. Nothi
 It is a separate app and system from our other apps: Houzs Century's retail business system, with its own database and screens.
 This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company.
 
-Sign-in: email and password. One review account covers everything below; no second account or PIN is needed. (Drivers and helpers of the company normally sign in with a staff code and PIN.)
+Sign-in: email and password. One review account covers everything below; no second account or PIN is needed.
 
 The review account works on a separate full copy of the system: all data in it is invented, and nothing done there affects real records. Some finance lists start empty. There are two demo companies, Demo Furniture Sdn Bhd and Demo Outlet Sdn Bhd. Email, company chat, the account book and AI are not connected: a send is only recorded, and AI answers start "Demo answer".
 
@@ -142,7 +142,8 @@ Computer layout (wide iPad):
 - Demo order and document download: side menu > Sales Orders > DEMO-SO-001 > Print PDF > Download PDF.
 - Service case: side menu > Service Cases. Calendar: side menu > Projects > Calendar. Change company: the company name button in the top bar.
 - Report: side menu > Projects > Project List > Demo Living Expo, then Chat: the same two links. "Report this answer" is under the answers of the Assistant (the round robot button); only this layout has it.
-- Trip location sharing, selfie clock-in and the breakdown location are in the phone layout only: please try them on an iPhone, or on a smaller iPad held upright.
+- Delivery run and trip location: side menu > Transportation > Last Mile Delivery (Driver); as in the phone layout.
+- Selfie clock-in and the breakdown location are in the phone layout only: use an iPhone, or a smaller iPad held upright.
 
 Both layouts:
 - The PDF opens in the device's viewer, to share or print.
@@ -163,9 +164,9 @@ This app is intended for unlisted distribution: it is an employee app, and staff
 
 Sign-in: tab "Office" takes email and password (Sign-In Information). Tab "Worker" takes employee ID and 6-digit PIN: EMP-9001 (cleaner) and EMP-9002 (technician), one PIN, given in the attached file. No code is sent.
 
-The review accounts work on separate demo copies with invented data. The office account also opens Supply chain, Service cases, Projects and Mail Center, which run on a second demo copy with its own demo database. Meetings and claims are answered from demo data too. Nothing is sent to anyone: email is not delivered, and AI or scanning gives fixed sample results or says it is not set up. Not available: the AI Connector, Demo mode, data import, point of sale, and password, PIN or two-step changes; integrations and system health are view only, and supply chain users, roles and companies cannot be changed. There is no renovation worker account.
+The review accounts work on separate demo copies with invented data. The office account also opens Supply chain, Service cases, Projects and Mail Center, which run on a second demo copy with its own demo database; Supply chain, Service cases and Projects are under "Dream Crafter" at the top of the menu. Meetings and claims are answered from demo data too. Nothing is sent to anyone: email is not delivered, and AI or scanning gives fixed sample results or says it is not set up. Not available: the AI Connector, Demo mode, data import, point of sale, and password, PIN or two-step changes; integrations and system health are view only, and supply chain users, roles and companies cannot be changed. There is no renovation worker account.
 
-Reporting: Office > Menu > Projects > Finances > open "Demo home fair" > Chat: under the message from Demo Colleague are "Report message" and "Report this person".
+Reporting: Office > Menu (on iPad the side menu) > "Dream Crafter" at the top > Projects > Finances > open "Demo home fair" > scroll to Chat: under the message from Demo Colleague are "Report message" and "Report this person".
 
 - Selfie and location clock-in: Worker (cleaner) > Clock > Clock in with a selfie. The location is saved when the phone gives it.
 - Camera: Worker (cleaner) > Jobs > open a job under Today or Tomorrow > Start job > add an After photo.
