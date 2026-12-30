@@ -3,7 +3,7 @@
 // notice and says when the location is only approximate. Copied into each app by shared/sync.mjs.
 (function () {
   if (window.top !== window || window.__shell) return;
-  var APP = {"version":1,"host":"hrms.houzscentury.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/houzs-hr.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details; your personal, employment and payroll details; health information such as medical certificates; the camera and files, for your clock-in selfie, claim receipts and leave documents; and your location when you clock in or out. The app does not read your location when it is closed or in the background.","ai":"When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk anda; butiran peribadi, pekerjaan dan gaji anda; maklumat kesihatan seperti sijil cuti sakit; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan dan dokumen cuti; serta lokasi anda semasa daftar masuk atau keluar kerja. Aplikasi tidak membaca lokasi anda apabila ia ditutup atau berjalan di latar belakang.","ai":"Apabila kakitangan yang diberi kuasa bertanya kepada pembantu AI tentang rekod syarikat, rekod yang diperlukan untuk menjawab dihantar kepada perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料；个人、雇佣和薪资资料；病假单等健康信息；相机和文件（打卡自拍、报销收据和请假文件）；以及上下班打卡时的位置。应用关闭或在后台时不会读取您的位置。","ai":"当获授权的员工向 AI 助手询问公司记录时，回答所需的记录会发送给美国的 AI 服务 Anthropic。"}]}; // shared/sync.mjs puts this app's notice here.
+  var APP = {"version":1,"host":"hrms.houzscentury.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/houzs-hr.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details; your personal, employment and payroll details; health information such as medical certificates; the camera and files, for your clock-in selfie, claim receipts, leave documents and other attachments; the microphone, for the sound when you record a video; and your location when you clock in or out. The app does not read your location when it is closed or in the background.","ai":"When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk anda; butiran peribadi, pekerjaan dan gaji anda; maklumat kesihatan seperti sijil cuti sakit; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan, dokumen cuti dan lampiran lain; mikrofon, untuk bunyi apabila anda merakam video; serta lokasi anda semasa daftar masuk atau keluar kerja. Aplikasi tidak membaca lokasi anda apabila ia ditutup atau berjalan di latar belakang.","ai":"Apabila kakitangan yang diberi kuasa bertanya kepada pembantu AI tentang rekod syarikat, rekod yang diperlukan untuk menjawab dihantar kepada perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料；个人、雇佣和薪资资料；病假单等健康信息；相机和文件（打卡自拍、报销收据、请假文件和其他附件）；麦克风（录制视频时录音）；以及上下班打卡时的位置。应用关闭或在后台时不会读取您的位置。","ai":"当获授权的员工向 AI 助手询问公司记录时，回答所需的记录会发送给美国的 AI 服务 Anthropic。"}]}; // shared/sync.mjs puts this app's notice here.
   var UPDATE = {"app":"houzs-hr","package":"com.houzscentury.hr","host":"hrms.houzscentury.com"}; // ...and here which app this is, for the update notice.
 
   // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
@@ -28,7 +28,9 @@
     "application/pdf": "pdf", "text/csv": "csv", "text/html": "html", "text/plain": "txt", "application/json": "json", "application/zip": "zip",
     "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg", "application/vnd.ms-excel": "xls",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx", "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx", "application/vnd.ms-powerpoint": "ppt",
+    "image/gif": "gif", "image/heic": "heic", "image/heif": "heif", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/3gpp": "3gp"
   };
   function fileName(name, type) {
     name = String(name || "").replace(/[\\/:*?"<>|%#\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "").slice(-120) || "file";
@@ -68,16 +70,32 @@
       });
     }).catch(tell);
   }
-  function openUrl(url, name) {
+  // asWindow: the page asked for a window, so a web page that comes back is shown in one.
+  function openUrl(url, name, asWindow) {
     if (blobs[url]) return openFile(blobs[url], name);
     var here = new URL(url, location.href);
-    return fetch(here.href, { credentials: here.origin === location.origin ? "include" : "omit" }).then(function (r) {
+    return fetch(here.href, { credentials: "same-origin" }).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
-      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(r.headers.get("content-disposition") || "");
-      var fallback = here.protocol.indexOf("http") === 0 ? here.pathname.split("/").pop() : "";
+      var disposition = r.headers.get("content-disposition") || "";
+      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disposition);
+      // A file link may lead on to the storage address, whose last part is the real file name.
+      var end = new URL(r.url || here.href);
+      var fallback = end.protocol.indexOf("http") === 0 ? end.pathname.split("/").pop() : "";
       var found = name || (given && given[1]) || fallback;
       try { found = decodeURIComponent(found); } catch (e) {}
-      return r.blob().then(function (b) { return openFile(b, found); });
+      return r.blob().then(function (b) {
+        if (!asWindow || end.origin !== location.origin || !/^text\/html/i.test(b.type) || /^\s*attachment/i.test(disposition)) return openFile(b, found);
+        return b.text().then(function (html) {
+          var d = popup().document;
+          d.open();
+          d.write(html);
+          d.close();
+        });
+      });
+    }, function (e) {
+      // The storage refused to be read by the page: open the file in place, as 1.0 did.
+      if (!asWindow || here.protocol.indexOf("http") !== 0 || navigator.onLine === false) throw e;
+      location.assign(here.href);
     }).catch(tell);
   }
 
@@ -292,13 +310,22 @@
   });
 
   function isFile(url) { return /^(blob|data):/i.test(url); }
+  // An iPhone shows a PDF or picture in place of the app's screen, with no way back. On our sites
+  // those are under /api/ or end like a file name. Android downloads them and the page stays.
+  function takesScreen(url) {
+    var u = new URL(url, location.href);
+    var cap = window.Capacitor;
+    return !!cap && !!cap.getPlatform && cap.getPlatform() === "ios" && u.origin === location.origin &&
+      (/^\/api\//.test(u.pathname) || /\.(pdf|png|jpe?g|gif|webp|heic|svg|csv|txt|xlsx?|docx?|pptx?|zip|mp4|mov|m4a|mp3)$/i.test(u.pathname));
+  }
+  function handle() { return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} }; }
   var nativeOpen = window.open;
   window.open = function (url, target, features) {
     var to = url == null ? "" : String(url);
     if (!to || to === "about:blank") return popup();
-    if (isFile(to)) {
-      openUrl(to, "");
-      return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} };
+    if (isFile(to) || takesScreen(to)) {
+      openUrl(to, "", true);
+      return handle();
     }
     // Outside this app the person is not signed in, so our own pages stay inside it.
     if (new URL(to, location.href).origin === location.origin) { location.assign(to); return window; }
@@ -308,10 +335,11 @@
 
   function wanted(a) {
     if (!a || !a.href) return null;
-    if (a.hasAttribute("download") || isFile(a.href)) {
+    var saved = a.hasAttribute("download") || isFile(a.href);
+    if (saved || (a.target === "_blank" && takesScreen(a.href))) {
       var url = a.href, blob = blobs[url], name = a.getAttribute("download");
       // The site may free the blob right after the click, so it is taken now.
-      return function () { return blob ? openFile(blob, name) : openUrl(url, name); };
+      return function () { return blob ? openFile(blob, name) : openUrl(url, name, !saved); };
     }
     if (a.target === "_blank" && a.origin === location.origin) return function () { location.assign(a.href); };
     return null;

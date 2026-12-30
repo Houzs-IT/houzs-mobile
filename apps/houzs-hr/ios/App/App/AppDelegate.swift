@@ -144,6 +144,7 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+
     /// The installed version and the text of the version file, asked for until it has answered once.
     /// No text when the file is missing, too big or cannot be reached.
     @objc func update(_ call: CAPPluginCall) {
@@ -234,6 +235,8 @@ final class AppLock: NSObject {
     private let limit: TimeInterval = 5 * 60
     /// A window above everything, so that it also covers a picker, a share sheet or an alert.
     private var cover: UIWindow?
+    /// Hides the screen from the picture the recent-apps view takes. It asks for nothing.
+    private var shade: UIWindow?
     private var leftAt: TimeInterval?
     private var askWhenActive = false
     private var context: LAContext?
@@ -277,7 +280,22 @@ final class AppLock: NSObject {
     @objc private func left() {
         context?.invalidate()
         context = nil
-        if cover == nil { leftAt = now() }
+        if cover == nil {
+            leftAt = now()
+            hide()
+        }
+    }
+
+    private func hide() {
+        guard shade == nil, secured(), let scene = appWindow?.windowScene else { return }
+        let screen = UIViewController()
+        screen.view.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
+        let window = UIWindow(windowScene: scene)
+        window.windowLevel = .alert + 1
+        window.rootViewController = screen
+        // Not key: a field being typed in keeps its keyboard for the return.
+        window.isHidden = false
+        shade = window
     }
 
     @objc private func returning() {
@@ -287,6 +305,8 @@ final class AppLock: NSObject {
             lock()
         }
         leftAt = nil
+        shade?.isHidden = true
+        shade = nil
     }
 
     /// Asks once per return: closing the system prompt makes the app active again.

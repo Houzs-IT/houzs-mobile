@@ -15,14 +15,34 @@
 <body>
 <main>
   <h1>The Conts ERP</h1>
-  <p>Cannot reach the server. Check your Wi-Fi or mobile data, then try again.</p>
-  <p>连不上网络。请检查 Wi-Fi 或手机网络，再试一次。</p>
-  <a href="https://erp.theconts.com">Try again / 再试一次</a>
+  <div id="offline">
+    <p>Cannot reach the server. Check your Wi-Fi or mobile data, then try again.</p>
+    <p lang="ms">Tidak dapat menghubungi pelayan. Periksa Wi-Fi atau data mudah alih anda, kemudian cuba lagi.</p>
+    <p lang="zh-Hans">连不上网络。请检查 Wi-Fi 或手机网络，再试一次。</p>
+  </div>
+  <div id="refused" hidden>
+    <p>The server answered with an error. Please try again in a few minutes.</p>
+    <p lang="ms">Pelayan membalas dengan ralat. Sila cuba lagi selepas beberapa minit.</p>
+    <p lang="zh-Hans">服务器返回错误。请过几分钟再试。</p>
+  </div>
+  <a href="https://erp.theconts.com">Try again / Cuba lagi / 再试一次</a>
 </main>
 <script>
   // iOS also opens this page when a page load is merely cancelled, so go back as soon as the server answers.
+  // Android also opens it when the server answers with an error, and an error is an answer too: brought
+  // back within 30 seconds of going there by itself, this page stays, or the two would reload for ever.
+  var back = false;
+  try { back = Date.now() - Number(sessionStorage.getItem("shellReturned")) < 30000; } catch (e) {}
   function check() {
-    fetch("https://erp.theconts.com", { mode: "no-cors", cache: "no-store" }).then(function () { location.replace("https://erp.theconts.com"); }, function () { setTimeout(check, 5000); });
+    fetch("https://erp.theconts.com", { mode: "no-cors", cache: "no-store" }).then(function () {
+      if (back) {
+        document.getElementById("offline").hidden = true;
+        document.getElementById("refused").hidden = false;
+        return;
+      }
+      try { sessionStorage.setItem("shellReturned", String(Date.now())); } catch (e) {}
+      location.replace("https://erp.theconts.com");
+    }, function () { back = false; setTimeout(check, 5000); });
   }
   check();
 </script>

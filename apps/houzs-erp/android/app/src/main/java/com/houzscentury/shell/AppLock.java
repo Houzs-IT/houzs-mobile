@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -15,6 +17,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -90,10 +93,12 @@ public final class AppLock implements DefaultLifecycleObserver {
             if (result.getResultCode() == Activity.RESULT_OK) unlock();
         });
 
-        // Nobody has signed in yet on the very first launch after install.
+        // Nobody has signed in yet on the very first launch after install. An update is not one: the
+        // version before may have left someone signed in.
         SharedPreferences prefs = activity.getSharedPreferences("applock", Context.MODE_PRIVATE);
-        boolean first = !prefs.getBoolean("launched", false);
-        if (first) prefs.edit().putBoolean("launched", true).apply();
+        SharedPreferences shell = activity.getSharedPreferences("shell", Context.MODE_PRIVATE); // ShellPlugin's
+        boolean first = !prefs.getBoolean("launched", false) && shell.getInt("consent", 0) == 0 && !updated();
+        prefs.edit().putBoolean("launched", true).apply();
 
         // Android may close the app while the camera is in front. The saved state says when it left.
         Bundle saved = activity.getSavedStateRegistry().consumeRestoredStateForKey(STATE);
@@ -103,6 +108,8 @@ public final class AppLock implements DefaultLifecycleObserver {
         locked = !first && !recent;
         askOnResume = locked;
 
+        hideFromRecents();
+
         activity.getSavedStateRegistry().registerSavedStateProvider(STATE, () -> {
             Bundle state = new Bundle();
             if (!locked) state.putLong(LEFT_AT, leftAt > 0 ? leftAt : SystemClock.elapsedRealtime());
@@ -110,8 +117,18 @@ public final class AppLock implements DefaultLifecycleObserver {
         });
     }
 
+    private boolean updated() {
+        try {
+            PackageInfo info = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
+            return info.lastUpdateTime != info.firstInstallTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return true;
+        }
+    }
+
     @Override
     public void onStart(@NonNull LifecycleOwner owner) {
+        hideFromRecents();
         if (!locked && leftAt > 0 && SystemClock.elapsedRealtime() - leftAt >= LIMIT_MS) {
             locked = true;
         }
@@ -124,6 +141,19 @@ public final class AppLock implements DefaultLifecycleObserver {
         // Not while our own PIN screen is returning, or a cancel would ask again at once.
         if (!asking) askOnResume = true;
         show();
+    }
+
+    /**
+     * The recent-apps view shows no page of the app (a payslip, a customer) on a phone with a screen lock.
+     * Android 13 and later: screenshots still work. Android 12 and earlier have only FLAG_SECURE, which stops
+     * screenshots too. Switching it on when the app leaves the front was too late in many tries on emulators
+     * of Android 7, 10, 12 and 12L, so there it stays on (the owner's choice, 29 Dec 2026).
+     */
+    private void hideFromRecents() {
+        boolean hide = secured();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) activity.setRecentsScreenshotEnabled(!hide);
+        else if (hide) activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        else activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
 
     @Override

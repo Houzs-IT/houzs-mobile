@@ -3,7 +3,7 @@
 // notice and says when the location is only approximate. Copied into each app by shared/sync.mjs.
 (function () {
   if (window.top !== window || window.__shell) return;
-  var APP = {"version":1,"host":"erp.hookka.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/hookka-erp.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details and work records, including customer and supplier contacts; and the camera, to scan QR codes and take photos of quality issues, deliveries and supplier documents.","ai":"Some documents, messages and questions are processed by an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; serta kamera, untuk mengimbas kod QR dan mengambil gambar isu kualiti, penghantaran dan dokumen pembekal.","ai":"Sesetengah dokumen, mesej dan soalan diproses oleh perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；以及相机（扫描二维码，拍摄质量问题、送货和供应商文件）。","ai":"部分文件、信息和提问会由美国的 AI 服务 Anthropic 处理。"}]}; // shared/sync.mjs puts this app's notice here.
+  var APP = {"version":1,"host":"erp.hookka.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/hookka-erp.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details and work records, including customer and supplier contacts; email in the mail screen; payroll records, identity card or passport numbers and bank account details your role allows; and the camera, to scan QR codes and take photos of quality issues, deliveries and supplier documents, with the microphone for the sound when you record a video.","ai":"Some documents, messages and questions are processed by an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk dan rekod kerja anda, termasuk maklumat hubungan pelanggan dan pembekal; e-mel dalam skrin mel; rekod gaji, nombor kad pengenalan atau pasport dan butiran akaun bank yang dibenarkan oleh peranan anda; serta kamera, untuk mengimbas kod QR dan mengambil gambar isu kualiti, penghantaran dan dokumen pembekal, dengan mikrofon untuk bunyi apabila anda merakam video.","ai":"Sesetengah dokumen, mesej dan soalan diproses oleh perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料和工作记录（包括客户和供应商的联系方式）；邮件页面中的电子邮件；您的职务允许查看的薪资记录、身份证或护照号码和银行账户资料；以及相机（扫描二维码，拍摄质量问题、送货和供应商文件），录制视频时还会用麦克风录音。","ai":"部分文件、信息和提问会由美国的 AI 服务 Anthropic 处理。"}]}; // shared/sync.mjs puts this app's notice here.
   var UPDATE = {"app":"hookka-erp","package":"com.hookka.erp","host":"erp.hookka.com"}; // ...and here which app this is, for the update notice.
 
   // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
@@ -28,7 +28,9 @@
     "application/pdf": "pdf", "text/csv": "csv", "text/html": "html", "text/plain": "txt", "application/json": "json", "application/zip": "zip",
     "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg", "application/vnd.ms-excel": "xls",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx", "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx", "application/vnd.ms-powerpoint": "ppt",
+    "image/gif": "gif", "image/heic": "heic", "image/heif": "heif", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/3gpp": "3gp"
   };
   function fileName(name, type) {
     name = String(name || "").replace(/[\\/:*?"<>|%#\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "").slice(-120) || "file";
@@ -68,16 +70,32 @@
       });
     }).catch(tell);
   }
-  function openUrl(url, name) {
+  // asWindow: the page asked for a window, so a web page that comes back is shown in one.
+  function openUrl(url, name, asWindow) {
     if (blobs[url]) return openFile(blobs[url], name);
     var here = new URL(url, location.href);
-    return fetch(here.href, { credentials: here.origin === location.origin ? "include" : "omit" }).then(function (r) {
+    return fetch(here.href, { credentials: "same-origin" }).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
-      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(r.headers.get("content-disposition") || "");
-      var fallback = here.protocol.indexOf("http") === 0 ? here.pathname.split("/").pop() : "";
+      var disposition = r.headers.get("content-disposition") || "";
+      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disposition);
+      // A file link may lead on to the storage address, whose last part is the real file name.
+      var end = new URL(r.url || here.href);
+      var fallback = end.protocol.indexOf("http") === 0 ? end.pathname.split("/").pop() : "";
       var found = name || (given && given[1]) || fallback;
       try { found = decodeURIComponent(found); } catch (e) {}
-      return r.blob().then(function (b) { return openFile(b, found); });
+      return r.blob().then(function (b) {
+        if (!asWindow || end.origin !== location.origin || !/^text\/html/i.test(b.type) || /^\s*attachment/i.test(disposition)) return openFile(b, found);
+        return b.text().then(function (html) {
+          var d = popup().document;
+          d.open();
+          d.write(html);
+          d.close();
+        });
+      });
+    }, function (e) {
+      // The storage refused to be read by the page: open the file in place, as 1.0 did.
+      if (!asWindow || here.protocol.indexOf("http") !== 0 || navigator.onLine === false) throw e;
+      location.assign(here.href);
     }).catch(tell);
   }
 
@@ -292,13 +310,22 @@
   });
 
   function isFile(url) { return /^(blob|data):/i.test(url); }
+  // An iPhone shows a PDF or picture in place of the app's screen, with no way back. On our sites
+  // those are under /api/ or end like a file name. Android downloads them and the page stays.
+  function takesScreen(url) {
+    var u = new URL(url, location.href);
+    var cap = window.Capacitor;
+    return !!cap && !!cap.getPlatform && cap.getPlatform() === "ios" && u.origin === location.origin &&
+      (/^\/api\//.test(u.pathname) || /\.(pdf|png|jpe?g|gif|webp|heic|svg|csv|txt|xlsx?|docx?|pptx?|zip|mp4|mov|m4a|mp3)$/i.test(u.pathname));
+  }
+  function handle() { return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} }; }
   var nativeOpen = window.open;
   window.open = function (url, target, features) {
     var to = url == null ? "" : String(url);
     if (!to || to === "about:blank") return popup();
-    if (isFile(to)) {
-      openUrl(to, "");
-      return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} };
+    if (isFile(to) || takesScreen(to)) {
+      openUrl(to, "", true);
+      return handle();
     }
     // Outside this app the person is not signed in, so our own pages stay inside it.
     if (new URL(to, location.href).origin === location.origin) { location.assign(to); return window; }
@@ -308,10 +335,11 @@
 
   function wanted(a) {
     if (!a || !a.href) return null;
-    if (a.hasAttribute("download") || isFile(a.href)) {
+    var saved = a.hasAttribute("download") || isFile(a.href);
+    if (saved || (a.target === "_blank" && takesScreen(a.href))) {
       var url = a.href, blob = blobs[url], name = a.getAttribute("download");
       // The site may free the blob right after the click, so it is taken now.
-      return function () { return blob ? openFile(blob, name) : openUrl(url, name); };
+      return function () { return blob ? openFile(blob, name) : openUrl(url, name, !saved); };
     }
     if (a.target === "_blank" && a.origin === location.origin) return function () { location.assign(a.href); };
     return null;

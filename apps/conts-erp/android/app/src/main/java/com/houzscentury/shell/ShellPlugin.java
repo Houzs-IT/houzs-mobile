@@ -2,9 +2,12 @@ package com.houzscentury.shell;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.print.PrintManager;
@@ -32,6 +35,8 @@ import java.net.URL;
 import java.util.Collections;
 import org.json.JSONArray;
 import org.json.JSONException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.json.JSONObject;
 
 /**
@@ -45,6 +50,9 @@ public class ShellPlugin extends Plugin {
     private static boolean cleared;
     private static String versions;
     private static boolean toldApproximate;
+    private static boolean toldOld;
+    /** The oldest Chrome version the six sites are built for. */
+    private static final int SITES_NEED = 111;
     private WebView paper;
 
     @Override
@@ -65,6 +73,13 @@ public class ShellPlugin extends Plugin {
             } catch (IOException | IllegalArgumentException e) {
                 Logger.error("shell.js was not added", e);
             }
+            int version = chromeVersion(web.getSettings().getUserAgentString());
+            if (version > 0 && version < SITES_NEED && !toldOld) {
+                toldOld = true;
+                web.post(this::suggestNewerWebView);
+            }
+        } else {
+            web.post(this::requireNewerWebView);
         }
         web.setDownloadListener((url, agent, disposition, type, length) -> {
             boolean named = disposition != null && disposition.contains("filename");
@@ -144,6 +159,79 @@ public class ShellPlugin extends Plugin {
             if (out.size() > most) throw new IOException("too long");
         }
         return out.toString("UTF-8");
+    }
+
+    /** From the user agent, because some makers number their own web view differently. 0 when it does not say. */
+    static int chromeVersion(String agent) {
+        Matcher found = Pattern.compile("Chrome/(\\d{1,6})\\.").matcher(agent == null ? "" : agent);
+        return found.find() ? Integer.parseInt(found.group(1)) : 0;
+    }
+
+    /** The app works, but a site may leave out or break a screen. */
+    private void suggestNewerWebView() {
+        Activity activity = getActivity();
+        if (activity.isFinishing()) return;
+        new AlertDialog.Builder(activity)
+            .setTitle("Please update / Sila kemas kini / 请更新")
+            .setMessage(
+                "This phone's \"Android System WebView\" is old, so some screens may not open. " + HOW_EN +
+                "\n\n\"Android System WebView\" telefon ini sudah lama, jadi sesetengah skrin mungkin tidak dapat dibuka. " + HOW_MS +
+                "\n\n本手机的“Android System WebView”版本较旧，有些页面可能打不开。" + HOW_ZH
+            )
+            .setPositiveButton("Play Store", (dialog, which) -> openWebViewInStore(activity))
+            .setNegativeButton("OK", null)
+            .show();
+    }
+
+    /**
+     * Before Chrome 101 shell.js cannot run: no first-launch notice, no saving of files, no printing. The
+     * notice may not be skipped, so the app stays closed and offers the phone's own browser instead.
+     */
+    private void requireNewerWebView() {
+        Activity activity = getActivity();
+        if (activity.isFinishing()) return;
+        String server = getBridge().getServerUrl();
+        AlertDialog.Builder box = new AlertDialog.Builder(activity)
+            .setTitle("Please update / Sila kemas kini / 请更新")
+            .setMessage(
+                "This phone's \"Android System WebView\" is too old for this app. " + HOW_EN +
+                "\n\n\"Android System WebView\" telefon ini terlalu lama untuk aplikasi ini. " + HOW_MS +
+                "\n\n本手机的“Android System WebView”版本太旧，无法使用本应用。" + HOW_ZH
+            )
+            .setCancelable(false)
+            .setPositiveButton("Play Store", null);
+        if (server != null) box.setNegativeButton("Browser", null);
+        AlertDialog dialog = box.show();
+        // Set here, because a button given to the builder closes the message.
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> openWebViewInStore(activity));
+        if (server == null) return;
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v -> {
+            try {
+                activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(server)));
+            } catch (ActivityNotFoundException e) {
+                Logger.error("no browser", e);
+            }
+        });
+    }
+
+    private static final String HOW_EN =
+        "Update it in the Play Store (on some phones it is \"Google Chrome\"), then open the app again.";
+    private static final String HOW_MS =
+        "Kemas kini di Play Store (pada sesetengah telefon ialah \"Google Chrome\"), kemudian buka aplikasi semula.";
+    private static final String HOW_ZH = "请在 Play 商店更新（部分手机上是“Google Chrome”），然后重新打开应用。";
+
+    private void openWebViewInStore(Activity activity) {
+        PackageInfo current = WebViewCompat.getCurrentWebViewPackage(activity);
+        String id = current != null ? current.packageName : "com.google.android.webview";
+        try {
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + id)));
+        } catch (ActivityNotFoundException noStore) {
+            try {
+                activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + id)));
+            } catch (ActivityNotFoundException e) {
+                Logger.error("no store or browser to update the web view", e);
+            }
+        }
     }
 
     /** Back goes back a page. On the first page the app goes to the background and stays open. */

@@ -107,13 +107,11 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "printPage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "consent", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "approximateLocation", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise)
     ]
     private var paper: WKWebView?
     private var title = "Document"
     private static var cleared = false
-    private static var toldApproximate = false
     private static let versions = URL(string: "https://houzs-it.github.io/houzs-mobile/app-version.json")!
     private static var file: String?
 
@@ -132,17 +130,6 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve(["version": UserDefaults.standard.integer(forKey: "shellConsent")])
     }
 
-    /// True once per launch when the person turned precise location off.
-    @objc func approximateLocation(_ call: CAPPluginCall) {
-        DispatchQueue.main.async {
-            let manager = CLLocationManager()
-            let status = manager.authorizationStatus
-            let allowed = status == .authorizedWhenInUse || status == .authorizedAlways
-            let tell = allowed && manager.accuracyAuthorization == .reducedAccuracy && !ShellPlugin.toldApproximate
-            if tell { ShellPlugin.toldApproximate = true }
-            call.resolve(["tell": tell])
-        }
-    }
 
     /// The installed version and the text of the version file, asked for until it has answered once.
     /// No text when the file is missing, too big or cannot be reached.
@@ -224,7 +211,6 @@ class ShellPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 }
 
-import CoreLocation
 import LocalAuthentication
 
 /// The phone's own unlock (Face ID, Touch ID or the passcode) when the app is opened, or comes back
@@ -234,6 +220,8 @@ final class AppLock: NSObject {
     private let limit: TimeInterval = 5 * 60
     /// A window above everything, so that it also covers a picker, a share sheet or an alert.
     private var cover: UIWindow?
+    /// Hides the screen from the picture the recent-apps view takes. It asks for nothing.
+    private var shade: UIWindow?
     private var leftAt: TimeInterval?
     private var askWhenActive = false
     private var context: LAContext?
@@ -277,7 +265,22 @@ final class AppLock: NSObject {
     @objc private func left() {
         context?.invalidate()
         context = nil
-        if cover == nil { leftAt = now() }
+        if cover == nil {
+            leftAt = now()
+            hide()
+        }
+    }
+
+    private func hide() {
+        guard shade == nil, secured(), let scene = appWindow?.windowScene else { return }
+        let screen = UIViewController()
+        screen.view.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
+        let window = UIWindow(windowScene: scene)
+        window.windowLevel = .alert + 1
+        window.rootViewController = screen
+        // Not key: a field being typed in keeps its keyboard for the return.
+        window.isHidden = false
+        shade = window
     }
 
     @objc private func returning() {
@@ -287,6 +290,8 @@ final class AppLock: NSObject {
             lock()
         }
         leftAt = nil
+        shade?.isHidden = true
+        shade = nil
     }
 
     /// Asks once per return: closing the system prompt makes the app active again.

@@ -1,59 +1,454 @@
 # Answers for the store forms
 
-Same facts as the privacy pages, which `node docs/privacy.mjs` writes to `docs/privacy/`. If an app changes what it collects, change both.
+Checked on 29 December 2026 against the 1.1.0 app code (branch `feat/shell-1.1`: privacy manifests, Android manifests, Info.plist) and the web systems the apps open. If an app changes what it collects, change the privacy page (`node docs/privacy.mjs` writes `docs/privacy/`) and these answers together.
 
 Rule for the web systems behind the apps: a new device permission (camera, location, microphone, notifications), a new kind of personal data or a new company that receives data needs, in this order, the privacy page, these answers, a new app version if the permission is not in the app yet, and only then the web release.
 
-## Google Play: Data safety
+## Fix or decide before submitting
 
-All six: data is collected; encrypted in transit; not sold; not used for advertising or tracking. Deletion request: the privacy page of the app, section `#delete`. Hosting, database, email, error monitoring and AI providers work for us on our instructions (service providers), which Google does not count as sharing.
-
-| App | Personal info | Photos and files | Precise location | Audio | Messages | Financial info | Health info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Hookka Worker | name, employee number | clock-in selfie, required | clock-in, required | no | no | payslips | no |
-| Hookka ERP | name, email; customer and supplier contacts | work photos and documents, optional | no | no | no | business records | no |
-| Houzs ERP | name, email; customer and supplier contacts | selfie; work photos and documents | clock-in, delivery stops, and about every 25 seconds during an assigned trip while the app is open | no | no | business records, payment slips | no |
-| The Conts ERP | name, email; guest and owner contacts | work photos and documents, optional | job and delivery stops, and during an assigned trip while the app is open | no | no | business records | no |
-| Houzs HR | name, email, phone, address, date of birth, IC or passport number, marital status, family, emergency contact; race and religion where recorded | selfie, receipts, leave documents | clock-in, required | no | no | bank account, payslips, claims | medical certificates and medical claims |
-| Connects | name, email; customer contacts | attachments, optional | no | voice messages, optional | customer conversations, carried by WhatsApp (Meta) | payment slips | no |
-
-All six also collect app info and performance: crash logs, diagnostics and sign-in logs.
-
-Purpose for every row: app functionality and account management; for the logs also security.
-
-Account creation: accounts are created by the company. Someone invited finishes the account by choosing a password, so answer the data deletion questions and give the `#delete` link.
-
-Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: no to all content questions, and for Connects yes to "users can communicate"; not a news, government or lending app; health features: none (Houzs HR only stores leave documents).
-
-## Apple: App Privacy
-
-Same table. Every item is "linked to the user", none is "used for tracking". Purpose: App Functionality. Diagnostics: crash data and performance data. Sensitive info: Houzs HR only (race, religion). Export compliance: only standard HTTPS encryption, already declared in each Info.plist.
-
-## Notes for the reviewer (both stores)
-
-Paste the common part, then the part for the app. Put the demo sign-in in the console's own fields, never in this public file.
-
-Common:
-
-> This app is for employees of the Houzs Century group. There is no public sign-up: the company creates each account. The demo account given here holds invented data only and stays active for future reviews. Several wrong tries in a row lock the sign-in for about 15 minutes. No emailed code is needed.
-> The camera and location prompts appear the first time a function needs them. Location is read only while the app is open. If you unlock the app with a fingerprint or face, the phone does the check and the app receives only yes or no.
-> Some functions use an AI service (Anthropic) as described in the privacy policy.
-
-Apple only, if the owner chooses an unlisted app:
-
-> We ask for unlisted distribution: the app is only for our own staff and we will share the link with them.
-
-Per app:
-
-- Hookka Worker: sign in with the employee number and 6-digit PIN. Tap Clock in: the camera and location prompts appear. Being away from the factory does not stop the clock-in. To try the scanner, use the sample job card QR picture attached.
-- Hookka ERP: sign in with email and password. Orders and production are on the home screen; the scan button opens the camera.
-- Houzs ERP: office staff sign in with email and password; drivers tap "Driver or helper" and use a staff code and PIN. Both demo accounts are given. While a delivery trip is in progress and the app is open, the driver's position is sent to the dispatch team.
-- The Conts ERP: sign in with email and password. Open a cleaning or maintenance job to add a photo.
-- Houzs HR: sign in with email and password. Tap Clock in: the selfie and location prompts appear. The demo company has no office location, so clocking in works from anywhere.
-- Connects: sign in with email and password. The demo inbox holds invented conversations and sending is switched off for it, so no real customer receives a message. The microphone is used only for voice messages.
+1. Video recording: Houzs ERP, Hookka ERP, The Conts ERP and Houzs HR let staff record a video from a file button. Their Info.plist now has a microphone purpose string and the tables declare audio. Record a video in each of the four on a real iPhone before submitting; this has not been tried on a device.
+2. Hookka and The Conts apps: sign and date the authorisation letters and attach them (see Refusals, 5.2.1).
+3. Answer the trader question (see Console questions for all six).
 
 ## Before submitting
 
-- Demo accounts: one per app and per store, no forced password change, no two-step sign-in. Houzs HR: a demo company with no office location. Houzs ERP: a demo driver with one trip. Connects: a demo company that cannot send.
-- Sample job card QR picture for Hookka Worker.
-- Play Console, when creating each app: choose to use our existing signing key. Otherwise staff who installed the direct download must uninstall it before they can install from Play.
+- A review account per app, with invented data only, that stays active for later reviews: no forced password change, no two-step sign-in. Its name and password go only into App Store Connect and Play Console, never into this file or the repository.
+- Houzs ERP: one email account. It opens the review copy (ERP repository, `docs/modules/store-review-copy.md`); its password is the copy's, not the locked production account's. Build the copy again shortly before you submit: the delivery stops, approvals and payslips are dated from the day of the build.
+- The Conts: an office account and a worker account (employee ID and PIN). The worker's payslip is for the month before the review copy is built, so build the copy in the month you submit.
+- Both Hookka apps: the review copy is not switched on yet. Switch it on first (ERP repository, `docs/STORE-REVIEW-COPY.md`); until then there are no review accounts.
+- Hookka Worker: the demo worker and a sample job card QR picture (a waiting Upholstery job card, printed from the review copy). The demo worker has one finalised payslip, dated the month the review copy is built, and only the month marked "now" offers to save it. Build the review copy again in the month you submit, and again if a review runs into the next month.
+- Hookka ERP: a rack QR picture (made on the Warehouse screen). The demo order DO-DEMO-05 offers "Capture POD" only until a proof is saved; build the copy again before a new submission.
+- Houzs HR: a demo company with no office location, so clocking in works from anywhere (`scripts/seed-demo-company.mjs` in the HR repository). Run it again when the year or month changes: it adds that year's annual leave and the two payslips before the run.
+- Connects: a demo company with invented conversations and no WhatsApp number connected, so that nothing is sent (Actions > "Store review account"; the sign-in is the Houzs ERP account of the same address, so set up both). The demo conversations hold text only. Check that the sign-in robot check passes inside the app on a phone outside Malaysia.
+- Try every line of each review note on a real iPhone, an iPad and an Android phone with the review account. None of the notes has been tried on a device yet.
+- iOS release (UNTESTED, no Apple account yet): the workflow signs without a registered device. If Apple refuses that, register one iPhone on the team first (Certificates, Identifiers & Profiles > Devices).
+- Play Console: Google keeps the app signing key (the default); our own key only signs the upload. A phone that has the direct download must uninstall it before installing from Play.
+
+## Console questions for all six
+
+Pages read on 27 December 2026.
+
+### Trader status (owner to answer)
+
+| | Google Play | Apple |
+| --- | --- | --- |
+| Who is asked | Every developer account, wherever its apps are distributed | Every developer, asked at the next new app submission |
+| By when | 1 February 2027; a new account when it is made | At the first submission |
+| What a trader is | A person or organisation acting for purposes tied to its trade, business, craft or profession | A trader under European Union law |
+| Non-trader | Allowed if the apps are not distributed in the EEA or UK (ours: Malaysia only) | No contact details to give; Apple says a developer who does not distribute in the EU is not acting as a trader on the App Store, but still declares |
+| Shown publicly for a trader | Contact details and D-U-N-S number, from 1 March 2027 | Address, telephone and email on the product page in EU countries |
+| If wrong or late | A missed date can block updates and remove apps; a false non-trader answer can end the account | Not stated on the page read |
+
+Sources: [Google](https://support.google.com/googleplay/android-developer/answer/17594752), [Apple](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/). Ask the company secretary or a lawyer if unsure.
+
+Owner's answer, Google: ______________  Apple: ______________
+
+### Mac and Vision Pro (Apple)
+
+Opt out of both for all six: in each app's Pricing and Availability, clear "Make this app available" under [Apple silicon Mac](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-of-iphone-and-ipad-apps-on-macs-with-apple-silicon/) and under [Apple Vision Pro](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-of-iphone-and-ipad-apps-on-apple-vision-pro/). Neither has been tried.
+
+### Advertising ID (Google)
+
+"Does your app use an advertising ID?" No, for all six. The apps have no ads, and the Android build check in CI fails if a build asks for the `AD_ID` permission.
+
+### Precise location declaration (Google)
+
+[Google's page](https://support.google.com/googleplay/android-developer/answer/17033915): every app that asks for `ACCESS_FINE_LOCATION` completes a declaration in Play Console, which opens in December 2026; compliance is mandatory from 27 January 2027. Hookka ERP and Connects ask for no location. For all four below, add if asked about the location button: it is required for apps that target Android 17 (API 37); this app targets Android 16 (API 36). Raising the target means deciding about the button first.
+
+| App | Why approximate location is not enough |
+| --- | --- |
+| Hookka Worker | Factory workers clock in and out in the app, and the company checks whether that was at the factory, within 200 metres. Approximate location covers about 3 square kilometres, so it cannot tell. Location is never read in the background. |
+| Houzs ERP | Staff clock in and out and are compared with their work site (200 metres by default), drivers record arrival at a delivery stop and report where a lorry broke down, and during a delivery trip the dispatch team follows the lorry while the app is open. Each needs the street, not the district. Location is never read in the background. |
+| The Conts ERP | Cleaners, technicians and renovation workers clock in at rental buildings, and the record is compared with the building, within 200 metres by default. Approximate location cannot tell one building from another. Location is never read in the background. |
+| Houzs HR | Employees clock in and out, and the company accepts it only within a set distance of an office, often a few hundred metres. Approximate location cannot show that. Location is never read in the background. |
+
+## Notes for the reviewer (Apple)
+
+Paste the block for the app into App Review Information > Notes (4000 bytes at most). Put the sign-in into the Sign-In Information fields, and any second account into the attachment or the private note field of the console.
+
+Review account (console only): user name ______________  password ______________
+Second account, where the block asks for one (console only): user name ______________  password / PIN ______________
+
+### Hookka Worker
+
+```text
+Used by factory workers of Hookka Industries Sdn Bhd and Hookka Manufacturing Sdn Bhd. Published by their related company, Houzs Century Sdn. Bhd., with their permission (letter attached).
+The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
+Hookka Worker and Hookka ERP are two apps for two different groups at the same company, and they use the same company system. Hookka Worker is the shop-floor app: factory workers sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+
+The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are switched off in that copy, so that nothing real is read or sent.
+
+Sign-in: enter the employee number and 6-digit PIN. A forgotten PIN is reset from "Forgot PIN?" with the employee number and the last 4 digits of the registered phone; review does not need this.
+
+- Selfie and location clock-in: Home > Clock in. The front camera opens for a selfie, then location is read. Both are needed. Being away from the factory does not stop the clock-in; it is marked for the office.
+- QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________ (scan with this button in the app; the phone's own camera opens a web browser instead).
+- Document: Pay > "Save payslip as PDF" opens this month's payslip (the month marked "now") inside the app.
+- Print: on that payslip tap "Print, save" at the top to open the phone's print sheet.
+- Report a message or person: on Home, open the notice "Welcome to the demo factory"; "Report message" and "Report this person" are under it.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+- First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
+
+The location prompt appears when the home screen first opens, and the camera prompt when Clock in is tapped (or Scan job card, if used first). The app has no ads and no tracking. Company announcements may be translated by an AI service, Anthropic in the United States. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to that service.
+```
+
+### Hookka ERP
+
+```text
+Used by office and supervisory staff of Hookka Industries Sdn Bhd and Hookka Manufacturing Sdn Bhd. Published by their related company, Houzs Century Sdn. Bhd., with their permission (letter attached).
+The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
+It is a separate app from Hookka Worker: this is the office system (orders, production, warehouse, delivery), with a different sign-in (work email), different users and different screens.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+
+The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are switched off in that copy, so that nothing real is read or sent.
+
+Sign-in: work email and password.
+
+- QR scan: menu button (top left) > Warehouse, then the scan icon beside "Find rack", and point the camera at the attached sample QR: ______________
+- Camera: Delivery > open DO-DEMO-05 > Proof of delivery > Capture POD > Add photos.
+- Document download: Sales > open an order > the three-dot button > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
+- Report: Announcements > "Welcome to the demo factory" has "Report message" and "Report this person". AI answers have "Report this answer"; AI is switched off in this copy.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+- First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
+
+The camera and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+```
+
+### Houzs ERP
+
+```text
+Used by staff and authorised delivery partners of Houzs Century Sdn. Bhd. and its related companies: office staff, drivers and helpers.
+The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
+It is a separate app and system from our other apps: the retail business system of Houzs Century, with its own database and its own screens.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+
+Sign-in: email and password. One review account covers everything below; no second account or PIN is needed. (Drivers and helpers of the company normally sign in with a staff code and PIN.)
+
+The review account works on a separate full copy of the system: every company, person, order and amount in it is invented, and nothing done there affects real records. Every module opens from the round Menu button. Some finance lists start empty. There are two demo companies: Profile > Company switches between them. Email, company chat, the account book and AI are not connected in the copy: a send is only recorded there, and AI gives a fixed answer that starts "Demo answer".
+Reporting: "Report message" and "Report this person" are on project chat (Menu > Projects, open a project, Chat). "Report this answer" is under AI answers.
+
+- Delivery run and trip location: round Menu button > Last Mile Delivery (Driver). The demo stops are under Today. A trip is in progress, so the screen asks for location, then shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
+- Vehicle breakdown: a driver's breakdown report also records the location, when the driver files one.
+- Selfie and location clock-in: round Menu button > Punch In / Out > Clock in (take a selfie). The location is saved with the record when the phone gives it.
+- Demo order: Orders > DEMO-SO-001.
+- Document download: on that order tap PDF > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
+- Service case: the Service tab. Calendar: the Calendar tab.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+- First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
+
+The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+```
+
+### The Conts ERP
+
+```text
+Used by staff of The Conts Sdn Bhd, which manages short-stay rental units: office staff and field staff (cleaners, technicians and renovation workers). Published by its related company, Houzs Century Sdn. Bhd., with its permission (letter attached).
+The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
+It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and its own users. The app also has supply and renovation screens (sales orders, purchasing, stock, transport and renovation projects) that carry the name and logo Dream Crafter; only staff given access see them.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+
+Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID and 6-digit PIN (second account).
+The review accounts work on a separate copy with invented data. Closed to them: the supply chain screens (Dream Crafter), service cases, projects and renovation, the ledger, mail, meetings, claims, integrations, system health, import, and password changes. Those run on another system, hold the company's books or send things outside. There is no renovation worker account, and screens that read the books show nothing.
+Reporting: staff have "Report message" and "Report this person" on project chat. Project chat is part of the closed screens, so the review accounts do not show them.
+
+- Selfie and location clock-in: sign in as Worker > Clock > Clock in with a selfie. The location is saved when the phone gives it.
+- Camera: sign in as Worker (a cleaner) > Jobs > open a job under Today or Tomorrow > Start job > add an After photo.
+- Document download: Worker > Pay > choose last month in the month list (the demo worker's payslip is under last month) > Save payslip as PDF.
+- Print: sign in as Office > Menu > Owners > open an owner > "Statement PDF" (or "Generate statement") > "Download PDF" opens the phone's print sheet.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+- First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
+
+The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+```
+
+### Houzs HR
+
+```text
+Used by employees and HR staff of the Houzs group companies.
+The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
+It is a separate app and system from our other apps: the HR system, holding personnel and payroll records apart from the business systems.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+
+Sign-in: email and password.
+
+The review account is an ordinary employee with four functions: clock in, leave, claims and payslips. Overtime and attendance history appear for employees the company switches them on for, and approvals only for people who approve for others, so the review account does not show them.
+
+- Selfie and location clock-in: Home > Clock in > "Take selfie and clock in". The demo company has no office location, so it works from anywhere.
+- Camera: Claims > new claim > take a photo of a receipt.
+- Document download: Payslips > choose a month > Download PDF. It opens in the phone's viewer, where it can be shared or printed.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+- First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
+
+The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to an AI service, Anthropic in the United States.
+```
+
+### Connects
+
+```text
+Used by customer service staff of Houzs Century Sdn. Bhd. and its related companies. Customers do not use this app.
+The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
+It is a separate app from our other apps: the customer service messaging platform, with its own screens. Staff sign in with their company's ERP account (for Houzs staff the same email and password as Houzs ERP), but the screens and the work are different. If a sign-in has no access, a "Request access" button appears; it only sends a request for the company to approve and does not create an account.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+
+Sign-in: staff email and password. No code is asked for the review account. The sign-in page runs a security check by itself; wait for it, then press Sign In.
+
+The review account works in a demo company. It opens the same screens as an administrator, filled with invented people, chats, payment slips and files. A button that would send, cost or change something outside the demo company answers "Demo company: nothing was sent." Three things cannot be completed with it: connecting an outside AI app, entering another company, and opening the company's WhatsApp Manager.
+Reporting: tap Internal, open Demo Colleague One, then the three dots at the top, to report or block the person; the three dots beside a message report that message. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot.
+
+- Voice message: open a demo conversation and record with the microphone button. The demo company has no WhatsApp number connected, so no real person receives anything.
+- Camera and files: in a conversation use the attach button to take a photo or choose a file.
+- Document download: first send a photo or file with the attach button (the demo conversations hold text only), then open it in the conversation > Download.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+- First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
+
+The camera and microphone prompts appear the first time a function needs them. The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+```
+
+## App access (Google)
+
+Play Console > App content > App access > "All or some functionality is restricted". Add one set of instructions per account, with the user name and password in their own fields. The text for the instructions box:
+
+| App | Instructions |
+| --- | --- |
+| Hookka Worker | Staff only app. Sign in with the employee number and 6-digit PIN; no code is sent. The account opens a full demo copy: all people, jobs and pay are invented, and nothing you do affects real records. Home > Clock in takes a selfie and your location and works from any place. Home > Scan job card: use the sample QR picture supplied, or type a job number from SO-DEMO-J01-01 to SO-DEMO-J20-01. Pay: payslip PDF. Report links: under the demo notice on Home. |
+| Hookka ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all customers, orders, staff and amounts are invented, and nothing you do affects real records. All modules are open from Menu. Mail, meetings, scanning of documents and AI give demo answers; nothing is sent outside. Menu > Warehouse > scan icon uses the camera (sample QR picture supplied). Report links: under the demo notice in Announcements. |
+| Houzs ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all companies, people, orders and amounts are invented, and nothing you do affects real records. All modules are open under the round Menu button; some finance lists start empty. Tabs: Orders, Service, Calendar, Profile. Second demo company: Profile > Company. Location is used only in the driver's delivery run, Fleet Mileage and Punch In / Out. |
+| The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts; report links (project chat) are there. |
+| Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
+| Connects | This app is for company staff only. Sign in with the email and password we gave you; no code is needed. Wait until the security check has finished, then tap Sign In. You are in a demo company: its people, chats and files are invented. Nothing you do is sent to real people. To report or block a colleague, tap Internal, open Demo Colleague One, then the three dots at the top. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot. |
+
+## Apple: age rating questionnaire
+
+[Apple's list of questions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions). Expected result: 4+. Do not choose "Made for Kids".
+
+| Question | Answer |
+| --- | --- |
+| Parental controls; age assurance | No |
+| Unrestricted web access (each app stays on its own company site; other links open in the phone's browser) | No |
+| User-generated content (broadly distributed) | No: internal business records only |
+| Social media | No |
+| Messaging and chat | Yes for Connects, Houzs ERP, Hookka ERP, The Conts ERP (mail or messages); No for Hookka Worker and Houzs HR |
+| Shared location | Yes for Hookka Worker, Houzs ERP, The Conts ERP, Houzs HR (the company sees clock-in or trip location); No for Hookka ERP and Connects |
+| Advertising | No |
+| Profanity or crude humour; horror or fear; alcohol, tobacco or drugs; dating | None |
+| Medical or treatment information; health or wellness topics | None (Hookka Worker, Houzs HR, Houzs ERP and The Conts ERP only store leave and claim details) |
+| Mature or suggestive themes; sexual content or nudity | None |
+| Violence of any kind; guns or other weapons | None |
+| Gambling; simulated gambling; contests; loot boxes | None / No |
+
+Content rights (app information): the app does not contain third-party content.
+
+## Apple: export compliance
+
+All six: the app uses only the encryption built into iOS and Android (HTTPS and the phone's own unlock). Each Info.plist already says `ITSAppUsesNonExemptEncryption` = false, so no document is uploaded and the question is not asked per build. If Apple asks anyway: "Uses only standard encryption provided by the operating system (HTTPS)". [Apple's page](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption).
+
+## Apple: App Privacy
+
+For all six: data is collected; every item is linked to the user; none is used for tracking; the purpose is App Functionality, and for Product Interaction also Analytics. This is what each `PrivacyInfo.xcprivacy` declares; tick exactly these.
+
+Why "Contacts" is not ticked anywhere: [Apple](https://developer.apple.com/app-store/app-privacy-details/) and [Google](https://support.google.com/googleplay/android-developer/answer/10787469) both mean the user's own contacts (phone, address book, social graph), which no app reads; the customer, guest, supplier and emergency contact records are declared as Name, Email Address, Phone Number and Physical Address.
+
+| Data type | Hookka Worker | Hookka ERP | Houzs ERP | The Conts ERP | Houzs HR | Connects |
+| --- | --- | --- | --- | --- | --- | --- |
+| Name | yes | yes | yes | yes | yes | yes |
+| Email Address | no | yes | yes | yes | yes | yes |
+| Phone Number | yes | yes | yes | yes | yes | yes |
+| Physical Address | no | yes | yes | yes | yes | yes |
+| User ID (employee number, staff code) | yes | yes | yes | yes | yes | yes |
+| Contacts | no | no | no | no | no | no |
+| Photos or Videos | yes | yes | yes | yes | yes | yes |
+| Audio Data | no | yes | yes | yes | yes | yes |
+| Emails or Text Messages | no | yes | yes | yes | no | yes |
+| Precise Location | yes | no | yes | yes | yes | no |
+| Payment Info (bank account) | yes | yes | yes | yes | yes | no |
+| Other Financial Info | yes | yes | yes | yes | yes | yes |
+| Health | yes | yes | yes | yes | yes | no |
+| Sensitive Info (race, religion) | no | no | no | no | yes | no |
+| Other User Content | yes | yes | yes | yes | yes | yes |
+| Other Data Types (identity card or passport number, date of birth and the like) | no | yes | yes | yes | yes | no |
+| Crash Data | yes | yes | yes | yes | yes | yes |
+| Performance Data | yes | yes | yes | yes | yes | yes |
+| Product Interaction (screens opened; App Functionality and Analytics) | yes | yes | yes | yes | no | yes |
+
+## Google Play: Data safety
+
+For all six: data is collected; it is encrypted in transit; none is "shared" (hosting, database, email, error monitoring and AI providers work for us as service providers; for Connects, messages go through WhatsApp because the staff member sends them; in the three ERPs, email goes to the people the staff member addresses it to; Houzs HR sends payroll filings to government bodies and the bank as the law requires); users can ask for deletion ("Request account removal" in the app, or the email on the privacy page, section `#delete`). Purpose for every row: app functionality and account management; for diagnostics also analytics and fraud prevention, security and compliance; for app interactions, app functionality and analytics only.
+
+| Data type | Hookka Worker | Hookka ERP | Houzs ERP | The Conts ERP | Houzs HR | Connects |
+| --- | --- | --- | --- | --- | --- | --- |
+| Personal info: name | yes | yes | yes | yes | yes | yes |
+| Personal info: email address | no | yes | yes | yes | yes | yes |
+| Personal info: user IDs (account number, employee number, staff code) | yes | yes | yes | yes | yes | yes |
+| Personal info: address | no | yes | yes | yes | yes | yes |
+| Personal info: phone number | yes | yes | yes | yes | yes | yes |
+| Personal info: race and ethnicity; religious beliefs | no | no | no | no | yes | no |
+| Personal info: other info (identity card, date of birth, family) | no | yes | yes | yes | yes | no |
+| Financial info: user payment info (bank account) | yes | yes | yes | yes | yes | no |
+| Financial info: other financial info (payslips, business records, payment slips) | yes | yes | yes | yes | yes | yes |
+| Health and fitness: health info (medical certificates, claims and leave reasons) | yes | yes | yes | yes | yes | no |
+| Location: approximate and precise | yes | no | yes | yes | yes | no |
+| Messages: emails | no | yes | yes | yes | no | no |
+| Messages: other in-app messages | no | no | yes | yes | no | yes |
+| Photos and videos: photos | yes | yes | yes | yes | yes | yes |
+| Photos and videos: videos | no | yes | yes | yes | yes | yes |
+| Audio files: voice or sound recordings | no | yes | yes | yes | yes | yes |
+| Files and docs | no | yes | yes | yes | yes | yes |
+| Calendar: calendar events (meetings) | no | yes | yes | yes | yes | no |
+| Contacts | no | no | no | no | no | no |
+| App activity: app interactions (screens opened) | yes | yes | yes | yes | no | yes |
+| App activity: other user-generated content | yes | yes | yes | yes | yes | yes |
+| App info and performance: crash logs, diagnostics | yes | yes | yes | yes | yes | yes |
+
+Required or optional: name, sign-in data, app interactions and diagnostics are required; files, photos, videos, messages and recordings are optional (sent only when added). Clock-in selfie: required in Hookka Worker, Houzs HR, Houzs ERP and The Conts. Clock-in location: required in Hookka Worker and Houzs HR; saved when available in Houzs ERP and The Conts.
+
+Account creation: the company creates the accounts; an invited person only chooses a password. Answer the data deletion questions and give the `#delete` link of the app's privacy page.
+
+Other declarations: no ads; target audience 18 and over; category Business; content rating questionnaire: see the next section; not a news, government or lending app; no health features (the apps marked "health info" above only store leave and claim details).
+
+## Google Play: content rating
+
+Play Console > App content > Content ratings. Pick the category for utility, productivity, communication or other apps (not a game). The console's wording may differ a little; answer by meaning. Location is Yes for Houzs ERP (the dispatch team follows a trip), and a cautious Yes where the company sees where a clock-in was made.
+
+| Question | Hookka Worker | Hookka ERP | Houzs ERP | The Conts ERP | Houzs HR | Connects |
+| --- | --- | --- | --- | --- | --- | --- |
+| Violence, blood or frightening content | No | No | No | No | No | No |
+| Sexual content or nudity | No | No | No | No | No | No |
+| Crude or offensive language | No | No | No | No | No | No |
+| Drugs, alcohol or tobacco | No | No | No | No | No | No |
+| Gambling, real or simulated | No | No | No | No | No | No |
+| Users can communicate or exchange content (messages, photos, files) | Yes | Yes | Yes | Yes | Yes | Yes |
+| Shares the user's current precise location with other people | Yes | No | Yes | Yes | Yes | No |
+| Users can buy digital goods | No | No | No | No | No | No |
+| Web browser or search engine | No | No | No | No | No | No |
+| News or educational product | No | No | No | No | No | No |
+| In-app way to report content or users, or block a person (Yes only once it is live in that system) | Yes | Yes | Yes | Yes | No | Yes |
+
+## Google Play: every data type, Houzs ERP
+
+For the Data safety form, type by type. Everything collected is encrypted in transit and its deletion can be requested.
+
+| Data type | Collected | Shared | Processed ephemerally | Required or optional | Purposes |
+| --- | --- | --- | --- | --- | --- |
+| Location: Approximate location | yes | no | no | optional | App functionality, Account management |
+| Location: Precise location | yes | no | no | optional | App functionality, Account management |
+| Personal info: Name | yes | no | no | required | App functionality, Account management |
+| Personal info: Email address | yes | no | no | required | App functionality, Account management |
+| Personal info: User IDs | yes | no | no | required | App functionality, Account management |
+| Personal info: Address | yes | no | no | optional | App functionality, Account management |
+| Personal info: Phone number | yes | no | no | optional | App functionality, Account management |
+| Personal info: Race and ethnicity | no | no | - | - | - |
+| Personal info: Political or religious beliefs | no | no | - | - | - |
+| Personal info: Sexual orientation | no | no | - | - | - |
+| Personal info: Other info | yes | no | no | optional | App functionality, Account management |
+| Financial info: User payment info | yes | no | no | optional | App functionality, Account management |
+| Financial info: Purchase history | no | no | - | - | - |
+| Financial info: Credit score | no | no | - | - | - |
+| Financial info: Other financial info | yes | no | no | optional | App functionality, Account management |
+| Health and fitness: Health info | yes | no | no | optional | App functionality, Account management |
+| Health and fitness: Fitness info | no | no | - | - | - |
+| Messages: Emails | yes | no | no | optional | App functionality, Account management |
+| Messages: SMS or MMS | no | no | - | - | - |
+| Messages: Other in-app messages | yes | no | no | optional | App functionality, Account management |
+| Photos and videos: Photos | yes | no | no | required | App functionality, Account management |
+| Photos and videos: Videos | yes | no | no | optional | App functionality, Account management |
+| Audio files: Voice or sound recordings | yes | no | no | optional | App functionality, Account management |
+| Audio files: Music files | no | no | - | - | - |
+| Audio files: Other audio files | no | no | - | - | - |
+| Files and docs: Files and docs | yes | no | no | optional | App functionality, Account management |
+| Calendar: Calendar events | yes | no | no | optional | App functionality, Account management |
+| Contacts: Contacts | no | no | - | - | - |
+| App activity: App interactions | yes | no | no | required | App functionality, Analytics |
+| App activity: In-app search history | no | no | - | - | - |
+| App activity: Installed apps | no | no | - | - | - |
+| App activity: Other user-generated content | yes | no | no | optional | App functionality, Account management |
+| App activity: Other actions | no | no | - | - | - |
+| Web browsing: Web browsing history | no | no | - | - | - |
+| App info and performance: Crash logs | yes | no | no | required | App functionality, Account management, Analytics, Fraud prevention, security and compliance |
+| App info and performance: Diagnostics | yes | no | no | required | App functionality, Account management, Analytics, Fraud prevention, security and compliance |
+| App info and performance: Other app performance data | no | no | - | - | - |
+| Device or other IDs: Device or other IDs | no | no | - | - | - |
+
+## Google Play: financial features
+
+All six: "My app doesn't provide any financial features". Every app must answer this [declaration](https://support.google.com/googleplay/android-developer/answer/13849271).
+
+Reason, for Hookka and The Conts where salary advances appear: they are the employer's own payroll records. The office records an advance the company has already paid to its employee, and the employee sees it as a deduction on the payslip. The app offers no loan or wage advance: nobody can apply for, receive or repay money through it, and no fee or interest is charged. Google's [definition of earned wage access](https://support.google.com/googleplay/android-developer/answer/9876821) is a financial service that lets a person take wages early; the page does not speak about employers' records, so this is our reading. If Google disagrees, do not argue a second time: ask Play policy support which option to tick.
+
+## Order of submission
+
+1. Both developer accounts verified; company name and address the same in D-U-N-S, Apple and Google. Back up the signing folder offline.
+2. Review accounts and demo data made; every line of the review notes tried on devices; screenshots taken.
+3. Houzs ERP, Connects and Houzs HR first, on both stores, in that order. Connects has a robot check on its sign-in: try it on a phone outside Malaysia before sending.
+4. Then Hookka Worker, Hookka ERP and The Conts ERP. One at a time throughout, each after the one before is approved.
+5. Apple, for each app: the owner decided on 29 December 2026 that the Apple apps are unlisted (download by link only, not in search). Apple offers no such choice when the app is made: set the distribution method to Public with manual release, submit with the note (it says the app is for unlisted distribution), then send the [unlisted app request](https://developer.apple.com/contact/request/unlisted-app/) the same day. Do not release the app until its distribution method reads Unlisted. Apple's help says an approved app's method cannot be changed except from public to unlisted, so count on a new app record if one is ever to be public. Google stays public. ([How it works](https://developer.apple.com/support/unlisted-app-distribution/), read on 29 December 2026.)
+6. If one is refused for something all six share, fix it in all six before sending the next.
+
+## Refusals and ready replies
+
+Reply in the same thread, fix what is true in the complaint first, and do not resubmit unchanged. Replace the words in capitals, and send a reply only after checking that everything it says is true.
+
+**Apple 3.2 (app for a specific business, not for the public)**
+
+> Thank you. APP is an employee app of COMPANY, used on the staff's own phones, which the company does not manage. We have asked for unlisted distribution of APP (request dated DATE). Please review it for unlisted distribution.
+
+If Apple refuses the unlisted request itself, ask the owner: the other way is a private custom app through Apple Business, which needs an account there and a new app record.
+
+**Apple 4.2 (minimum functionality, a website in an app)**
+> Thank you. APP is a work tool our staff use daily, and it uses the phone beyond a website: SELFIE AND LOCATION CLOCK-IN / QR SCAN / PHONE UNLOCK LOCK / PRINT SHEET AND FILE VIEWER / OFFLINE PAGE. The review notes say where each one is; the review account reaches all of them. Could you tell us which part you found insufficient?
+
+(Name only what that app has.)
+
+**Apple 4.3 (spam, similar apps)**
+> Thank you. Our apps are for different people doing different work: APP is used by WHO to do WHAT, with its own SIGN-IN and screens. The others do DIFFERENT THING. They share our app frame (app lock, printing, downloads). We are glad to discuss this in an App Review consultation.
+
+For Hookka Worker and Hookka ERP do not say they are different systems. Use:
+> Thank you. Hookka Worker and Hookka ERP are two apps for two different groups at the same company and they use the same company system. Hookka Worker is for factory workers, who sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse. We are glad to discuss this in an App Review consultation.
+
+If it is refused again for Hookka Worker against Hookka ERP: join them into one app with two sign-in doors.
+
+**Apple 5.2.1 (names or logos of another company)**
+> Thank you. COMPANY is a related company of Houzs Century Sdn. Bhd., which publishes this app for it. A signed letter from COMPANY allowing us to publish APP with its name and logo is attached.
+
+If the letter is not accepted, that company opens its own developer account.
+
+**Apple 2.1 (could not sign in, something did not work, more information needed)**
+> Thank you. We have checked the review account: it signs in from outside Malaysia with no code. Steps: STEPS. The server is running. A screen recording of the function on a real device is attached.
+
+**Apple 5.1.1(v), if raised (account deletion)**
+> Users cannot create accounts in the app: the company creates each one for its employee and removes it. An employee can ask for removal inside the app at any time: WHERE > "Request account removal", which sends the request to TEAM. The privacy policy also gives it@houzscentury.com. The review account shows the item.
+
+WHERE and TEAM: Hookka Worker: Me screen, IT. Hookka ERP: Change password screen, IT. Houzs ERP: your profile, IT. The Conts ERP: My account (field staff: tap the Settings gear, then My account), IT. Houzs HR: Settings, HR. Connects: your profile, IT. Do not press the send button with a review account on a live system. Send this reply only once that system's release with the item is live.
+
+**Google: web view or "webview spam"**
+> APP is our own company's system, shown by the company that operates it (or with the written permission of its related company, attached). It is not for affiliate traffic. It adds app lock, printing, file viewing and an offline page, and uses the camera, location or microphone where the work needs it.
+
+**Google: repetitive content**
+> APP and our other apps serve different companies or different staff, with different screens and functions. APP is used by WHO to do WHAT.
+
+**Google: app access (could not sign in or see a feature)**
+> We have checked the sign-in in App access: it is reusable, needs no code and works from any country. Please use "STEPS". A sample QR picture is attached where a scan is needed.
+
+## For 1.2 only
+
+Nothing in this section applies to 1.1.0. Do not change a 1.1.0 form or privacy page because of it.
+
+**What 1.2 adds that touches data**
+
+- Once per start the app reads `app-version.json` from GitHub Pages to see whether there is a newer version. The request carries nothing about the person; GitHub, like any web server, sees the phone's internet address.
+- Links to the company's own pages open in the app. Nothing new is collected.
+- No new permission. No notifications: see [notifications-1.2.md](notifications-1.2.md).
+
+**Before 1.2 is submitted**
+
+- Privacy pages: add, in the three languages of each page, a sentence such as "When it starts, the app asks GitHub whether there is a newer version; GitHub sees your phone's internet address." (`docs/privacy.mjs`, then `node docs/privacy.mjs`). The pages are live from `main`, so make the change when 1.2 is submitted.
+- Data safety and App Privacy: proposed answer is no change, because the developer receives and keeps nothing from that request. The owner confirms.
+- "What's new": links open the app; a notice appears when there is a newer version.
+- Review note: nothing new to try. The update notice cannot appear until `app-version.json` names a newer version.
+
+If phone alerts are added later, the forms change again: the list is in [notifications-1.2.md](notifications-1.2.md).

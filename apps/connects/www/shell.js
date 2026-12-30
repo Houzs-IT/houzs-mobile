@@ -3,7 +3,7 @@
 // notice and says when the location is only approximate. Copied into each app by shared/sync.mjs.
 (function () {
   if (window.top !== window || window.__shell) return;
-  var APP = {"version":1,"host":"chat.houzscentury.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/connects.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details; the customer contacts, conversations, attachments and payment slips you work on; the camera and files, to attach to a conversation; and the microphone, only while you record a voice message.","ai":"Some documents, messages and questions are processed by an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk anda; maklumat hubungan pelanggan, perbualan, lampiran dan slip bayaran yang anda uruskan; kamera dan fail, untuk dilampirkan pada perbualan; serta mikrofon, hanya semasa anda merakam mesej suara.","ai":"Sesetengah dokumen, mesej dan soalan diproses oleh perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料；您处理的客户联系方式、对话、附件和付款单；相机和文件（添加到对话中）；以及麦克风（仅在您录制语音信息时）。","ai":"部分文件、信息和提问会由美国的 AI 服务 Anthropic 处理。"}]}; // shared/sync.mjs puts this app's notice here.
+  var APP = {"version":1,"host":"chat.houzscentury.com","privacy":"https://houzs-it.github.io/houzs-mobile/privacy/connects.html","parts":[{"lang":"en","staff":"This app is for company staff.","data":"It uses your sign-in details; your profile photo if you add one; when you are online, when you were last seen and which page of the app you are on, which colleagues can see; the customer contacts and delivery addresses, conversations, attachments and payment slips you work on; the camera and files, to attach to a conversation; and the microphone, only while you record a voice message.","ai":"Some documents, messages and questions are processed by an AI service, Anthropic in the United States."},{"lang":"ms","staff":"Aplikasi ini untuk kakitangan syarikat.","data":"Ia menggunakan butiran log masuk anda; gambar profil anda jika anda menambahnya; bila anda dalam talian, bila kali terakhir anda dilihat dan halaman aplikasi yang anda buka, yang boleh dilihat oleh rakan sekerja; maklumat hubungan dan alamat penghantaran pelanggan, perbualan, lampiran dan slip bayaran yang anda uruskan; kamera dan fail, untuk dilampirkan pada perbualan; serta mikrofon, hanya semasa anda merakam mesej suara.","ai":"Sesetengah dokumen, mesej dan soalan diproses oleh perkhidmatan AI, Anthropic di Amerika Syarikat."},{"lang":"zh-Hans","staff":"本应用仅供公司员工使用。","data":"本应用会使用您的登录资料；您添加的头像；您是否在线、最后上线时间和您正在查看的应用页面（同事可以看到）；您处理的客户联系方式和送货地址、对话、附件和付款单；相机和文件（添加到对话中）；以及麦克风（仅在您录制语音信息时）。","ai":"部分文件、信息和提问会由美国的 AI 服务 Anthropic 处理。"}]}; // shared/sync.mjs puts this app's notice here.
   var UPDATE = {"app":"connects","package":"com.houzscentury.connect","host":"chat.houzscentury.com"}; // ...and here which app this is, for the update notice.
 
   // The sites offer "Add to Home Screen" unless they are already installed. Here they are.
@@ -28,7 +28,9 @@
     "application/pdf": "pdf", "text/csv": "csv", "text/html": "html", "text/plain": "txt", "application/json": "json", "application/zip": "zip",
     "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg", "application/vnd.ms-excel": "xls",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx"
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx", "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx", "application/vnd.ms-powerpoint": "ppt",
+    "image/gif": "gif", "image/heic": "heic", "image/heif": "heif", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/3gpp": "3gp"
   };
   function fileName(name, type) {
     name = String(name || "").replace(/[\\/:*?"<>|%#\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "").slice(-120) || "file";
@@ -68,16 +70,32 @@
       });
     }).catch(tell);
   }
-  function openUrl(url, name) {
+  // asWindow: the page asked for a window, so a web page that comes back is shown in one.
+  function openUrl(url, name, asWindow) {
     if (blobs[url]) return openFile(blobs[url], name);
     var here = new URL(url, location.href);
-    return fetch(here.href, { credentials: here.origin === location.origin ? "include" : "omit" }).then(function (r) {
+    return fetch(here.href, { credentials: "same-origin" }).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
-      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(r.headers.get("content-disposition") || "");
-      var fallback = here.protocol.indexOf("http") === 0 ? here.pathname.split("/").pop() : "";
+      var disposition = r.headers.get("content-disposition") || "";
+      var given = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disposition);
+      // A file link may lead on to the storage address, whose last part is the real file name.
+      var end = new URL(r.url || here.href);
+      var fallback = end.protocol.indexOf("http") === 0 ? end.pathname.split("/").pop() : "";
       var found = name || (given && given[1]) || fallback;
       try { found = decodeURIComponent(found); } catch (e) {}
-      return r.blob().then(function (b) { return openFile(b, found); });
+      return r.blob().then(function (b) {
+        if (!asWindow || end.origin !== location.origin || !/^text\/html/i.test(b.type) || /^\s*attachment/i.test(disposition)) return openFile(b, found);
+        return b.text().then(function (html) {
+          var d = popup().document;
+          d.open();
+          d.write(html);
+          d.close();
+        });
+      });
+    }, function (e) {
+      // The storage refused to be read by the page: open the file in place, as 1.0 did.
+      if (!asWindow || here.protocol.indexOf("http") !== 0 || navigator.onLine === false) throw e;
+      location.assign(here.href);
     }).catch(tell);
   }
 
@@ -292,13 +310,22 @@
   });
 
   function isFile(url) { return /^(blob|data):/i.test(url); }
+  // An iPhone shows a PDF or picture in place of the app's screen, with no way back. On our sites
+  // those are under /api/ or end like a file name. Android downloads them and the page stays.
+  function takesScreen(url) {
+    var u = new URL(url, location.href);
+    var cap = window.Capacitor;
+    return !!cap && !!cap.getPlatform && cap.getPlatform() === "ios" && u.origin === location.origin &&
+      (/^\/api\//.test(u.pathname) || /\.(pdf|png|jpe?g|gif|webp|heic|svg|csv|txt|xlsx?|docx?|pptx?|zip|mp4|mov|m4a|mp3)$/i.test(u.pathname));
+  }
+  function handle() { return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} }; }
   var nativeOpen = window.open;
   window.open = function (url, target, features) {
     var to = url == null ? "" : String(url);
     if (!to || to === "about:blank") return popup();
-    if (isFile(to)) {
-      openUrl(to, "");
-      return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} };
+    if (isFile(to) || takesScreen(to)) {
+      openUrl(to, "", true);
+      return handle();
     }
     // Outside this app the person is not signed in, so our own pages stay inside it.
     if (new URL(to, location.href).origin === location.origin) { location.assign(to); return window; }
@@ -308,10 +335,11 @@
 
   function wanted(a) {
     if (!a || !a.href) return null;
-    if (a.hasAttribute("download") || isFile(a.href)) {
+    var saved = a.hasAttribute("download") || isFile(a.href);
+    if (saved || (a.target === "_blank" && takesScreen(a.href))) {
       var url = a.href, blob = blobs[url], name = a.getAttribute("download");
       // The site may free the blob right after the click, so it is taken now.
-      return function () { return blob ? openFile(blob, name) : openUrl(url, name); };
+      return function () { return blob ? openFile(blob, name) : openUrl(url, name, !saved); };
     }
     if (a.target === "_blank" && a.origin === location.origin) return function () { location.assign(a.href); };
     return null;
