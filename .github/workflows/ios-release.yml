@@ -4,8 +4,12 @@
 # UNTESTED until then: only the steps up to the archive are ones ios-build-check.yml runs.
 # Signing: the archive is made unsigned, and exportArchive signs it for the App Store with the API key.
 # Apple's App Store profiles list no devices, while signing the archive itself would need a development
-# profile, which needs one. Apple does not describe exporting an unsigned archive: if it is refused,
-# register one iPhone on the team and sign the archive as well.
+# profile, which needs one. Apple does not describe exporting an unsigned archive; one outside project
+# (ggoggam/hangar pull request 17) reports it works for an app with no special entitlements, like
+# these. UNTESTED here. If it is refused, sign the archive ad hoc (codesign -s -) before the export;
+# signing it with a development profile needs a registered iPhone and may not work with an API key.
+# If an app ever gets entitlements (push), the unsigned archive will not carry them: sign it ad hoc
+# with them before the export.
 # Build number: <this workflow's run number + 5>.<attempt>, so it rises and is above the project's 5.
 # Renaming this file starts the run number again: then raise the 5.
 name: iOS release
@@ -20,6 +24,10 @@ on:
         description: "send it to App Store Connect (off = only sign and check)"
         type: boolean
         default: false
+      apple_id:
+        description: "the app's numeric Apple ID (App Store Connect > the app > App Information); fill it in if altool cannot find the app"
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency: ios-release-${{ inputs.app }}
@@ -38,6 +46,7 @@ jobs:
       TEAM: ${{ secrets.APPLE_TEAM_ID }}
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+      APPLE_APP_ID: ${{ inputs.apple_id }}
     steps:
       - name: Check the four secrets are there
         env:
@@ -75,15 +84,30 @@ jobs:
             <key>teamID</key><string>$TEAM</string>
             <key>signingStyle</key><string>automatic</string>
             <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/out" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" "${key[@]}"
       - name: Apple's own check
-        run: xcrun altool --validate-app -f "$RUNNER_TEMP"/out/*.ipa -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER"
+        run: |
+          set -euo pipefail
+          id=(); [ -z "${APPLE_APP_ID:-}" ] || id=(--apple-id "$APPLE_APP_ID")
+          log="$RUNNER_TEMP/altool.log"
+          xcrun altool --validate-app -f "$RUNNER_TEMP"/out/*.ipa -t ios ${id[@]+"${id[@]}"} --apiKey "$KEY_ID" --apiIssuer "$ISSUER" 2>&1 | tee "$log"
+          if grep -qE 'SUCCEEDED|No errors' "$log"; then exit 0; fi
+          if grep -qE 'ERROR:|FAILED' "$log"; then echo "::error::Apple refused it, see above"; exit 1; fi
+          echo "::warning::altool did not say it succeeded; check App Store Connect"
       - name: Send it to App Store Connect
         if: inputs.upload
-        run: xcrun altool --upload-app -f "$RUNNER_TEMP"/out/*.ipa -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER"
+        run: |
+          set -euo pipefail
+          id=(); [ -z "${APPLE_APP_ID:-}" ] || id=(--apple-id "$APPLE_APP_ID")
+          log="$RUNNER_TEMP/altool.log"
+          xcrun altool --upload-app -f "$RUNNER_TEMP"/out/*.ipa -t ios ${id[@]+"${id[@]}"} --apiKey "$KEY_ID" --apiIssuer "$ISSUER" 2>&1 | tee "$log"
+          if grep -qE 'SUCCEEDED|No errors' "$log"; then exit 0; fi
+          if grep -qE 'ERROR:|FAILED' "$log"; then echo "::error::Apple refused it, see above"; exit 1; fi
+          echo "::warning::altool did not say it succeeded; check App Store Connect"
       - name: Remove the key
         if: always()
         run: rm -rf ~/.appstoreconnect

@@ -13,9 +13,9 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 ## Before submitting
 
 - A review account per app, with invented data only, that stays active for later reviews: no forced password change, no two-step sign-in. Its name and password go only into App Store Connect and Play Console, never into this file or the repository.
-- Houzs ERP: one email account. It opens the review copy (ERP repository, `docs/modules/store-review-copy.md`); its password is the copy's, not the locked production account's. Build the copy again shortly before you submit: the delivery stops, approvals and payslips are dated from the day of the build.
+- Houzs ERP: one email account. It opens the review copy (ERP repository, `docs/modules/store-review-copy.md`); its password is the copy's, not the locked production account's. Build the copy again on the day you submit: the delivery stops, approvals and payslips are dated from the day of the build. The first demo company has 14 days of stops (the second only that day and the next), so build it again before day 14 if the review is still open, or earlier if a change to the system alters something a demo screen reads.
 - The Conts: an office account and a worker account (employee ID and PIN). The worker's payslip is for the month before the review copy is built, so build the copy in the month you submit.
-- Both Hookka apps: the review copy is not switched on yet. Switch it on first (ERP repository, `docs/STORE-REVIEW-COPY.md`); until then there are no review accounts.
+- Both Hookka apps: the review copy is switched on and has its two review sign-ins (ERP repository, `docs/STORE-REVIEW-COPY.md`). Build it again in the month you submit.
 - Hookka Worker: the demo worker and a sample job card QR picture (a waiting Upholstery job card, printed from the review copy). The demo worker has one finalised payslip, dated the month the review copy is built, and only the month marked "now" offers to save it. Build the review copy again in the month you submit, and again if a review runs into the next month.
 - Hookka ERP: a rack QR picture (made on the Warehouse screen). The demo order DO-DEMO-05 offers "Capture POD" only until a proof is saved; build the copy again before a new submission.
 - Houzs HR: a demo company with no office location, so clocking in works from anywhere (`scripts/seed-demo-company.mjs` in the HR repository). Run it again when the year or month changes: it adds that year's annual leave and the two payslips before the run.
@@ -77,7 +77,7 @@ The company creates and removes every account. There is no public sign-up. Nothi
 Hookka Worker and Hookka ERP are two apps for two different groups at the same company, and they use the same company system. Hookka Worker is the shop-floor app: factory workers sign in with an employee number and PIN and see their clock-in, job cards, leave, pay and work reports. Office staff use Hookka ERP with a work email and see orders, production and warehouse.
 This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
-The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are switched off in that copy, so that nothing real is read or sent.
+The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are not connected to anything outside in that copy. Screens that use email, meetings, IT Support or AI show invented records or a fixed demo reply, and nothing is sent outside.
 
 Sign-in: enter the employee number and 6-digit PIN. A forgotten PIN is reset from "Forgot PIN?" with the employee number and the last 4 digits of the registered phone; review does not need this.
 
@@ -101,14 +101,14 @@ The company creates and removes every account. There is no public sign-up. Nothi
 It is a separate app from Hookka Worker: this is the office system (orders, production, warehouse, delivery), with a different sign-in (work email), different users and different screens.
 This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
 
-The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are switched off in that copy, so that nothing real is read or sent.
+The review account works on a separate copy of the system with invented data, marked by a banner. Email, company chat, meetings, IT Support and AI are not connected to anything outside in that copy. Screens that use email, meetings, IT Support or AI show invented records or a fixed demo reply, and nothing is sent outside.
 
 Sign-in: work email and password.
 
 - QR scan: menu button (top left) > Warehouse, then the scan icon beside "Find rack", and point the camera at the attached sample QR: ______________
 - Camera: Delivery > open DO-DEMO-05 > Proof of delivery > Capture POD > Add photos.
 - Document download: Sales > open an order > the three-dot button > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
-- Report: Announcements > "Welcome to the demo factory" has "Report message" and "Report this person". AI answers have "Report this answer"; AI is switched off in this copy.
+- Report: Announcements > "Welcome to the demo factory" has "Report message" and "Report this person". Answers of the AI assistant, which is in the desktop layout, have "Report this answer"; in this copy the assistant gives one fixed demo answer.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -121,20 +121,31 @@ The camera and microphone prompts appear the first time a function needs them (t
 ```text
 Used by staff and authorised delivery partners of Houzs Century Sdn. Bhd. and its related companies: office staff, drivers and helpers.
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
-It is a separate app and system from our other apps: the retail business system of Houzs Century, with its own database and its own screens.
-This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+It is a separate app and system from our other apps: Houzs Century's retail business system, with its own database and screens.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company.
 
 Sign-in: email and password. One review account covers everything below; no second account or PIN is needed. (Drivers and helpers of the company normally sign in with a staff code and PIN.)
 
-The review account works on a separate full copy of the system: every company, person, order and amount in it is invented, and nothing done there affects real records. Every module opens from the round Menu button. Some finance lists start empty. There are two demo companies: Profile > Company switches between them. Email, company chat, the account book and AI are not connected in the copy: a send is only recorded there, and AI gives a fixed answer that starts "Demo answer".
-Reporting: "Report message" and "Report this person" are on project chat (Menu > Projects, open a project, Chat). "Report this answer" is under AI answers.
+The review account works on a separate full copy of the system: all data in it is invented, and nothing done there affects real records. Some finance lists start empty. There are two demo companies, Demo Furniture Sdn Bhd and Demo Outlet Sdn Bhd. Email, company chat, the account book and AI are not connected: a send is only recorded, and AI answers start "Demo answer".
 
-- Delivery run and trip location: round Menu button > Last Mile Delivery (Driver). The demo stops are under Today. A trip is in progress, so the screen asks for location, then shows "Location sharing on" and sends the position about every 25 seconds while the app is open. Nothing is read when the app is closed or in the background.
+The app has two layouts. A phone and a small tablet show the phone layout, with a round Menu button and the tabs Orders, Service, Calendar and Profile. A 13-inch iPad, or any iPad 1024 points or wider (such as a smaller one turned sideways), shows the computer layout, with a side menu. All modules open from the Menu button or the side menu.
+
+Phone layout:
+- Delivery run and trip location: Menu > Last Mile Delivery (Driver). The demo stops of Demo Furniture Sdn Bhd are under Today. A trip is in progress, so it asks for location, shows "Location sharing on" and sends the position about every 25 seconds while the app is open, never in the background or when closed.
 - Vehicle breakdown: a driver's breakdown report also records the location, when the driver files one.
-- Selfie and location clock-in: round Menu button > Punch In / Out > Clock in (take a selfie). The location is saved with the record when the phone gives it.
-- Demo order: Orders > DEMO-SO-001.
-- Document download: on that order tap PDF > Download PDF. The PDF opens in the phone's viewer, where it can be shared or printed.
-- Service case: the Service tab. Calendar: the Calendar tab.
+- Selfie and location clock-in: Menu > Punch In / Out > Clock in (take a selfie). The location is saved with the record when the phone gives it.
+- Demo order and document download: Orders > DEMO-SO-001 > PDF > Download PDF.
+- Service case: the Service tab. Calendar: the Calendar tab. Change company: Profile > Company.
+- Report: Menu > Projects > Demo Living Expo, then Chat: "Report message" and "Report this person" are under other people's messages.
+
+Computer layout (wide iPad):
+- Demo order and document download: side menu > Sales Orders > DEMO-SO-001 > Print PDF > Download PDF.
+- Service case: side menu > Service Cases. Calendar: side menu > Projects > Calendar. Change company: the company name button in the top bar.
+- Report: side menu > Projects > Project List > Demo Living Expo, then Chat: the same two links. "Report this answer" is under the answers of the Assistant (the round robot button); only this layout has it.
+- Trip location sharing, selfie clock-in and the breakdown location are in the phone layout only: please try them on an iPhone, or on a smaller iPad held upright.
+
+Both layouts:
+- The PDF opens in the device's viewer, to share or print.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
@@ -147,22 +158,24 @@ The camera, location and microphone prompts appear the first time a function nee
 ```text
 Used by staff of The Conts Sdn Bhd, which manages short-stay rental units: office staff and field staff (cleaners, technicians and renovation workers). Published by its related company, Houzs Century Sdn. Bhd., with its permission (letter attached).
 The company creates and removes every account. There is no public sign-up. Nothing is sold and there are no in-app purchases.
-It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and its own users. The app also has supply and renovation screens (sales orders, purchasing, stock, transport and renovation projects) that carry the name and logo Dream Crafter; only staff given access see them.
-This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company. Using it needs an account that the company gives to its staff.
+It is a separate app and system from our other apps: a different company, a different business (rental units), its own database and users. The supply and renovation screens carry the name and logo Dream Crafter; only staff given access see them.
+This app is intended for unlisted distribution: it is an employee app, and staff get the link from their company.
 
-Sign-in: tab "Office" takes email and password. Tab "Worker" takes employee ID and 6-digit PIN (second account).
-The review accounts work on a separate copy with invented data. Closed to them: the supply chain screens (Dream Crafter), service cases, projects and renovation, the ledger, mail, meetings, claims, integrations, system health, import, and password changes. Those run on another system, hold the company's books or send things outside. There is no renovation worker account, and screens that read the books show nothing.
-Reporting: staff have "Report message" and "Report this person" on project chat. Project chat is part of the closed screens, so the review accounts do not show them.
+Sign-in: tab "Office" takes email and password (Sign-In Information). Tab "Worker" takes employee ID and 6-digit PIN: EMP-9001 (cleaner) and EMP-9002 (technician), one PIN, given in the attached file. No code is sent.
 
-- Selfie and location clock-in: sign in as Worker > Clock > Clock in with a selfie. The location is saved when the phone gives it.
-- Camera: sign in as Worker (a cleaner) > Jobs > open a job under Today or Tomorrow > Start job > add an After photo.
-- Document download: Worker > Pay > choose last month in the month list (the demo worker's payslip is under last month) > Save payslip as PDF.
-- Print: sign in as Office > Menu > Owners > open an owner > "Statement PDF" (or "Generate statement") > "Download PDF" opens the phone's print sheet.
-- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
-- Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
+The review accounts work on separate demo copies with invented data. The office account also opens Supply chain, Service cases, Projects and Mail Center, which run on a second demo copy with its own demo database. Meetings and claims are answered from demo data too. Nothing is sent to anyone: email is not delivered, and AI or scanning gives fixed sample results or says it is not set up. Not available: the AI Connector, Demo mode, data import, point of sale, and password, PIN or two-step changes; integrations and system health are view only, and supply chain users, roles and companies cannot be changed. There is no renovation worker account.
+
+Reporting: Office > Menu > Projects > Finances > open "Demo home fair" > Chat: under the message from Demo Colleague are "Report message" and "Report this person".
+
+- Selfie and location clock-in: Worker (cleaner) > Clock > Clock in with a selfie. The location is saved when the phone gives it.
+- Camera: Worker (cleaner) > Jobs > open a job under Today or Tomorrow > Start job > add an After photo.
+- Document download: Worker (cleaner) > Pay > choose last month in the month list > Save payslip as PDF.
+- Print: Office > Menu > Owners > open an owner > "Statement PDF" or "Generate statement" (on iPad "Owner statement PDF" or "Generate owner statement") > "Download PDF" opens the print sheet.
+- App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID or passcode. A phone with no passcode is not locked. The app receives only yes or no.
+- Offline page: turn on airplane mode, close the app and open it again. The app shows "Cannot reach the server" with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
 - First-launch notice: on the first start, before sign-in, the app says what it uses and names the AI service; tap "I agree". It links to the privacy policy.
 
-The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. Some documents, messages and questions are processed by an AI service, Anthropic in the United States.
+The camera, location and microphone prompts appear the first time a function needs them (the microphone when a video is recorded). The app has no ads and no tracking. For real staff accounts, some documents, messages and questions are processed by an AI service, Anthropic in the United States.
 ```
 
 ### Houzs HR
@@ -219,7 +232,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | Hookka Worker | Staff only app. Sign in with the employee number and 6-digit PIN; no code is sent. The account opens a full demo copy: all people, jobs and pay are invented, and nothing you do affects real records. Home > Clock in takes a selfie and your location and works from any place. Home > Scan job card: use the sample QR picture supplied, or type a job number from SO-DEMO-J01-01 to SO-DEMO-J20-01. Pay: payslip PDF. Report links: under the demo notice on Home. |
 | Hookka ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all customers, orders, staff and amounts are invented, and nothing you do affects real records. All modules are open from Menu. Mail, meetings, scanning of documents and AI give demo answers; nothing is sent outside. Menu > Warehouse > scan icon uses the camera (sample QR picture supplied). Report links: under the demo notice in Announcements. |
 | Houzs ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all companies, people, orders and amounts are invented, and nothing you do affects real records. All modules are open under the round Menu button; some finance lists start empty. Tabs: Orders, Service, Calendar, Profile. Second demo company: Profile > Company. Location is used only in the driver's delivery run, Fleet Mileage and Punch In / Out. |
-| The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts; report links (project chat) are there. |
+| The Conts ERP | Staff only. All data is invented. "Office" tab: email and password; includes Supply chain, Service cases, Projects and Mail Center. "Worker" tab: employee ID and PIN; Clock (selfie), Pay (last month: payslip PDF). No code is sent. |
 | Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
 | Connects | This app is for company staff only. Sign in with the email and password we gave you; no code is needed. Wait until the security check has finished, then tap Sign In. You are in a demo company: its people, chats and files are invented. Nothing you do is sent to real people. To report or block a colleague, tap Internal, open Demo Colleague One, then the three dots at the top. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot. |
 
