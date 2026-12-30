@@ -175,10 +175,12 @@ This app is intended for unlisted distribution: it is an employee app, and staff
 
 Sign-in: email and password.
 
-The review account is an ordinary employee with four functions: clock in, leave, claims and payslips. Overtime and attendance history appear for employees the company switches them on for, and approvals only for people who approve for others, so the review account does not show them.
+The review account is the manager of a demo company with one invented colleague. Every function of the staff app is open to it: clock in, attendance, leave, overtime, claims, payslips, approvals, company assets, notices to read, manpower requests and profile. Everything in it is invented, and nothing done there reaches real employees. The account cannot change its own password or sign-in email.
 
 - Selfie and location clock-in: Home > Clock in > "Take selfie and clock in". The demo company has no office location, so it works from anywhere.
 - Camera: Claims > new claim > take a photo of a receipt.
+- Approvals: the tick icon in the bottom bar. Approve or reject the colleague's leave, claim and overtime. Once decided they are gone from the list.
+- Manpower request: sending one needs a PDF or Word file from the phone.
 - Document download: Payslips > choose a month > Download PDF. It opens in the phone's viewer, where it can be shared or printed.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)
@@ -220,7 +222,7 @@ Play Console > App content > App access > "All or some functionality is restrict
 | Hookka ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all customers, orders, staff and amounts are invented, and nothing you do affects real records. All modules are open from Menu. Mail, meetings, scanning of documents and AI give demo answers; nothing is sent outside. Menu > Warehouse > scan icon uses the camera (sample QR picture supplied). Report links: under the demo notice in Announcements. |
 | Houzs ERP | Staff only app. Sign in with this email and password; no code is sent. The account opens a full demo copy: all companies, people, orders and amounts are invented, and nothing you do affects real records. All modules are open under the round Menu button; some finance lists start empty. Tabs: Orders, Service, Calendar, Profile. Second demo company: Profile > Company. Location is used only in the driver's delivery run, Fleet Mileage and Punch In / Out. |
 | The Conts ERP | Staff only. "Office" tab: email and password. "Worker" tab: employee ID and PIN. No code is sent. Worker: Clock (selfie), Pay (last month: payslip PDF). Supply, service and project screens are closed to these accounts; report links (project chat) are there. |
-| Houzs HR | Staff only; accounts are made by HR. Sign in with email and password. No code is sent. Home: Clock in (selfie and location). Payslips: Download PDF. |
+| Houzs HR | Staff only; accounts are made by HR. Sign in with this email and password; no code is sent. The account is a manager in a demo company: all people, pay and requests are invented, and nothing reaches real employees. Every function is open. Home: Clock in (selfie and location, works from any place). Tick icon in the bottom bar: approve a colleague's leave, claim or overtime. Payslips: Download PDF. |
 | Connects | This app is for company staff only. Sign in with the email and password we gave you; no code is needed. Wait until the security check has finished, then tap Sign In. You are in a demo company: its people, chats and files are invented. Nothing you do is sent to real people. To report or block a colleague, tap Internal, open Demo Colleague One, then the three dots at the top. To report an AI answer, tap Service, open Demo Customer Two, then the three dots under the reply marked Bot. |
 
 ## Apple: age rating questionnaire
