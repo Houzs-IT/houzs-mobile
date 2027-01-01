@@ -163,7 +163,7 @@ test("the listings and review notes promise only what the reviewer can reach", (
   assert.ok(!listing.includes("owner statements and expenses"));
   has(listing, "not in the phone menu");
   has(section("docs/store-forms.md", "### The Conts ERP", "### Houzs HR"), "Menu > Owners > open an owner");
-  has(section("docs/store-forms.md", "### Houzs HR", "### Connects"), "four functions", "does not show them");
+  has(section("docs/store-forms.md", "### Houzs HR", "### Connects"), "Every function of the staff app is open", "needs a PDF or Word file");
 });
 
 test("the two Hookka apps are not called separate systems", () => {
