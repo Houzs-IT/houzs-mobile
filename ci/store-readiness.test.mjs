@@ -174,8 +174,8 @@ test("the two Hookka apps are not called separate systems", () => {
 
 test("each review note says which promised parts the review account cannot open", () => {
   const note = (from, to) => section("docs/store-forms.md", from, to);
-  has(note("### Houzs ERP", "### The Conts ERP"), "separate full copy", "Some finance lists start empty", "Report this answer");
-  has(note("### The Conts ERP", "### Houzs HR"), "supply chain screens (Dream Crafter)", "under last month", "Save payslip as PDF");
+  has(note("### Houzs ERP", "### The Conts ERP"), "separate full copy", "Some finance lists start empty", "1024 points or wider", "only this layout has it", "in the phone layout only");
+  has(note("### The Conts ERP", "### Houzs HR"), "Not available:", "There is no renovation worker account", "choose last month", "Save payslip as PDF", "Demo home fair");
   has(note("### Connects", "## App access"), "cannot be completed with it", "outside AI app", "another company", "WhatsApp Manager");
   const worker = note("### Hookka Worker", "### Hookka ERP");
   has(worker, "Save payslip as PDF", "Print, save");
