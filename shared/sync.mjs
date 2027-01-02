@@ -34,6 +34,9 @@ for (const app of ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "hou
   put(base + "android/app/src/main/java/com/houzscentury/shell/AppLock.java", withLockColors(read("shared/AppLock.java"), app));
   // The unlock screen of both phones shows the store icon.
   copy(base + "www/icon.png", `docs/assets/${app}/icon-512.png`);
+  for (const [name, to] of [["launch", "drawable/launch"], ["page", "values/page"], ["page-night", "values-night/page"]]) {
+    put(base + `android/app/src/main/res/${to}.xml`, read(`shared/res/${name}.xml`));
+  }
   put(base + "android/app/src/main/res/xml/data_extraction_rules.xml", read("shared/data_extraction_rules.xml"));
   put(base + "ios/App/App/SceneDelegate.swift", read("shared/SceneDelegate.swift"));
   const delegate = base + "ios/App/App/AppDelegate.swift";
