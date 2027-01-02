@@ -466,9 +466,13 @@ final class LockViewController: UIViewController {
         let width = foot.widthAnchor.constraint(equalToConstant: 360)
         width.priority = .defaultHigh
         // Very large letters on a small phone need more room than there is.
-        standing = [parts.heightAnchor.constraint(greaterThanOrEqualTo: safe.heightAnchor, constant: -48), width,
+        // Above the middle, where iOS draws its own Face ID box over the page.
+        let high = NSLayoutConstraint(item: head, attribute: .centerY, relatedBy: .equal, toItem: top, attribute: .centerY, multiplier: 0.5, constant: 0)
+        high.priority = .defaultHigh
+        standing = [parts.heightAnchor.constraint(greaterThanOrEqualTo: safe.heightAnchor, constant: -48), width, high,
                     foot.widthAnchor.constraint(lessThanOrEqualTo: parts.widthAnchor)]
         lying = [parts.heightAnchor.constraint(greaterThanOrEqualTo: safe.heightAnchor, constant: -48),
+                 head.centerYAnchor.constraint(equalTo: top.centerYAnchor),
                  top.widthAnchor.constraint(equalTo: foot.widthAnchor)]
         NSLayoutConstraint.activate([
             edge.widthAnchor.constraint(equalToConstant: 90),
@@ -477,8 +481,8 @@ final class LockViewController: UIViewController {
             icon.bottomAnchor.constraint(equalTo: edge.bottomAnchor, constant: -1),
             icon.leadingAnchor.constraint(equalTo: edge.leadingAnchor, constant: 1),
             icon.trailingAnchor.constraint(equalTo: edge.trailingAnchor, constant: -1),
-            head.centerYAnchor.constraint(equalTo: top.centerYAnchor),
             head.topAnchor.constraint(greaterThanOrEqualTo: top.topAnchor),
+            head.bottomAnchor.constraint(lessThanOrEqualTo: top.bottomAnchor),
             head.leadingAnchor.constraint(equalTo: top.leadingAnchor),
             head.trailingAnchor.constraint(equalTo: top.trailingAnchor),
             button.heightAnchor.constraint(greaterThanOrEqualToConstant: 54),
