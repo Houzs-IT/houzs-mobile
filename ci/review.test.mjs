@@ -16,7 +16,7 @@ function page({ platform = "ios", type = "application/pdf", disposition = "", en
   const went = [], fetched = [], opened = [], outside = [], written = [], listeners = {};
   const at = Object.assign(new URL(`${SITE}/orders`), { assign: (u) => went.push(u) });
   const element = () => {
-    const el = { style: {}, appendChild() {}, addEventListener() {}, remove() {} };
+    const el = { style: {}, appendChild() {}, addEventListener() {}, remove() {}, setAttribute() {}, attachShadow: () => element() };
     el.contentWindow = { document: { open() {}, write: (h) => written.push(h), close() {} } };
     return el;
   };
@@ -34,7 +34,7 @@ function page({ platform = "ios", type = "application/pdf", disposition = "", en
   }
   vm.runInNewContext(read("shared/shell.js"), {
     window, navigator: { onLine }, location: at, FileReader, Blob,
-    document: { createElement: element, body: element(), addEventListener: (t, fn) => (listeners[t] = fn) },
+    document: { createElement: element, createElementNS: element, body: element(), addEventListener: (t, fn) => (listeners[t] = fn) },
     fetch: async (url, options) => {
       fetched.push({ url, credentials: options.credentials });
       if (refused) throw new TypeError("Load failed");

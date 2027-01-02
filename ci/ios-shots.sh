@@ -19,6 +19,9 @@ serve() {
         enroll) xcrun devicectl device settings biometrics --device "$udid" --enable -q ;;
         match) xcrun devicectl device simulate biometrics --device "$udid" --success -q ;;
         nomatch) xcrun devicectl device simulate biometrics --device "$udid" --failure -q ;;
+        dark|light) xcrun simctl ui "$udid" appearance "$verb" ;;
+        large) xcrun simctl ui "$udid" content_size accessibility-extra-extra-large ;;
+        normal) xcrun simctl ui "$udid" content_size large ;;
         screens) for d in primary primary-1; do xcrun simctl io "$udid" screenshot --display="$d" "$SHOTS/$arg-display-$d.png" || true; done ;;
       esac
       echo "did $verb $arg"

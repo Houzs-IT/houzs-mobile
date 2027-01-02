@@ -5,44 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hookka Worker</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: -apple-system, Roboto, sans-serif; background: #16181c; color: #fff; text-align: center; }
-  main { padding: 24px; max-width: 320px; }
-  h1 { font-size: 22px; }
-  p { color: #b8bcc4; line-height: 1.5; }
-  a { display: block; margin-top: 24px; padding: 16px; border-radius: 12px; background: #fff; color: #16181c; font-weight: 600; text-decoration: none; }
+  :root { color-scheme: light dark; --page: #f7f8f7; --ink: #14181a; --soft: #566066; --fill:#6b5c32;--on:#ffffff;--pale:#f2ecdd;--link:#6b5c32 }
+  @media (prefers-color-scheme: dark) { :root { --page: #16181c; --ink: #f4f5f6; --soft: #a9b0b8; --fill:#c9a961;--on:#16140f;--pale:#2d281b;--link:#c9a961 } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 16px/1.45 -apple-system, Roboto, sans-serif; text-align: center; overflow-wrap: break-word; }
+  @supports (font: -apple-system-body) { body { font: -apple-system-body; } }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 440px; margin: auto; padding: 24px 32px; }
+  .ring { margin: 0 auto; width: 112px; height: 112px; border-radius: 50%; background: var(--pale); display: flex; align-items: center; justify-content: center; }
+  svg { width: 52px; height: 52px; fill: none; stroke: var(--link); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { margin: 28px 0 8px; font-size: 1.55em; line-height: 1.25; letter-spacing: -0.01em; }
+  p { margin: 0; color: var(--soft); }
+  footer { position: sticky; bottom: 0; background: var(--page); width: 100%; max-width: 440px; margin: 0 auto; padding: 12px 24px max(28px, env(safe-area-inset-bottom)); }
+  a { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 16px; border-radius: 16px; background: var(--fill); color: var(--on); font-size: 1.06em; font-weight: 600; text-decoration: none; }
+  @media (min-width: 600px) and (min-height: 600px) { main { flex: none; margin: auto auto 0; } footer { margin: 0 auto auto; } }
+  @media (max-height: 479px) and (min-width: 480px) { .ring { width: 72px; height: 72px; } svg { width: 36px; height: 36px; } h1 { margin-top: 16px; } main { padding: 16px 32px 8px; } footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); } }
+  [hidden] { display: none; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Hookka Worker</h1>
   <div id="offline">
-    <p>Cannot reach the server. Check your Wi-Fi or mobile data, then try again.</p>
-    <p lang="ms">Tidak dapat menghubungi pelayan. Periksa Wi-Fi atau data mudah alih anda, kemudian cuba lagi.</p>
-    <p lang="zh-Hans">连不上网络。请检查 Wi-Fi 或手机网络，再试一次。</p>
+    <div class="ring"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M8.500 15.500a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4.200-2.500M19 12a10 10 0 0 0-6-2.900M2 8.500a15 15 0 0 1 4.500-2.800M22 8.500A15 15 0 0 0 10.500 4.600"/><path d="M12 19.500h.01"/></svg></div>
+    <h1>No internet connection</h1>
+    <p>Check your Wi-Fi or mobile data. The app opens by itself when you are back online.</p>
+  </div>
+  <div id="away" hidden>
+    <div class="ring"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500h.01"/></svg></div>
+    <h1>Cannot reach Hookka Worker</h1>
+    <p>Your internet works, but the system does not answer. The app opens by itself when the system is back.</p>
   </div>
   <div id="refused" hidden>
-    <p>The server answered with an error. Please try again in a few minutes.</p>
-    <p lang="ms">Pelayan membalas dengan ralat. Sila cuba lagi selepas beberapa minit.</p>
-    <p lang="zh-Hans">服务器返回错误。请过几分钟再试。</p>
+    <div class="ring"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500h.01"/></svg></div>
+    <h1>Hookka Worker is not available</h1>
+    <p>The system answered with an error. Please try again in a few minutes.</p>
   </div>
-  <a href="https://erp.hookka.com/worker">Try again / Cuba lagi / 再试一次</a>
 </main>
+<footer><a href="https://erp.hookka.com/worker">Try again</a></footer>
 <script>
   // iOS also opens this page when a page load is merely cancelled, so go back as soon as the server answers.
   // Android also opens it when the server answers with an error, and an error is an answer too: brought
   // back within 30 seconds of going there by itself, this page stays, or the two would reload for ever.
   var back = false;
   try { back = Date.now() - Number(sessionStorage.getItem("shellReturned")) < 30000; } catch (e) {}
+  function show(id) {
+    ["offline", "away", "refused"].forEach(function (one) { document.getElementById(one).hidden = one !== id; });
+  }
   function check() {
     fetch("https://erp.hookka.com/worker", { mode: "no-cors", cache: "no-store" }).then(function () {
       if (back) {
-        document.getElementById("offline").hidden = true;
-        document.getElementById("refused").hidden = false;
+        show("refused");
         return;
       }
       try { sessionStorage.setItem("shellReturned", String(Date.now())); } catch (e) {}
       location.replace("https://erp.hookka.com/worker");
-    }, function () { back = false; setTimeout(check, 5000); });
+    }, function () {
+      back = false;
+      // No internet, or only the system is away? The page of the privacy policies answers that; an Android
+      // web view says it is online in flight mode too.
+      fetch("https://houzs-it.github.io/houzs-mobile/", { mode: "no-cors", cache: "no-store" }).then(function () { show("away"); }, function () { show("offline"); });
+      setTimeout(check, 5000);
+    });
   }
   check();
 </script>

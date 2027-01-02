@@ -16,3 +16,6 @@ automatically, so the shell only changes when permissions or icons change.
 Build: JDK 21 + Android SDK, `cd apps/<app>/android && ./gradlew bundleRelease`.
 Signing reads `~/Desktop/houzs-mobile/signing/keystore.properties` (never committed).
 Privacy policies for the store listings are served from `docs/privacy/` via GitHub Pages.
+
+The unlock screen (`shared/AppLock.java`, `shared/AppDelegate.tail.swift`) is one code for all six: change it
+there, run `node shared/sync.mjs`, and keep each app's button colours in `shared/brand.mjs`.

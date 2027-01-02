@@ -44,11 +44,14 @@ final class Shots: XCTestCase {
     }
 
     private var agree: XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'I agree'")).firstMatch }
-    private var unlock: XCUIElement { app.buttons["Unlock / 解锁"] }
+    private var unlock: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Unlock with '")).firstMatch
+    }
 
     /// The simulator counts as having a passcode, so every launch after the first is locked.
     private func passLock() {
         guard unlock.waitForExistence(timeout: 8) else { return }
+        shot("lock")
         host("enroll")
         for _ in 0..<3 where unlock.exists {
             // A sheet asking for the passcode may be up; the cover's button asks again, now with a face.
@@ -67,6 +70,11 @@ final class Shots: XCTestCase {
         }
     }
 
+    /// A button that stays pressed is a toggle to the test tool, not a button.
+    private func language(_ name: String) -> XCUIElement {
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
+    }
+
     /// The notice, then the sign-in page, upright and on its side.
     func testPictures() {
         let target = app
@@ -75,6 +83,12 @@ final class Shots: XCTestCase {
         XCTAssertTrue(agree.waitForExistence(timeout: 60), "no first-launch notice")
         wait(3)
         shot("notice")
+        language("Melayu").tap()
+        app.webViews.buttons["Baca semuanya"].tap()
+        wait(1)
+        shot("notice-malay-full")
+        app.webViews.buttons["Ringkaskan"].tap()
+        language("English").tap()
         agree.tap()
         wait(8)
         XCTAssertFalse(agree.exists, "the notice stayed")
@@ -111,6 +125,18 @@ final class Shots: XCTestCase {
         XCTAssertTrue(unlock.exists, "a wrong face unlocked")
         // The sheet after a wrong face offers Cancel; the cover's button asks again.
         cancelSheet()
+        shot("lock-cancelled")
+        // Straight to the passcode, with no face asked for first.
+        let passcode = app.buttons["Use passcode"].firstMatch
+        XCTAssertTrue(passcode.waitForExistence(timeout: 5), "no passcode button")
+        passcode.tap()
+        wait(3)
+        shot("lock-passcode")
+        host("match")
+        wait(3)
+        XCTAssertTrue(unlock.exists, "a face answered the passcode question")
+        cancelSheet()
+        shot("lock-passcode-cancelled")
         if unlock.waitForExistence(timeout: 5) { unlock.tap() }
         wait(2)
         host("match")
@@ -130,6 +156,21 @@ final class Shots: XCTestCase {
         app.activate()
         XCTAssertTrue(unlock.waitForExistence(timeout: 10), "not locked after five minutes away")
         shot("back-after-5min")
+        // The same screen on a dark phone, held sideways, and with very large letters.
+        host("dark")
+        wait(3)
+        shot("lock-dark")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        wait(4)
+        shot("lock-dark-sideways")
+        XCUIDevice.shared.orientation = .portrait
+        host("light")
+        host("large")
+        wait(4)
+        shot("lock-large-letters")
+        host("normal")
+        wait(3)
+        if unlock.isHittable { unlock.tap(); wait(2) }
         host("match")
         XCTAssertTrue(unlock.waitForNonExistence(timeout: 15), "the right face did not unlock the second time")
         app.terminate()
@@ -158,7 +199,7 @@ final class Shots: XCTestCase {
     }
 
     /// Precise switched off in Settings (this simulator's question has no switch for it), then the
-    /// app's own message in three languages.
+    /// app's own message, and its way to the settings.
     func testApproximateLocation() {
         open()
         let allow = alertButton(["Allow While Using App"])
@@ -194,6 +235,12 @@ final class Shots: XCTestCase {
         ask.tap()
         wait(8)
         shot("message", countWindows: false)
+        let open = app.webViews.buttons["Open phone settings"]
+        XCTAssertTrue(open.exists, "no button to the settings")
+        open.tap()
+        wait(5)
+        shot("message-settings", countWindows: false)
+        XCTAssertEqual(settings.state, .runningForeground, "the settings did not open")
         app.terminate()
     }
 
