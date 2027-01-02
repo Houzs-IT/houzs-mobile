@@ -170,7 +170,7 @@ test("Houzs Venture: what its system does not have is not promised, and who rece
   assert.ok(!page("houzs-venture").includes("Request account removal"));
   has(page("houzs-venture"), "it@houzscentury.com", "Vercel", "ElevenLabs", "Messenger", "related company");
   has(notice("houzs-venture"), "voice notes", "nota suara", "语音留言");
-  has(read("docs/store-forms.md"), "Until there is, the privacy page gives the email only");
+  has(read("docs/store-forms.md"), "Until it is there, the ready reply for Apple 5.1.1(v) may not be used");
 });
 
 test("the two Hookka apps are not called separate systems", () => {

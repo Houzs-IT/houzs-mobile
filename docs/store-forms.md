@@ -12,18 +12,22 @@ Rule for the web systems behind the apps: a new device permission (camera, locat
 
 ## Houzs Venture: before it can be submitted
 
-Checked on 2 January 2027 against the public code of the Venture Portal (commit `d679969`) and its public pages, without signing in. That system belongs to another team; this repository only holds the app around it. `notReady` in `scripts/lib/listings.mjs` keeps it out of the store folders and the Apple script, and it is not in the iPhone release list (`.github/workflows/ios-release.yml`), until the first six points are done.
+Checked on 2 January 2027 against the public code of the Venture Portal (commits `d679969` and `565217c`) and its public pages, without signing in. That system belongs to another team; this repository only holds the app around it. `notReady` in `scripts/lib/listings.mjs` keeps it out of the store folders and the Apple script, and it is not in the iPhone release list (`.github/workflows/ios-release.yml`), until the first three points are done.
 
-1. **Demo copy.** A separate copy of the system with invented data only, and a review sign-in for it: no code, no forced password change, clock-in from any place, a payslip, a claim, a customer conversation that sends nothing outside. The live system holds real finance, pay and customer records, so no reviewer may ever be given a sign-in to it.
-2. **Privacy.** The system's own privacy page speaks to customers only. Somebody at the company has to confirm that `docs/privacy/houzs-venture.html` says what the system does with staff data.
-3. **Removing an account.** There is no "Request account removal" in the system (the other apps have one). Until there is, the privacy page gives the email only, and the ready reply for Apple 5.1.1(v) may not be used.
-4. **Lasting address.** The app opens `venture-portal-chi.vercel.app`, a free address of the hosting company. Put the system on an address the group owns first: the address is inside the app, so changing it later needs a new app version on every phone. Change it in `apps.tsv`, `capacitor.config.json`, `www/index.html`, `docs/privacy.mjs` and this folder, then `node shared/sync.mjs`.
-5. **Permission letter** from HOUZS Venture Holding Sdn Bhd (see Refusals, 5.2.1), and its own confirmation of the company name and the icon.
-6. **Agreement about changes.** The rule above ("Rule for the web systems") has to hold for a system we do not run: a new phone permission or a new receiver of data is told to us before it goes live.
-7. **Files.** Stored files are fetched from the file storage by the page, so the storage has to allow the app's address to read them. If it does not, Android says the file could not be opened. Not tried: it needs a sign-in.
-8. **Reporting.** Staff exchange messages with customers and there is no way to report or block a person. Apple 1.2 and Google may ask for one.
-9. **Alerts.** The system's alerts use the browser's own push, which an app of this kind does not have. They do not arrive in the app; the phone relay (`push-relay/`) has no entry for this system.
-10. **Links in emails** (invitation, new password) open in the phone's browser, not in the app. The person then signs in to the app with the new password.
+1. **Demo copy.** A separate copy of the system with invented data only, and a review sign-in for it: no code, no forced password change, clock-in from any place, a payslip, a claim, a customer conversation that sends nothing outside. The app opens one address only, so signing in at `erp.houzsventure.com` with the review account has to lead to the demo copy; a demo on another address cannot be reached from the app. The live system holds real finance, pay and customer records, so no reviewer may ever be given a sign-in to it.
+2. **Privacy.** The system's own privacy page speaks to customers only, and it names Houzs Century Sdn Bhd, while the system itself and our page name HOUZS Venture Holding Sdn Bhd. Somebody at the company has to say which company is responsible for the data, and confirm that `docs/privacy/houzs-venture.html` says what the system does with staff data and who receives it.
+3. **Permission letter** from HOUZS Venture Holding Sdn Bhd (see Refusals, 5.2.1), and its own confirmation of the company name and the icon.
+
+Wanted, but neither store has to wait for it:
+
+4. **Removing an account.** There is no "Request account removal" in the system (the other apps have one). The company makes every account and the privacy page gives an email for removal, so this does not stop Google. Ask for it before Apple. Until it is there, the ready reply for Apple 5.1.1(v) may not be used.
+5. **Agreement about changes.** The rule above ("Rule for the web systems") has to hold for a system we do not run: a new phone permission or a new receiver of data is told to us before it goes live.
+6. **Files.** Stored files are fetched from the file storage by the page. The system's own notes say the storage allows `erp.houzsventure.com`. Not tried: it needs a sign-in, so open a receipt and a PDF on Android in the demo copy.
+7. **Reporting.** Staff exchange messages with customers and there is no way to report or block a person. Apple 1.2 and Google may ask for one.
+8. **Alerts.** The system's alerts use the browser's own push, which an app of this kind does not have. They do not arrive in the app; the phone relay (`push-relay/`) has no entry for this system.
+9. **Links in emails** (invitation, new password) open in the phone's browser, not in the app. The person then signs in to the app with the new password.
+
+The address: on 2 January 2027 `erp.houzsventure.com`, on the company's own domain, and the hosting company's free address `venture-portal-chi.vercel.app` both gave the same build of the system. The app opens the first. It is inside the app, so changing it later needs a new app version on every phone.
 
 ## Before submitting
 
@@ -363,7 +367,7 @@ For all seven: data is collected; it is encrypted in transit; none is "shared" (
 | App activity: other user-generated content | yes | yes | yes | yes | yes | yes | yes |
 | App info and performance: crash logs, diagnostics | yes | yes | yes | yes | yes | yes | yes |
 
-Required or optional: name, sign-in data, app interactions and diagnostics are required; files, photos, videos, messages and recordings are optional (sent only when added). Clock-in selfie: required in Hookka Worker, Houzs HR, Houzs Venture, Houzs ERP and The Conts. Clock-in location: required in Hookka Worker and Houzs HR; saved when available in Houzs ERP, The Conts and Houzs Venture.
+Required or optional: name, sign-in data, app interactions and diagnostics are required; files, photos, videos, messages and recordings are optional (sent only when added). Clock-in selfie: required in Hookka Worker, Houzs HR, Houzs ERP and The Conts, and in Houzs Venture when HR's setting asks for it (answer required). Clock-in location: required in Hookka Worker and Houzs HR; saved when available in Houzs ERP, The Conts and Houzs Venture.
 
 Account creation: the company creates the accounts; an invited person only chooses a password. Answer the data deletion questions and give the `#delete` link of the app's privacy page.
 

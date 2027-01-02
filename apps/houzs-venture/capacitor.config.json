@@ -3,9 +3,9 @@
   "appName": "Houzs Venture",
   "webDir": "www",
   "server": {
-    "url": "https://venture-portal-chi.vercel.app",
+    "url": "https://erp.houzsventure.com",
     "allowNavigation": [
-      "venture-portal-chi.vercel.app"
+      "erp.houzsventure.com"
     ],
     "errorPath": "index.html"
   },

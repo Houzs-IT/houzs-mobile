@@ -147,11 +147,11 @@ const APPS = {
   },
   // No "Request account removal" in this system yet, so removal is by email only.
   'houzs-venture': {
-    attendance: true,
-    name: 'Houzs Venture', url: 'https://venture-portal-chi.vercel.app', who: staffOf.venture, permission: ['camera, microphone and location', 'kamera, mikrofon dan lokasi'], hosts: 'Vercel, Cloudflare',
+    attendance: true, date: { en: '2 January 2027', ms: '2 Januari 2027' },
+    name: 'Houzs Venture', url: 'https://erp.houzsventure.com', who: staffOf.venture, permission: ['camera, microphone and location', 'kamera, mikrofon dan lokasi'], hosts: 'Vercel, Cloudflare',
     items: [
       account,
-      { en: ['Pay, bank account and ID', 'Your employment details, payslips, commission, bank account, identity card number and tax and statutory numbers. If your role includes HR, payroll or finance, the same details of other people.'], ms: ['Gaji, akaun bank dan pengenalan', 'Butiran pekerjaan, slip gaji, komisen, akaun bank, nombor kad pengenalan serta nombor cukai dan berkanun anda. Jika peranan anda merangkumi HR, gaji atau kewangan, butiran yang sama bagi orang lain.'] },
+      { en: ['Pay, bank account and ID', 'Your phone number, address, emergency contact, employment details, payslips, commission, bank account, identity card number and tax and statutory numbers. If your role includes HR, payroll or finance, the same details of other people.'], ms: ['Gaji, akaun bank dan pengenalan', 'Nombor telefon, alamat, orang untuk dihubungi semasa kecemasan, butiran pekerjaan, slip gaji, komisen, akaun bank, nombor kad pengenalan serta nombor cukai dan berkanun anda. Jika peranan anda merangkumi HR, gaji atau kewangan, butiran yang sama bagi orang lain.'] },
       { en: ['Work records', `Attendance, leave, overtime and claims, and the sales orders, customer, finance, hiring and marketing records your role allows, ${contactsEn} customers and job applicants in them.`], ms: ['Rekod kerja', `Kehadiran, cuti, kerja lebih masa dan tuntutan, serta rekod pesanan jualan, pelanggan, kewangan, pengambilan pekerja dan pemasaran yang dibenarkan oleh peranan anda, ${contactsMs} pelanggan dan pemohon kerja di dalamnya.`] },
       { en: ['Health information', 'Medical certificates and medical claims you submit, only to process your leave or claim. If your role approves them, those of other people.'], ms: ['Maklumat kesihatan', 'Sijil cuti sakit dan tuntutan perubatan yang anda hantar, hanya untuk memproses cuti atau tuntutan anda. Jika peranan anda meluluskannya, dokumen orang lain juga.'] },
       { en: ['Messages with customers', 'What you write to and receive from customers through WhatsApp, Messenger and Instagram, with photos, videos, voice notes and files. Other staff who are given access can read it.'], ms: ['Mesej dengan pelanggan', 'Apa yang anda tulis kepada dan terima daripada pelanggan melalui WhatsApp, Messenger dan Instagram, bersama gambar, video, nota suara dan fail. Kakitangan lain yang diberi akses boleh membacanya.'] },
@@ -163,7 +163,7 @@ const APPS = {
     ],
     ai: { en: 'It reads documents you choose to scan and, where the company turns on automatic replies, receives the customer conversation needed to answer. Voice notes may be turned into text by ElevenLabs (United States).', ms: 'Ia membaca dokumen yang anda pilih untuk diimbas dan, apabila syarikat menghidupkan balasan automatik, menerima perbualan pelanggan yang diperlukan untuk menjawab. Nota suara mungkin ditukar kepada teks oleh ElevenLabs (Amerika Syarikat).' },
     extra: { en: 'Meta (WhatsApp, Messenger and Instagram) carries the messages you exchange with customers. Payroll and statutory details are given to government bodies such as KWSP, PERKESO and LHDN, and to the bank that pays salaries, as the law and your employment require.', ms: 'Meta (WhatsApp, Messenger dan Instagram) menghantar mesej antara anda dengan pelanggan. Butiran gaji dan berkanun diberikan kepada badan kerajaan seperti KWSP, PERKESO dan LHDN, serta kepada bank yang membayar gaji, seperti yang dikehendaki oleh undang-undang dan pekerjaan anda.' },
-    note: { en: 'Customers: the notice about your own data is at <a href="https://venture-portal-chi.vercel.app/privacy">venture-portal-chi.vercel.app/privacy</a>.', ms: 'Pelanggan: notis tentang data anda sendiri ada di <a href="https://venture-portal-chi.vercel.app/privacy">venture-portal-chi.vercel.app/privacy</a>.' },
+    note: { en: 'Customers: the notice about your own data is at <a href="https://erp.houzsventure.com/privacy">erp.houzsventure.com/privacy</a>.', ms: 'Pelanggan: notis tentang data anda sendiri ada di <a href="https://erp.houzsventure.com/privacy">erp.houzsventure.com/privacy</a>.' },
   },
 }
 
@@ -172,7 +172,7 @@ const list = (rows) => `<ul>\n${rows.map(([k, v]) => `<li><strong>${k}:</strong>
 
 const TEXT = {
   en: (a) => `<h1>${a.name} — Privacy Policy</h1>
-<p>Effective date: ${DATE.en} · <a href="#ms">Bahasa Malaysia</a></p>
+<p>Effective date: ${(a.date ?? DATE).en} · <a href="#ms">Bahasa Malaysia</a></p>
 <p><strong>${a.name}</strong> is ${a.who.en}. It opens the company system at ${a.url}. Accounts are created and removed by the company; there is no public sign-up.</p>
 <h2>What the app collects, and why</h2>
 ${list([...a.items, logs].map((i) => i.en))}
@@ -193,7 +193,7 @@ ${a.extra ? `<li>${a.extra.en}</li>\n` : ''}</ul>
 ${a.note ? `<p>${a.note.en}</p>\n` : ''}<h2>Children</h2>
 <p>This app is for ${a.partners ? 'staff and authorised delivery partners' : 'employees'} only and is not directed at children.</p>`,
   ms: (a) => `<h1>${a.name} — Dasar Privasi</h1>
-<p>Tarikh berkuat kuasa: ${DATE.ms} · <a href="#en">English</a></p>
+<p>Tarikh berkuat kuasa: ${(a.date ?? DATE).ms} · <a href="#en">English</a></p>
 <p><strong>${a.name}</strong> ialah ${a.who.ms}. Ia membuka sistem syarikat di ${a.url}. Akaun dibuka dan ditutup oleh syarikat; tiada pendaftaran awam.</p>
 <h2>Data yang dikumpul, dan sebabnya</h2>
 ${list([...a.items, logs].map((i) => i.ms))}

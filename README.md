@@ -12,7 +12,7 @@ automatically, so the shell only changes when permissions or icons change.
 | The Conts ERP | com.theconts.erp | erp.theconts.com |
 | Houzs HR | com.houzscentury.hr | hrms.houzscentury.com |
 | Connects | com.houzscentury.connect | chat.houzscentury.com |
-| Houzs Venture (not ready to submit, see docs/store-forms.md) | com.houzsventure.portal | venture-portal-chi.vercel.app |
+| Houzs Venture (not ready to submit, see docs/store-forms.md) | com.houzsventure.portal | erp.houzsventure.com |
 
 Build: JDK 21 + Android SDK, `cd apps/<app>/android && ./gradlew bundleRelease`.
 Signing reads `~/Desktop/houzs-mobile/signing/keystore.properties` (never committed).

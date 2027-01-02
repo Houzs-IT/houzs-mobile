@@ -25,7 +25,7 @@
     <p lang="ms">Pelayan membalas dengan ralat. Sila cuba lagi selepas beberapa minit.</p>
     <p lang="zh-Hans">服务器返回错误。请过几分钟再试。</p>
   </div>
-  <a href="https://venture-portal-chi.vercel.app">Try again / Cuba lagi / 再试一次</a>
+  <a href="https://erp.houzsventure.com">Try again / Cuba lagi / 再试一次</a>
 </main>
 <script>
   // iOS also opens this page when a page load is merely cancelled, so go back as soon as the server answers.
@@ -34,14 +34,14 @@
   var back = false;
   try { back = Date.now() - Number(sessionStorage.getItem("shellReturned")) < 30000; } catch (e) {}
   function check() {
-    fetch("https://venture-portal-chi.vercel.app", { mode: "no-cors", cache: "no-store" }).then(function () {
+    fetch("https://erp.houzsventure.com", { mode: "no-cors", cache: "no-store" }).then(function () {
       if (back) {
         document.getElementById("offline").hidden = true;
         document.getElementById("refused").hidden = false;
         return;
       }
       try { sessionStorage.setItem("shellReturned", String(Date.now())); } catch (e) {}
-      location.replace("https://venture-portal-chi.vercel.app");
+      location.replace("https://erp.houzsventure.com");
     }, function () { back = false; setTimeout(check, 5000); });
   }
   check();
