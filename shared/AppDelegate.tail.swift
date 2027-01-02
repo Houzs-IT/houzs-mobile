@@ -158,6 +158,8 @@ final class AppLock: NSObject {
     private var started = false
     /// The scene's window. The application itself has none once an app uses scenes.
     private weak var appWindow: UIWindow?
+    /// Wrong tries and closed prompts since the last unlock, said in one line above the button.
+    private var told = ""
     private var appName: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "" }
 
     /// Called with the window of each scene that connects. A system can drop the scene of an app in
@@ -204,7 +206,8 @@ final class AppLock: NSObject {
     private func hide() {
         guard shade == nil, secured(), let scene = appWindow?.windowScene else { return }
         let screen = UIViewController()
-        screen.view.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
+        // The colour of the unlock screen, which may come up in its place on the return.
+        screen.view.backgroundColor = LockViewController.page
         let window = UIWindow(windowScene: scene)
         window.windowLevel = .alert + 1
         window.rootViewController = screen
@@ -215,6 +218,8 @@ final class AppLock: NSObject {
 
     @objc private func returning() {
         if cover != nil {
+            // Face ID may have been switched on or off in Settings.
+            tell(told)
             if secured() { askWhenActive = true } else { unlock() }
         } else if let since = leftAt, now() - since >= limit {
             lock()
@@ -245,6 +250,7 @@ final class AppLock: NSObject {
         appWindow?.accessibilityElementsHidden = true
         let screen = LockViewController()
         screen.name = appName
+        screen.way = LockWay.here()
         screen.unlock = { [weak self] in self?.ask() }
         let window = UIWindow(windowScene: scene)
         window.windowLevel = .alert + 1
@@ -257,17 +263,35 @@ final class AppLock: NSObject {
         guard cover != nil, context == nil else { return }
         let current = LAContext()
         context = current
+        tell("")
         current.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock \(appName)") { [weak self] success, error in
             DispatchQueue.main.async {
                 guard let self = self, self.context === current else { return }
                 self.context = nil
-                if success || (error as? LAError)?.code == .passcodeNotSet { self.unlock() }
+                let code = (error as? LAError)?.code
+                if success || code == .passcodeNotSet { self.unlock() } else { self.stillLocked(code) }
             }
         }
     }
 
+    private func stillLocked(_ code: LAError.Code?) {
+        if LockWay.tooManyTries() {
+            tell("Too many tries. Use your \(UIDevice.current.model) passcode.")
+        } else if code == .authenticationFailed {
+            tell("That did not match. Tap the button to try again.")
+        } else if code != .systemCancel && code != .appCancel {
+            tell("Still locked. Tap the button to try again.")
+        }
+    }
+
+    private func tell(_ text: String) {
+        told = text
+        (cover?.rootViewController as? LockViewController)?.say(text, way: LockWay.here())
+    }
+
     private func unlock() {
         askWhenActive = false
+        told = ""
         appWindow?.accessibilityElementsHidden = false
         cover?.isHidden = true
         cover = nil
@@ -275,47 +299,208 @@ final class AppLock: NSObject {
     }
 }
 
+/// What the button opens on this phone. It never names a sensor the phone does not have, or one the
+/// person has not set up or has not allowed for this app.
+enum LockWay {
+    case face, touch, passcode
+
+    static func here() -> LockWay {
+        let context = LAContext()
+        guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil) else { return .passcode }
+        switch context.biometryType {
+        case .faceID: return .face
+        case .touchID: return .touch
+        default: return .passcode
+        }
+    }
+
+    static func tooManyTries() -> Bool {
+        var error: NSError?
+        let ready = LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error)
+        return !ready && error?.code == LAError.Code.biometryLockout.rawValue
+    }
+
+    var words: String {
+        switch self {
+        case .face: return "Unlock with Face ID"
+        case .touch: return "Unlock with Touch ID"
+        case .passcode: return "Unlock with passcode"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .face: return "faceid"
+        case .touch: return "touchid"
+        case .passcode: return "lock.fill"
+        }
+    }
+}
+
+/// The app's icon and name, one line of news, and one button.
 final class LockViewController: UIViewController {
+    /// Button and its words on a light phone, then on a dark one.
+    private static let BRAND: [Int] = [0x16695f, 0xffffff, 0x1d7f73, 0xffffff] // sync.mjs puts in each app's own
+    /// White, or the colour of the strip behind the clock.
+    static let page = shade(0xffffff, 0x16181c)
+
     var name = ""
+    var way = LockWay.passcode
     var unlock: (() -> Void)?
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    private let news = UILabel()
+    private let button = UIButton(configuration: .filled())
+    private let parts = UIStackView()
+    private let scroll = UIScrollView()
+    private var standing: [NSLayoutConstraint] = []
+    private var lying: [NSLayoutConstraint] = []
+    private var arranged: CGSize?
+
+    private static func shade(_ light: Int, _ dark: Int) -> UIColor {
+        return UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat(hex >> 16 & 0xff) / 255, green: CGFloat(hex >> 8 & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+        }
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(red: 0x16 / 255, green: 0x18 / 255, blue: 0x1c / 255, alpha: 1)
+        view.backgroundColor = LockViewController.page
         view.accessibilityViewIsModal = true
+
+        let icon = UIImageView()
+        if let url = Bundle.main.url(forResource: "icon", withExtension: "png", subdirectory: "public") {
+            icon.image = UIImage(contentsOfFile: url.path)
+        }
+        icon.layer.cornerRadius = 20
+        icon.layer.cornerCurve = .continuous
+        icon.clipsToBounds = true
+        // A hairline, because some of the icons are as white or as black as the page.
+        let edge = UIView()
+        edge.backgroundColor = LockViewController.shade(0xe0e0e0, 0x45474a)
+        edge.layer.cornerRadius = 21
+        edge.layer.cornerCurve = .continuous
+        edge.addSubview(icon)
+        icon.translatesAutoresizingMaskIntoConstraints = false
 
         let title = UILabel()
         title.text = name
-        title.textColor = .white
-        title.font = .preferredFont(forTextStyle: .title2)
+        title.textColor = LockViewController.shade(0x16181c, 0xffffff)
+        title.font = UIFontMetrics(forTextStyle: .title2).scaledFont(for: .systemFont(ofSize: 24, weight: .semibold))
+        title.adjustsFontForContentSizeCategory = true
+        title.numberOfLines = 0
+        title.textAlignment = .center
+        title.accessibilityTraits = .header
+
+        news.textColor = LockViewController.shade(0x5b6068, 0xb8bcc4)
+        news.font = .preferredFont(forTextStyle: .subheadline)
+        news.adjustsFontForContentSizeCategory = true
+        news.numberOfLines = 0
+        news.textAlignment = .center
+
+        button.addTarget(self, action: #selector(tapped), for: .touchUpInside)
+        button.setContentHuggingPriority(.required, for: .vertical)
+        say("", way: way)
+
+        let head = UIStackView(arrangedSubviews: [edge, title])
+        head.axis = .vertical
+        head.alignment = .center
+        head.spacing = 20
+        // The room above grows, so that the button does not move when the news comes.
+        let foot = UIStackView(arrangedSubviews: [news, button])
+        foot.axis = .vertical
+        foot.spacing = 16
+        let top = UIView()
+        top.addSubview(head)
+        head.translatesAutoresizingMaskIntoConstraints = false
+        parts.addArrangedSubview(top)
+        parts.addArrangedSubview(foot)
+        parts.spacing = 24
+
+        view.addSubview(scroll)
+        scroll.addSubview(parts)
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        parts.translatesAutoresizingMaskIntoConstraints = false
+        let safe = view.safeAreaLayoutGuide
+        let room = scroll.contentLayoutGuide
+        let width = foot.widthAnchor.constraint(equalToConstant: 360)
+        width.priority = .defaultHigh
+        // Very large letters on a small phone need more room than there is.
+        // Above the middle, where iOS draws its own Face ID box over the page.
+        let high = NSLayoutConstraint(item: head, attribute: .centerY, relatedBy: .equal, toItem: top, attribute: .centerY, multiplier: 0.5, constant: 0)
+        high.priority = .defaultHigh
+        standing = [parts.heightAnchor.constraint(greaterThanOrEqualTo: safe.heightAnchor, constant: -48), width, high,
+                    foot.widthAnchor.constraint(lessThanOrEqualTo: parts.widthAnchor)]
+        lying = [parts.heightAnchor.constraint(greaterThanOrEqualTo: safe.heightAnchor, constant: -48),
+                 head.centerYAnchor.constraint(equalTo: top.centerYAnchor),
+                 top.widthAnchor.constraint(equalTo: foot.widthAnchor)]
+        NSLayoutConstraint.activate([
+            edge.widthAnchor.constraint(equalToConstant: 90),
+            edge.heightAnchor.constraint(equalToConstant: 90),
+            icon.topAnchor.constraint(equalTo: edge.topAnchor, constant: 1),
+            icon.bottomAnchor.constraint(equalTo: edge.bottomAnchor, constant: -1),
+            icon.leadingAnchor.constraint(equalTo: edge.leadingAnchor, constant: 1),
+            icon.trailingAnchor.constraint(equalTo: edge.trailingAnchor, constant: -1),
+            head.topAnchor.constraint(greaterThanOrEqualTo: top.topAnchor),
+            head.bottomAnchor.constraint(lessThanOrEqualTo: top.bottomAnchor),
+            head.leadingAnchor.constraint(equalTo: top.leadingAnchor),
+            head.trailingAnchor.constraint(equalTo: top.trailingAnchor),
+            button.heightAnchor.constraint(greaterThanOrEqualToConstant: 54),
+            scroll.topAnchor.constraint(equalTo: safe.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
+            scroll.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
+            parts.topAnchor.constraint(equalTo: room.topAnchor, constant: 24),
+            parts.bottomAnchor.constraint(equalTo: room.bottomAnchor, constant: -24),
+            parts.leadingAnchor.constraint(equalTo: room.leadingAnchor, constant: 24),
+            parts.trailingAnchor.constraint(equalTo: room.trailingAnchor, constant: -24),
+            parts.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor, constant: -48)
+        ])
+        arrange(view.bounds.size)
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        arrange(view.bounds.size)
+    }
+
+    /// Icon above the button, or beside it on a phone held sideways. On a tablet the two stay together.
+    private func arrange(_ size: CGSize) {
+        guard size != arranged else { return }
+        arranged = size
+        let side = size.width > size.height && size.height < 480
+        let margin = min(size.width, size.height) >= 600 ? max(24, size.height * 0.28) : 24
+        scroll.contentInset = UIEdgeInsets(top: margin - 24, left: 0, bottom: margin - 24, right: 0)
+        standing[0].constant = -2 * margin
+        NSLayoutConstraint.deactivate(side ? standing : lying)
+        parts.axis = side ? .horizontal : .vertical
+        parts.alignment = side ? .fill : .center
+        NSLayoutConstraint.activate(side ? lying : standing)
+    }
+
+    func say(_ text: String, way: LockWay) {
+        self.way = way
+        guard isViewLoaded else { return }
+        if !text.isEmpty && text != news.text { UIAccessibility.post(notification: .announcement, argument: text) }
+        // A blank keeps the line's room free.
+        news.text = text.isEmpty ? " " : text
+        news.isAccessibilityElement = !text.isEmpty
 
         var look = UIButton.Configuration.filled()
-        look.title = "Unlock / 解锁"
-        look.baseForegroundColor = .white
-        look.baseBackgroundColor = UIColor(red: 0x2c / 255, green: 0x30 / 255, blue: 0x38 / 255, alpha: 1)
-        look.background.cornerRadius = 8
+        look.title = way.words
+        look.image = UIImage(systemName: way.symbol)
+        look.imagePadding = 12
+        look.baseForegroundColor = LockViewController.shade(LockViewController.BRAND[1], LockViewController.BRAND[3])
+        look.baseBackgroundColor = LockViewController.shade(LockViewController.BRAND[0], LockViewController.BRAND[2])
+        look.background.cornerRadius = 14
         look.cornerStyle = .fixed
-        look.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 32, bottom: 14, trailing: 32)
+        look.contentInsets = NSDirectionalEdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16)
         look.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var text = incoming
             text.font = UIFont.preferredFont(forTextStyle: .headline)
             return text
         }
-        let button = UIButton(configuration: look)
-        button.addTarget(self, action: #selector(tapped), for: .touchUpInside)
-
-        let stack = UIStackView(arrangedSubviews: [title, button])
-        stack.axis = .vertical
-        stack.alignment = .center
-        stack.spacing = 32
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stack)
-        NSLayoutConstraint.activate([
-            stack.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            stack.centerYAnchor.constraint(equalTo: view.centerYAnchor)
-        ])
+        button.configuration = look
     }
 
     @objc private func tapped() { unlock?() }

@@ -44,11 +44,14 @@ final class Shots: XCTestCase {
     }
 
     private var agree: XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'I agree'")).firstMatch }
-    private var unlock: XCUIElement { app.buttons["Unlock / 解锁"] }
+    private var unlock: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Unlock with '")).firstMatch
+    }
 
     /// The simulator counts as having a passcode, so every launch after the first is locked.
     private func passLock() {
         guard unlock.waitForExistence(timeout: 8) else { return }
+        shot("lock")
         host("enroll")
         for _ in 0..<3 where unlock.exists {
             // A sheet asking for the passcode may be up; the cover's button asks again, now with a face.
@@ -111,6 +114,7 @@ final class Shots: XCTestCase {
         XCTAssertTrue(unlock.exists, "a wrong face unlocked")
         // The sheet after a wrong face offers Cancel; the cover's button asks again.
         cancelSheet()
+        shot("lock-cancelled")
         if unlock.waitForExistence(timeout: 5) { unlock.tap() }
         wait(2)
         host("match")
@@ -130,6 +134,21 @@ final class Shots: XCTestCase {
         app.activate()
         XCTAssertTrue(unlock.waitForExistence(timeout: 10), "not locked after five minutes away")
         shot("back-after-5min")
+        // The same screen on a dark phone, held sideways, and with very large letters.
+        host("dark")
+        wait(3)
+        shot("lock-dark")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        wait(4)
+        shot("lock-dark-sideways")
+        XCUIDevice.shared.orientation = .portrait
+        host("light")
+        host("large")
+        wait(4)
+        shot("lock-large-letters")
+        host("normal")
+        wait(3)
+        if unlock.isHittable { unlock.tap(); wait(2) }
         host("match")
         XCTAssertTrue(unlock.waitForNonExistence(timeout: 15), "the right face did not unlock the second time")
         app.terminate()
