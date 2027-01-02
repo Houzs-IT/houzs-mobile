@@ -70,6 +70,11 @@ final class Shots: XCTestCase {
         }
     }
 
+    /// A button that stays pressed is a toggle to the test tool, not a button.
+    private func language(_ name: String) -> XCUIElement {
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
+    }
+
     /// The notice, then the sign-in page, upright and on its side.
     func testPictures() {
         let target = app
@@ -78,12 +83,12 @@ final class Shots: XCTestCase {
         XCTAssertTrue(agree.waitForExistence(timeout: 60), "no first-launch notice")
         wait(3)
         shot("notice")
-        app.webViews.buttons["Melayu"].tap()
+        language("Melayu").tap()
         app.webViews.buttons["Baca semuanya"].tap()
         wait(1)
         shot("notice-malay-full")
         app.webViews.buttons["Ringkaskan"].tap()
-        app.webViews.buttons["English"].tap()
+        language("English").tap()
         agree.tap()
         wait(8)
         XCTAssertFalse(agree.exists, "the notice stayed")
