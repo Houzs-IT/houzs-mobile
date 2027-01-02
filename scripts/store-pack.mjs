@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync, copyFileSync, existsSync, rmSync } from "node:fs";
 import { basename, join, resolve, relative, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { load, problems, fillQr, root } from "./lib/listings.mjs";
+import { load, problems, fillQr, notReady, root } from "./lib/listings.mjs";
 import { appleSets, googleSets, checkSet, png, pngs, defaultDir } from "./lib/pictures.mjs";
 
 const signIn = `The review sign-in. Type it only into the store console. This file is left blank on purpose.
@@ -17,7 +17,7 @@ User name: ______________
 Password / PIN: ______________
 `;
 
-export function pack(out, pictures = defaultDir, all = load()) {
+export function pack(out, pictures = defaultDir, all = load().filter((a) => !notReady[a.dir])) {
   const bad = problems(all);
   const assets = fileURLToPath(new URL("docs/assets/", root));
   const sets = new Map();
@@ -110,6 +110,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(2);
   }
   try {
+    for (const [dir, why] of Object.entries(notReady)) console.log(`Left out ${dir}: ${why}`);
     console.log(`Wrote ${pack(out, pictures)} app folders to ${resolve(out)}`);
   } catch (e) {
     console.error(e.message);

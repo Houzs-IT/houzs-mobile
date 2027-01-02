@@ -1,4 +1,4 @@
-# Builds the six Android apps, unsigned debug builds: no keystore and no secret is read.
+# Builds the seven Android apps, unsigned debug builds: no keystore and no secret is read.
 name: Android build check
 on:
   pull_request:
@@ -31,10 +31,10 @@ jobs:
           cache-dependency-path: |
             apps/*/android/**/*.gradle
             apps/*/android/gradle/wrapper/gradle-wrapper.properties
-      - name: Build all six
+      - name: Build all seven
         run: |
           set -eu
-          for app in hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects; do
+          for app in hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects houzs-venture; do
             echo "::group::$app"
             (
               cd "apps/$app"

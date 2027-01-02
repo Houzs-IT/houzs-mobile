@@ -1,6 +1,6 @@
 # Store listing texts (English)
 
-Six apps, one developer account: Houzs Century Sdn. Bhd. Limits as read from the official pages on 27 December 2026: [Apple name and subtitle](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information) (30 characters each), [Apple promotional text, description and keywords](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information) (170, 4000, 100 bytes), [Google title, short and full description](https://support.google.com/googleplay/android-developer/answer/9859152) (30, 80, 4000).
+Seven apps, one developer account: Houzs Century Sdn. Bhd. Limits as read from the official pages on 27 December 2026: [Apple name and subtitle](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information) (30 characters each), [Apple promotional text, description and keywords](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information) (170, 4000, 100 bytes), [Google title, short and full description](https://support.google.com/googleplay/android-developer/answer/9859152) (30, 80, 4000).
 
 ## Same for every app
 
@@ -10,7 +10,7 @@ Six apps, one developer account: Houzs Century Sdn. Bhd. Limits as read from the
 - Countries: Malaysia only.
 - Support URL: https://houzscentury.com/contact-us/ (opened 27 December 2026; shows an email address and a telephone number).
 - Privacy policy URL: https://houzs-it.github.io/houzs-mobile/privacy/APP.html, written out under each app.
-- Marketing URL: only for the three Houzs apps. hookka.com and theconts.com did not open on 27 December 2026, so leave it empty for the other three.
+- Marketing URL: only for the three Houzs apps. hookka.com and theconts.com did not open on 27 December 2026, so leave it empty for those three. Houzs Venture has no public site of its own, so leave it empty there too.
 - Copyright: the year and the company that owns the system (Apple adds the symbol).
 - Screenshots: use only screens the review account opens. For Houzs ERP leave out Projects; for Connects leave out contacts, payments, campaigns and the dashboard; for The Conts ERP leave out the supply screens.
 - Do not add rankings, "best", prices, emoji, other companies' names in titles or keywords, or anything the app cannot do.
@@ -213,5 +213,42 @@ You can lock the app with your phone's own fingerprint, face or passcode.
 ```
 
 Google short description: For Houzs group staff: customer service inbox, contacts and follow-ups.
+
+Google full description: the Apple description above.
+
+## Houzs Venture
+
+Not ready to submit: see "Houzs Venture: before it can be submitted" in [store-forms.md](store-forms.md).
+
+- Name: Houzs Venture
+- Subtitle: Finance, HR, sales, marketing
+- Promotional text: For staff of HOUZS Venture Holding and its related companies. Clock in, send claims and do your work. Your company creates your account.
+- Keywords: staff,clockin,leave,claims,payslip,approvals,vouchers,commission,leads,hiring
+- Marketing URL: (leave empty)
+- Copyright: 2027 HOUZS Venture Holding Sdn Bhd
+- Privacy policy URL: https://houzs-it.github.io/houzs-mobile/privacy/houzs-venture.html
+
+Apple description:
+
+```text
+Houzs Venture is the staff app of HOUZS Venture Holding Sdn Bhd and its related companies.
+
+It is for company staff only. The company creates each account; there is no public sign-up and nothing is sold in the app.
+
+Sign in with your work email and password to:
+- clock in and out with a selfie and your location
+- apply for leave and overtime, and send claims with photos of receipts
+- read your payslips and save them as PDF
+- reply to customers and follow up sales leads, if you work in sales
+- prepare and approve payment vouchers and open finance reports, if you work in finance
+- manage hiring and staff records, if you work in HR
+- plan marketing work, if you work in marketing
+
+What you see depends on your job.
+
+You can lock the app with your phone's own fingerprint, face or passcode.
+```
+
+Google short description: For HOUZS Venture staff: attendance, claims, sales, finance and marketing.
 
 Google full description: the Apple description above.

@@ -1,6 +1,6 @@
 # Upload day
 
-One app at a time, in this order: **Houzs ERP**, then Connects, Houzs HR, Hookka Worker, Hookka ERP, The Conts ERP. Send the next one only after the one before is approved. The answers behind every step are in [store-forms.md](store-forms.md) and [store-listings.md](store-listings.md).
+One app at a time, in this order: **Houzs ERP**, then Connects, Houzs HR, Hookka Worker, Hookka ERP, The Conts ERP. Houzs Venture is not ready: see its list in store-forms.md. Send the next one only after the one before is approved. The answers behind every step are in [store-forms.md](store-forms.md) and [store-listings.md](store-listings.md).
 
 Build each review copy again in the month of submission (Houzs ERP: on the day itself, and again before day 14 if the review is still open). Demo dates and payslips are counted from the build day.
 
@@ -15,7 +15,7 @@ The scripts have not met the real App Store Connect or the real pepk yet. Read w
 | # | Who | Step |
 | --- | --- | --- |
 | 1 | Owner | Both developer accounts verified. Back up the signing folder offline. |
-| 2 | Owner | Answer the trader question and, for Hookka and The Conts, sign the authorisation letters. |
+| 2 | Owner | Answer the trader question and, for Hookka, The Conts and Houzs Venture, sign the authorisation letters. |
 | 3 | Owner, then Claude | Make the review accounts and demo data (store-forms.md, "Before submitting"). Hookka: build the review copy again. Make new QR pictures if the copy was rebuilt. |
 | 4 | Claude | Try every line of the review note on a real iPhone, iPad and Android phone, with the owner's sign-in. |
 | 5 | Claude, owner says yes | Merge `feat/shell-1.1` into `main`. The iPhone release runs from `main` only, and until the merge `main` builds version 1.0. |

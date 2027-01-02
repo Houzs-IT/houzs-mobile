@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { createHash, createPrivateKey, sign } from "node:crypto";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { load, problems, fillQr, bytes, root } from "./lib/listings.mjs";
+import { load, problems, fillQr, notReady, bytes, root } from "./lib/listings.mjs";
 import { appleSets, checkSet, pngs, defaultDir } from "./lib/pictures.mjs";
 
 const APPLE = "https://api.appstoreconnect.apple.com";
@@ -376,12 +376,17 @@ export async function main(argv, env = process.env, log = console.log) {
   const apply = args.includes("--apply");
   const names = args.filter((a) => a !== "--apply");
   const all = load();
-  const chosen = names.includes("all") ? all : names.map((n) => all.find((a) => a.dir === n));
+  const chosen = names.includes("all") ? all.filter((a) => !notReady[a.dir]) : names.map((n) => all.find((a) => a.dir === n));
   const missing = ["ASC_KEY_FILE", "ASC_KEY_ID", "ASC_ISSUER_ID"].filter((k) => !env[k]);
   if (!chosen.length || chosen.includes(undefined) || !pictures || missing.length) {
     log(`usage: node scripts/apple-metadata.mjs <${all.map((a) => a.dir).join("|")}|all> [--apply] [--pictures <folder>]`);
     if (missing.length) log(`not set: ${missing.join(", ")}`);
     return 2;
+  }
+  const early = chosen.filter((a) => notReady[a.dir]);
+  if (early.length) {
+    for (const a of early) log(`${a.dir} may not go to a store yet: ${notReady[a.dir]}`);
+    return 1;
   }
   const bad = problems(chosen);
   if (bad.length) {

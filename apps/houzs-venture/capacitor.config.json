@@ -1,0 +1,26 @@
+{
+  "appId": "com.houzsventure.portal",
+  "appName": "Houzs Venture",
+  "webDir": "www",
+  "server": {
+    "url": "https://venture-portal-chi.vercel.app",
+    "allowNavigation": [
+      "venture-portal-chi.vercel.app"
+    ],
+    "errorPath": "index.html"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK"
+    }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "includePlugins": [
+      "@capacitor/filesystem",
+      "@capacitor/file-viewer",
+      "@capacitor/share"
+    ]
+  }
+}

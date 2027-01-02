@@ -4,7 +4,7 @@ on:
     inputs:
       apps:
         description: "space separated app folders"
-        default: "hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects"
+        default: "hookka-worker hookka-erp houzs-erp conts-erp houzs-hr connects houzs-venture"
       pictures:
         description: "also run the apps on simulators"
         type: boolean

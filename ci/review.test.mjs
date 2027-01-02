@@ -4,15 +4,16 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { consentFor } from "../shared/consent.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-const apps = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"];
-const located = ["hookka-worker", "houzs-erp", "conts-erp", "houzs-hr"];
+const apps = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects", "houzs-venture"];
+const located = ["hookka-worker", "houzs-erp", "conts-erp", "houzs-hr", "houzs-venture"];
 const SITE = "https://site.test";
 const tick = () => new Promise((r) => setTimeout(r, 10));
 
 /** shell.js in a page of the site, with what it sent where. */
-function page({ platform = "ios", type = "application/pdf", disposition = "", end = "", refused = false, onLine = true } = {}) {
+function page({ platform = "ios", type = "application/pdf", disposition = "", end = "", refused = false, onLine = true, app } = {}) {
   const went = [], fetched = [], opened = [], outside = [], written = [], listeners = {};
   const at = Object.assign(new URL(`${SITE}/orders`), { assign: (u) => went.push(u) });
   const element = () => {
@@ -32,7 +33,8 @@ function page({ platform = "ios", type = "application/pdf", disposition = "", en
   class FileReader {
     readAsDataURL() { this.result = "data:x;base64,AA=="; setTimeout(() => this.onload(), 0); }
   }
-  vm.runInNewContext(read("shared/shell.js"), {
+  const code = read("shared/shell.js").replace("var APP = null;", () => `var APP = ${app ? JSON.stringify(consentFor(app, "https://elsewhere.test")) : "null"};`);
+  vm.runInNewContext(code, {
     window, navigator: { onLine }, location: at, FileReader, Blob,
     document: { createElement: element, body: element(), addEventListener: (t, fn) => (listeners[t] = fn) },
     fetch: async (url, options) => {
@@ -66,6 +68,23 @@ test("iPhone: a file from the site goes to the viewer, fetched once and signed i
   const link = page();
   assert.equal(await link.click(`${SITE}/api/documents/3/download`), true);
   assert.deepEqual([link.went.length, link.opened.length, link.fetched.length], [0, 1, 1]);
+});
+
+test("iPhone: Houzs Venture's exports and stored files go to the viewer, its pages do not", async () => {
+  for (const url of ["/files/claims/a/b", "/daily-bank/export?format=pdf", "/payments/voucher-doc?id=1", "/my-payslip/2026-09-01", "/member/crm-media/5"]) {
+    const s = page({ app: "houzs-venture" });
+    s.window.open(url, "_blank");
+    await tick();
+    assert.deepEqual([s.went, s.opened.length], [[], 1], url);
+    const other = page({ app: "houzs-hr" });
+    other.window.open(url, "_blank");
+    assert.deepEqual(other.went, [url], `${url} in another app`);
+  }
+  for (const url of ["/invoices/7", "/statements/7/print", "/payments/requests", "/my-payslip"]) {
+    const s = page({ app: "houzs-venture" });
+    s.window.open(url, "_blank");
+    assert.deepEqual(s.went, [url], url);
+  }
 });
 
 test("iPhone: a page of the site still navigates, and another site still opens outside", async () => {

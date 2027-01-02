@@ -5,7 +5,7 @@ import { consentFor } from "./consent.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, "utf8");
-const located = ["hookka-worker", "houzs-erp", "conts-erp", "houzs-hr"];
+const located = ["hookka-worker", "houzs-erp", "conts-erp", "houzs-hr", "houzs-venture"];
 const check = process.argv.includes("--check");
 let stale = 0;
 function put(path, text) {
@@ -14,7 +14,7 @@ function put(path, text) {
   console.log((check ? "differs: " : "wrote ") + path);
   if (!check) { mkdirSync(dirname(root + path), { recursive: true }); writeFileSync(root + path, text); }
 }
-for (const app of ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"]) {
+for (const app of ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects", "houzs-venture"]) {
   const base = `apps/${app}/`;
   const server = JSON.parse(read(base + "capacitor.config.json")).server.url;
   const slot = "var APP = null;";
