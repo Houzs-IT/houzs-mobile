@@ -7,7 +7,7 @@ import vm from "node:vm";
 import { consentFor } from "../shared/consent.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-const apps = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"];
+const apps = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects", "houzs-venture"];
 const server = (app) => JSON.parse(read(`apps/${app}/capacitor.config.json`)).server.url;
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
@@ -63,7 +63,7 @@ test("the Face ID text says what the lock does", () => {
 });
 
 test("an iPhone app that may record a video says why it wants the microphone", () => {
-  for (const app of ["hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"]) {
+  for (const app of ["hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects", "houzs-venture"]) {
     assert.match(read(`apps/${app}/ios/App/App/Info.plist`), /<key>NSMicrophoneUsageDescription<\/key>\s*<string>[^<]{10,}<\/string>/, app);
   }
 });
@@ -92,7 +92,7 @@ test("an Android web view too old for the helper script is said, not passed over
 test("each iPhone privacy manifest declares what the store form's Apple table says", () => {
   const forms = read("docs/store-forms.md");
   const table = forms.slice(forms.indexOf("## Apple: App Privacy"), forms.indexOf("## Google Play: Data safety"));
-  const order = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"];
+  const order = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects", "houzs-venture"];
   const rows = {
     Name: "Name", "Email Address": "EmailAddress", "Phone Number": "PhoneNumber", "Physical Address": "PhysicalAddress",
     "User ID": "UserID", Contacts: "Contacts", "Photos or Videos": "PhotosorVideos", "Audio Data": "AudioData",
@@ -166,6 +166,13 @@ test("the listings and review notes promise only what the reviewer can reach", (
   has(section("docs/store-forms.md", "### Houzs HR", "### Connects"), "Every function of the staff app is open", "needs a PDF or Word file");
 });
 
+test("Houzs Venture: what its system does not have is not promised, and who receives data is named", () => {
+  assert.ok(!page("houzs-venture").includes("Request account removal"));
+  has(page("houzs-venture"), "it@houzscentury.com", "Vercel", "ElevenLabs", "Messenger", "related company");
+  has(notice("houzs-venture"), "voice notes", "nota suara", "语音留言");
+  has(read("docs/store-forms.md"), "Until it is there, the ready reply for Apple 5.1.1(v) may not be used");
+});
+
 test("the two Hookka apps are not called separate systems", () => {
   const note = section("docs/store-forms.md", "### Hookka Worker", "### Hookka ERP");
   assert.ok(!note.includes("separate app and system"));
@@ -183,7 +190,7 @@ test("each review note says which promised parts the review account cannot open"
 
 test("an app that asks for precise location has a reason for Google", () => {
   const reasons = section("docs/store-forms.md", "### Precise location declaration", "## Notes for the reviewer");
-  const names = { "hookka-worker": "Hookka Worker", "hookka-erp": "Hookka ERP", "houzs-erp": "Houzs ERP", "conts-erp": "The Conts ERP", "houzs-hr": "Houzs HR", connects: "Connects" };
+  const names = { "hookka-worker": "Hookka Worker", "hookka-erp": "Hookka ERP", "houzs-erp": "Houzs ERP", "conts-erp": "The Conts ERP", "houzs-hr": "Houzs HR", connects: "Connects", "houzs-venture": "Houzs Venture" };
   for (const app of apps) {
     const asks = read(`apps/${app}/android/app/src/main/AndroidManifest.xml`).includes("ACCESS_FINE_LOCATION");
     assert.equal(reasons.includes(`| ${names[app]} |`), asks, app);

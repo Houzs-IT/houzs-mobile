@@ -10,6 +10,11 @@ export const apps = read("apps.tsv").trim().split("\n").map((l) => {
   return { dir, id, name };
 });
 
+/** Apps that may not go to a store yet, and why. Take a line out only when docs/store-forms.md says it is done. */
+export const notReady = {
+  "houzs-venture": "no demo copy with invented data, so no review sign-in, and the other points under \"Houzs Venture: before it can be submitted\" in docs/store-forms.md",
+};
+
 /** "## Title" sections of a markdown text, by title. */
 function sections(md, level = "##") {
   const out = {};

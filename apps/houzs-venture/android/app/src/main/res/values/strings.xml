@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Houzs Venture</string>
+    <string name="title_activity_main">Houzs Venture</string>
+    <string name="package_name">com.houzsventure.portal</string>
+    <string name="custom_url_scheme">com.houzsventure.portal</string>
+</resources>

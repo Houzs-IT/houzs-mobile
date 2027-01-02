@@ -86,8 +86,8 @@ test("a key reaches only its own system's apps", async () => {
   nothingLeft(providers);
 });
 
-test("the apps the relay serves are exactly the ones the repository builds", () => {
-  const built = readFileSync(new URL("../../apps.tsv", import.meta.url), "utf8").trim().split("\n").map((l) => l.split("\t")[1]);
+test("the apps the relay serves are the ones the repository builds, but for Houzs Venture, whose system sends no phone alerts", () => {
+  const built = readFileSync(new URL("../../apps.tsv", import.meta.url), "utf8").trim().split("\n").map((l) => l.split("\t")[1]).filter((id) => id !== "com.houzsventure.portal");
   assert.deepEqual(Object.values(CALLERS).flatMap((c) => c.apps).sort(), built.sort());
 });
 

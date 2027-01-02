@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { consentFor, VERSION } from "../shared/consent.mjs";
 
 const source = readFileSync(new URL("../shared/shell.js", import.meta.url), "utf8");
-const apps = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects"];
+const apps = ["hookka-worker", "hookka-erp", "houzs-erp", "conts-erp", "houzs-hr", "connects", "houzs-venture"];
 const server = (app) => JSON.parse(readFileSync(new URL(`../apps/${app}/capacitor.config.json`, import.meta.url))).server.url;
 
 // Just enough of a page for the notice.

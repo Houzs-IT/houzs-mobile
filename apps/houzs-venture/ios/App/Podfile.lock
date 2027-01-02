@@ -1,0 +1,61 @@
+PODS:
+  - Capacitor (8.7.2):
+    - CapacitorCordova
+  - CapacitorCordova (8.7.2)
+  - CapacitorFilesystem (8.1.7):
+    - Capacitor
+    - IONFilesystemLib (= 2.0.1)
+  - CapacitorFileViewer (2.0.6):
+    - Capacitor
+    - IONFileViewerLib (~> 2.0.0)
+  - CapacitorGeolocation (8.2.7):
+    - Capacitor
+    - IONGeolocationLib (= 3.0.0)
+  - CapacitorShare (8.0.4):
+    - Capacitor
+  - IONFilesystemLib (2.0.1)
+  - IONFileViewerLib (2.0.0)
+  - IONGeolocationLib (3.0.0)
+
+DEPENDENCIES:
+  - "Capacitor (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorFilesystem (from `../../node_modules/@capacitor/filesystem`)"
+  - "CapacitorFileViewer (from `../../node_modules/@capacitor/file-viewer`)"
+  - "CapacitorGeolocation (from `../../node_modules/@capacitor/geolocation`)"
+  - "CapacitorShare (from `../../node_modules/@capacitor/share`)"
+
+SPEC REPOS:
+  trunk:
+    - IONFilesystemLib
+    - IONFileViewerLib
+    - IONGeolocationLib
+
+EXTERNAL SOURCES:
+  Capacitor:
+    :path: "../../node_modules/@capacitor/ios"
+  CapacitorCordova:
+    :path: "../../node_modules/@capacitor/ios"
+  CapacitorFilesystem:
+    :path: "../../node_modules/@capacitor/filesystem"
+  CapacitorFileViewer:
+    :path: "../../node_modules/@capacitor/file-viewer"
+  CapacitorGeolocation:
+    :path: "../../node_modules/@capacitor/geolocation"
+  CapacitorShare:
+    :path: "../../node_modules/@capacitor/share"
+
+SPEC CHECKSUMS:
+  Capacitor: 756f613756c20a647389107138cfcfa797224cb0
+  CapacitorCordova: 2fb63c8d99489b99c7ffd547d8ed2274a3ea47e1
+  CapacitorFilesystem: 12a2ec0013f4fc6a8fcaee8f4cea9d5a498a91d0
+  CapacitorFileViewer: 80395b8a35cac437f0d11b09459bf57527ec4fa3
+  CapacitorGeolocation: 4cbb1ae18c9cd0e053cdc6955fe3ae0874975fe7
+  CapacitorShare: 6b4a66fd5e3426e375cf188abe4f651f04092f0a
+  IONFilesystemLib: 306469e4c563f61de82d7bca2bbfed9e64d1b2d2
+  IONFileViewerLib: 665aa5918754112a5c1bba18860aa78c830c961e
+  IONGeolocationLib: a125d4f91ea353652026e5da6e5bee0414a57d37
+
+PODFILE CHECKSUM: 998093e139c85a9066ab363882060ec1a428e481
+
+COCOAPODS: 1.17.0

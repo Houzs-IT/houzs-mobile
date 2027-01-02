@@ -78,6 +78,20 @@ const APPS = {
     },
     ai: AI,
   },
+  "houzs-venture": {
+    data: {
+      en: "It uses your sign-in details; your employment and payroll details, identity card number and bank account; health information such as medical certificates you submit; your work records, including customer contacts and conversations and the finance records your role allows; the camera and files, for your clock-in selfie, claim receipts, documents and photos and videos for customers; the microphone, for voice notes and the sound when you record a video; and your location when you clock in or out." + CLOSED.en,
+      ms: "Ia menggunakan butiran log masuk anda; butiran pekerjaan dan gaji, nombor kad pengenalan dan akaun bank anda; maklumat kesihatan seperti sijil cuti sakit yang anda hantar; rekod kerja anda, termasuk maklumat hubungan dan perbualan pelanggan serta rekod kewangan yang dibenarkan oleh peranan anda; kamera dan fail, untuk swafoto daftar masuk, resit tuntutan, dokumen serta gambar dan video untuk pelanggan; mikrofon, untuk nota suara dan bunyi apabila anda merakam video; serta lokasi anda semasa daftar masuk atau keluar kerja." + CLOSED.ms,
+      zh: "本应用会使用您的登录资料；雇佣和薪资资料、身份证号码和银行账户；您提交的病假单等健康信息；您的工作记录（包括客户的联系方式和对话，以及您的职务允许查看的财务记录）；相机和文件（打卡自拍、报销收据、文件，以及发给客户的照片和视频）；麦克风（语音留言，以及录制视频时录音）；以及上下班打卡时的位置。" + CLOSED.zh,
+    },
+    ai: {
+      en: AI.en + " Voice notes may be turned into text by ElevenLabs, also in the United States.",
+      ms: AI.ms + " Nota suara mungkin ditukar kepada teks oleh ElevenLabs, juga di Amerika Syarikat.",
+      zh: AI.zh + "语音留言可能由同在美国的 ElevenLabs 转成文字。",
+    },
+    // Its exports, documents and stored files have no /api/ and no file name at the end.
+    files: "^/files/|/export$|-doc$|^/my-payslip/|^/member/crm-media/|^/marketing/products/pdf$|^/attendance/close/register$|^/hr-costing/payroll/[^/]+/(bank-transfer|statutory)$",
+  },
 };
 
 /** What shell.js needs for one app. `server` is the app's own server.url. */
@@ -88,6 +102,7 @@ export function consentFor(app, server) {
     version: VERSION,
     host: new URL(server).hostname,
     privacy: `https://houzs-it.github.io/houzs-mobile/privacy/${app}.html`,
+    ...(a.files ? { files: a.files } : {}),
     parts: ["en", "ms", "zh"].map((l) => ({ lang: l === "zh" ? "zh-Hans" : l, staff: STAFF[l], data: a.data[l], ai: a.ai[l] })),
   };
 }

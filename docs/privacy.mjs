@@ -7,6 +7,7 @@ const HOUZS = 'Houzs Century Sdn. Bhd. (202201031135)'
 const HOOKKA = 'Hookka Industries Sdn Bhd (202501060540)'
 const HOOKKA_FACTORY = 'Hookka Manufacturing Sdn Bhd (202501018549)'
 const CONTS = 'The Conts Sdn Bhd (202301027399)'
+const VENTURE = 'HOUZS Venture Holding Sdn Bhd (202501008262)'
 
 const account = {
   en: ['Account data', 'Your name, work email, password and account or employee number, to sign you in and to know which records are yours.'],
@@ -41,6 +42,7 @@ const staffOf = {
   other: (c) => ({ en: `an internal business application of ${c} for its own staff. The app is published by its related company, ${HOUZS}`, ms: `aplikasi perniagaan dalaman ${c} untuk kakitangannya sendiri. Aplikasi ini diterbitkan oleh syarikat berkaitannya, ${HOUZS}` }),
   houzsPartners: { en: `an internal business application operated by ${HOUZS} for staff and authorised delivery partners of the company and its related companies`, ms: `aplikasi perniagaan dalaman yang dikendalikan oleh ${HOUZS} untuk kakitangan dan rakan penghantaran yang diberi kuasa bagi syarikat ini dan syarikat berkaitannya` },
   hookka: { en: `an internal business application of ${HOOKKA} for its own staff and the staff of its related company ${HOOKKA_FACTORY}. The app is published by their related company, ${HOUZS}`, ms: `aplikasi perniagaan dalaman ${HOOKKA} untuk kakitangannya sendiri dan kakitangan syarikat berkaitannya ${HOOKKA_FACTORY}. Aplikasi ini diterbitkan oleh syarikat berkaitan mereka, ${HOUZS}` },
+  venture: { en: `an internal business application of ${VENTURE} for its own staff and the staff of its related companies. The app is published by its related company, ${HOUZS}`, ms: `aplikasi perniagaan dalaman ${VENTURE} untuk kakitangannya sendiri dan kakitangan syarikat berkaitannya. Aplikasi ini diterbitkan oleh syarikat berkaitannya, ${HOUZS}` },
 }
 
 const APPS = {
@@ -143,6 +145,26 @@ const APPS = {
     extra: { en: 'WhatsApp (Meta) carries the messages you exchange with customers.', ms: 'WhatsApp (Meta) menghantar mesej antara anda dengan pelanggan.' },
     note: { en: 'Customers: the notice about your own data is at <a href="https://chat.houzscentury.com/privacy">chat.houzscentury.com/privacy</a>.', ms: 'Pelanggan: notis tentang data anda sendiri ada di <a href="https://chat.houzscentury.com/privacy">chat.houzscentury.com/privacy</a>.' },
   },
+  // No "Request account removal" in this system yet, so removal is by email only.
+  'houzs-venture': {
+    attendance: true, date: { en: '2 January 2027', ms: '2 Januari 2027' },
+    name: 'Houzs Venture', url: 'https://erp.houzsventure.com', who: staffOf.venture, permission: ['camera, microphone and location', 'kamera, mikrofon dan lokasi'], hosts: 'Vercel, Cloudflare',
+    items: [
+      account,
+      { en: ['Pay, bank account and ID', 'Your phone number, address, emergency contact, employment details, payslips, commission, bank account, identity card number and tax and statutory numbers. If your role includes HR, payroll or finance, the same details of other people.'], ms: ['Gaji, akaun bank dan pengenalan', 'Nombor telefon, alamat, orang untuk dihubungi semasa kecemasan, butiran pekerjaan, slip gaji, komisen, akaun bank, nombor kad pengenalan serta nombor cukai dan berkanun anda. Jika peranan anda merangkumi HR, gaji atau kewangan, butiran yang sama bagi orang lain.'] },
+      { en: ['Work records', `Attendance, leave, overtime and claims, and the sales orders, customer, finance, hiring and marketing records your role allows, ${contactsEn} customers and job applicants in them.`], ms: ['Rekod kerja', `Kehadiran, cuti, kerja lebih masa dan tuntutan, serta rekod pesanan jualan, pelanggan, kewangan, pengambilan pekerja dan pemasaran yang dibenarkan oleh peranan anda, ${contactsMs} pelanggan dan pemohon kerja di dalamnya.`] },
+      { en: ['Health information', 'Medical certificates and medical claims you submit, only to process your leave or claim. If your role approves them, those of other people.'], ms: ['Maklumat kesihatan', 'Sijil cuti sakit dan tuntutan perubatan yang anda hantar, hanya untuk memproses cuti atau tuntutan anda. Jika peranan anda meluluskannya, dokumen orang lain juga.'] },
+      { en: ['Messages with customers', 'What you write to and receive from customers through WhatsApp, Messenger and Instagram, with photos, videos, voice notes and files. Other staff who are given access can read it.'], ms: ['Mesej dengan pelanggan', 'Apa yang anda tulis kepada dan terima daripada pelanggan melalui WhatsApp, Messenger dan Instagram, bersama gambar, video, nota suara dan fail. Kakitangan lain yang diberi akses boleh membacanya.'] },
+      meetingsItem,
+      { en: ['Use of the app', 'Which screens you open and when you were last in the app, to keep the system secure and working well.'], ms: ['Penggunaan aplikasi', 'Skrin yang anda buka dan bila kali terakhir anda menggunakan aplikasi, untuk memastikan sistem selamat dan berjalan dengan baik.'] },
+      { en: ['Camera and files', 'Takes your selfie when you clock in or out, and takes or attaches photos, videos and files, such as claim receipts, leave documents, payment documents and pictures for customers. They are uploaded to the company system.'], ms: ['Kamera dan fail', 'Mengambil swafoto anda semasa daftar masuk atau keluar kerja, serta mengambil atau melampirkan gambar, video dan fail, seperti resit tuntutan, dokumen cuti, dokumen bayaran dan gambar untuk pelanggan. Semuanya dimuat naik ke sistem syarikat.'] },
+      { en: ['Microphone', 'Used only while you record a voice note or a video. The recording is sent when you send it.'], ms: ['Mikrofon', 'Digunakan hanya semasa anda merakam nota suara atau video. Rakaman dihantar apabila anda menghantarnya.'] },
+      { en: ['Location', `Read when you clock in or out, to compare it with your work place, and saved with that attendance record. ${noBg.en}`], ms: ['Lokasi', `Dibaca semasa anda daftar masuk atau keluar kerja, untuk dibandingkan dengan tempat kerja anda, dan disimpan bersama rekod kehadiran itu. ${noBg.ms}`] },
+    ],
+    ai: { en: 'It reads documents you choose to scan and, where the company turns on automatic replies, receives the customer conversation needed to answer. Voice notes may be turned into text by ElevenLabs (United States).', ms: 'Ia membaca dokumen yang anda pilih untuk diimbas dan, apabila syarikat menghidupkan balasan automatik, menerima perbualan pelanggan yang diperlukan untuk menjawab. Nota suara mungkin ditukar kepada teks oleh ElevenLabs (Amerika Syarikat).' },
+    extra: { en: 'Meta (WhatsApp, Messenger and Instagram) carries the messages you exchange with customers. Payroll and statutory details are given to government bodies such as KWSP, PERKESO and LHDN, and to the bank that pays salaries, as the law and your employment require.', ms: 'Meta (WhatsApp, Messenger dan Instagram) menghantar mesej antara anda dengan pelanggan. Butiran gaji dan berkanun diberikan kepada badan kerajaan seperti KWSP, PERKESO dan LHDN, serta kepada bank yang membayar gaji, seperti yang dikehendaki oleh undang-undang dan pekerjaan anda.' },
+    note: { en: 'Customers: the notice about your own data is at <a href="https://erp.houzsventure.com/privacy">erp.houzsventure.com/privacy</a>.', ms: 'Pelanggan: notis tentang data anda sendiri ada di <a href="https://erp.houzsventure.com/privacy">erp.houzsventure.com/privacy</a>.' },
+  },
 }
 
 const mail = (a) => `<a href="mailto:it@houzscentury.com?subject=${encodeURIComponent('Data request - ' + a.name)}">it@houzscentury.com</a>`
@@ -150,7 +172,7 @@ const list = (rows) => `<ul>\n${rows.map(([k, v]) => `<li><strong>${k}:</strong>
 
 const TEXT = {
   en: (a) => `<h1>${a.name} — Privacy Policy</h1>
-<p>Effective date: ${DATE.en} · <a href="#ms">Bahasa Malaysia</a></p>
+<p>Effective date: ${(a.date ?? DATE).en} · <a href="#ms">Bahasa Malaysia</a></p>
 <p><strong>${a.name}</strong> is ${a.who.en}. It opens the company system at ${a.url}. Accounts are created and removed by the company; there is no public sign-up.</p>
 <h2>What the app collects, and why</h2>
 ${list([...a.items, logs].map((i) => i.en))}
@@ -158,7 +180,7 @@ ${list([...a.items, logs].map((i) => i.en))}
 <h2>Who receives it</h2>
 <p>Data is used only to run company operations. It is not sold and is not used for advertising or tracking. Staff of the company and its related companies${a.partners ? ', and authorised delivery partners,' : ''} see what their role allows. These service providers handle data for us:</p>
 <ul>
-<li><strong>Hosting, database, email and error monitoring providers</strong>, such as Cloudflare and Supabase.</li>
+<li><strong>Hosting, database, email and error monitoring providers</strong>, such as ${a.hosts ?? 'Cloudflare'} and Supabase.</li>
 <li><strong>AI services</strong> (Anthropic, United States). ${a.ai ? a.ai.en + ' ' : ''}When an authorised member of staff asks an AI assistant about company records, the records needed for the answer are sent to that service.</li>
 ${a.extra ? `<li>${a.extra.en}</li>\n` : ''}</ul>
 <p>Some of these providers store or process data outside Malaysia, mainly in Singapore and the United States.</p>
@@ -167,11 +189,11 @@ ${a.extra ? `<li>${a.extra.en}</li>\n` : ''}</ul>
 <h2>How long it is kept</h2>
 <p>Records are kept while they are needed for company operations, and for as long as employment, tax and accounting law requires.</p>
 <h2 id="delete">Your choices, and deleting your account or data</h2>
-<p>Permission for the ${a.permission[0]} can be switched off at any time in your phone settings${a.permission[0].includes('microphone') ? ', where your phone shows it' : ''}; the features that need it then stop working. To ask for a copy or correction of your data, to limit how it is used or withdraw consent, or to have your account and data deleted, email ${mail(a)}. You can also use "Request account removal" ${a.removal.en}; it sends your request to ${a.removal.toHr ? 'HR' : 'IT'} and removes nothing by itself. Records the law requires the company to keep are kept until that period ends.</p>
+<p>Permission for the ${a.permission[0]} can be switched off at any time in your phone settings${a.permission[0].includes('microphone') ? ', where your phone shows it' : ''}; the features that need it then stop working. To ask for a copy or correction of your data, to limit how it is used or withdraw consent, or to have your account and data deleted, email ${mail(a)}.${a.removal ? ` You can also use "Request account removal" ${a.removal.en}; it sends your request to ${a.removal.toHr ? 'HR' : 'IT'} and removes nothing by itself.` : ''} Records the law requires the company to keep are kept until that period ends.</p>
 ${a.note ? `<p>${a.note.en}</p>\n` : ''}<h2>Children</h2>
 <p>This app is for ${a.partners ? 'staff and authorised delivery partners' : 'employees'} only and is not directed at children.</p>`,
   ms: (a) => `<h1>${a.name} — Dasar Privasi</h1>
-<p>Tarikh berkuat kuasa: ${DATE.ms} · <a href="#en">English</a></p>
+<p>Tarikh berkuat kuasa: ${(a.date ?? DATE).ms} · <a href="#en">English</a></p>
 <p><strong>${a.name}</strong> ialah ${a.who.ms}. Ia membuka sistem syarikat di ${a.url}. Akaun dibuka dan ditutup oleh syarikat; tiada pendaftaran awam.</p>
 <h2>Data yang dikumpul, dan sebabnya</h2>
 ${list([...a.items, logs].map((i) => i.ms))}
@@ -179,7 +201,7 @@ ${list([...a.items, logs].map((i) => i.ms))}
 <h2>Siapa yang menerimanya</h2>
 <p>Data digunakan hanya untuk menjalankan operasi syarikat. Data tidak dijual dan tidak digunakan untuk pengiklanan atau penjejakan. Kakitangan syarikat dan syarikat berkaitannya${a.partners ? ', serta rakan penghantaran yang diberi kuasa,' : ''} melihat apa yang dibenarkan oleh peranan mereka. Pembekal perkhidmatan ini mengendalikan data bagi pihak kami:</p>
 <ul>
-<li><strong>Pembekal pengehosan, pangkalan data, e-mel dan pemantauan ralat</strong>, seperti Cloudflare dan Supabase.</li>
+<li><strong>Pembekal pengehosan, pangkalan data, e-mel dan pemantauan ralat</strong>, seperti ${a.hosts ?? 'Cloudflare'} dan Supabase.</li>
 <li><strong>Perkhidmatan AI</strong> (Anthropic, Amerika Syarikat). ${a.ai ? a.ai.ms + ' ' : ''}Apabila kakitangan yang diberi kuasa bertanya kepada pembantu AI tentang rekod syarikat, rekod yang diperlukan untuk menjawab dihantar kepada perkhidmatan itu.</li>
 ${a.extra ? `<li>${a.extra.ms}</li>\n` : ''}</ul>
 <p>Sebahagian pembekal ini menyimpan atau memproses data di luar Malaysia, terutamanya di Singapura dan Amerika Syarikat.</p>
@@ -188,7 +210,7 @@ ${a.extra ? `<li>${a.extra.ms}</li>\n` : ''}</ul>
 <h2>Tempoh data disimpan</h2>
 <p>Rekod disimpan selagi diperlukan untuk operasi syarikat, dan selama tempoh yang dikehendaki oleh undang-undang pekerjaan, cukai dan perakaunan.</p>
 <h2 id="padam">Pilihan anda, dan memadam akaun atau data</h2>
-<p>Kebenaran untuk ${a.permission[1]} boleh dimatikan pada bila-bila masa dalam tetapan telefon anda${a.permission[1].includes('mikrofon') ? ', jika telefon anda memaparkannya' : ''}; fungsi yang memerlukannya akan berhenti. Untuk meminta salinan atau pembetulan data anda, mengehadkan penggunaannya atau menarik balik persetujuan, atau memadam akaun dan data anda, e-mel ${mail(a)}. Anda juga boleh menggunakan "Request account removal" ${a.removal.ms}; ia menghantar permintaan anda kepada ${a.removal.toHr ? 'HR' : 'IT'} dan tidak memadam apa-apa dengan sendirinya. Rekod yang wajib disimpan oleh syarikat di sisi undang-undang disimpan sehingga tempoh itu tamat.</p>
+<p>Kebenaran untuk ${a.permission[1]} boleh dimatikan pada bila-bila masa dalam tetapan telefon anda${a.permission[1].includes('mikrofon') ? ', jika telefon anda memaparkannya' : ''}; fungsi yang memerlukannya akan berhenti. Untuk meminta salinan atau pembetulan data anda, mengehadkan penggunaannya atau menarik balik persetujuan, atau memadam akaun dan data anda, e-mel ${mail(a)}.${a.removal ? ` Anda juga boleh menggunakan "Request account removal" ${a.removal.ms}; ia menghantar permintaan anda kepada ${a.removal.toHr ? 'HR' : 'IT'} dan tidak memadam apa-apa dengan sendirinya.` : ''} Rekod yang wajib disimpan oleh syarikat di sisi undang-undang disimpan sehingga tempoh itu tamat.</p>
 ${a.note ? `<p>${a.note.ms}</p>\n` : ''}<h2>Kanak-kanak</h2>
 <p>Aplikasi ini untuk ${a.partners ? 'kakitangan dan rakan penghantaran yang diberi kuasa' : 'pekerja'} sahaja dan tidak ditujukan kepada kanak-kanak.</p>`,
 }

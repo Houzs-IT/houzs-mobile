@@ -254,11 +254,12 @@
   function isFile(url) { return /^(blob|data):/i.test(url); }
   // An iPhone shows a PDF or picture in place of the app's screen, with no way back. On our sites
   // those are under /api/ or end like a file name. Android downloads them and the page stays.
+  // APP.files: where else an app's own site serves files (shared/consent.mjs).
   function takesScreen(url) {
     var u = new URL(url, location.href);
     var cap = window.Capacitor;
     return !!cap && !!cap.getPlatform && cap.getPlatform() === "ios" && u.origin === location.origin &&
-      (/^\/api\//.test(u.pathname) || /\.(pdf|png|jpe?g|gif|webp|heic|svg|csv|txt|xlsx?|docx?|pptx?|zip|mp4|mov|m4a|mp3)$/i.test(u.pathname));
+      (/^\/api\//.test(u.pathname) || !!(APP && APP.files && new RegExp(APP.files).test(u.pathname)) || /\.(pdf|png|jpe?g|gif|webp|heic|svg|csv|txt|xlsx?|docx?|pptx?|zip|mp4|mov|m4a|mp3)$/i.test(u.pathname));
   }
   function handle() { return { closed: false, close: function () {}, focus: function () {}, print: function () {}, addEventListener: function () {} }; }
   var nativeOpen = window.open;

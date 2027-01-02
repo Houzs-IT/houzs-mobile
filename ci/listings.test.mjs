@@ -6,9 +6,9 @@ import { load, problems, bytes } from "../scripts/lib/listings.mjs";
 
 const md = (f) => readFileSync(new URL(`../docs/${f}`, import.meta.url), "utf8");
 
-test("all six apps have every field within its limit", () => {
+test("all seven apps have every field within its limit", () => {
   const all = load();
-  assert.equal(all.length, 6);
+  assert.equal(all.length, 7);
   assert.deepEqual(problems(all), []);
 });
 

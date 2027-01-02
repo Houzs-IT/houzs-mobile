@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pack } from "../scripts/store-pack.mjs";
-import { load } from "../scripts/lib/listings.mjs";
+import { load, notReady } from "../scripts/lib/listings.mjs";
 import { appleSets, googleSets } from "../scripts/lib/pictures.mjs";
 import { fakePictures, fakePng } from "./fake-pictures.mjs";
 
@@ -15,7 +15,10 @@ test("writes a folder per app, keeps a filled-in sign-in, refuses bad pictures",
   const out = join(tmp, "out");
   for (const app of load()) fakePictures(pictures, app.dir, [...appleSets, ...googleSets]);
 
+  // Houzs Venture is not ready for a store, so it gets no folder and holds nobody up.
+  assert.deepEqual(Object.keys(notReady), ["houzs-venture"]);
   assert.equal(pack(out, pictures), 6);
+  assert.ok(!readdirSync(out).includes("houzs-venture"));
   const apple = join(out, "hookka-worker", "apple");
   assert.equal(readFileSync(join(apple, "01-name.txt"), "utf8"), "Hookka Worker\n");
   assert.equal(readdirSync(join(apple, "screenshots", "iphone")).length, 5);
