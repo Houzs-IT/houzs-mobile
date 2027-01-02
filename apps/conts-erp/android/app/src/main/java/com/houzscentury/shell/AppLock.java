@@ -90,7 +90,7 @@ public final class AppLock implements DefaultLifecycleObserver {
     private boolean asking;
     /** The system prompt failed for a reason other than being closed, so use the plain PIN screen. */
     private boolean pinOnly;
-    /** Wrong tries since the last unlock. */
+    /** Wrong tries in the prompt that was opened last. */
     private int misses;
     /** After too many of them the sensor stops reading for a while, so only the PIN is offered. */
     private boolean tooMany;
@@ -281,6 +281,7 @@ public final class AppLock implements DefaultLifecycleObserver {
             return;
         }
         tell("");
+        misses = 0;
         asking = true;
         prompt.authenticate(info.build());
     }
@@ -294,6 +295,7 @@ public final class AppLock implements DefaultLifecycleObserver {
             return;
         }
         tell("");
+        misses = 0;
         asking = true;
         pin.launch(intent);
     }
@@ -302,7 +304,6 @@ public final class AppLock implements DefaultLifecycleObserver {
         locked = false;
         askOnResume = false;
         pinOnly = false;
-        misses = 0;
         tooMany = false;
         told = "";
         web.setVisibility(View.VISIBLE);
@@ -463,7 +464,6 @@ public final class AppLock implements DefaultLifecycleObserver {
             bars.setAppearanceLightNavigationBars(!dark());
         }
 
-
         /** Changes only what is new, so that TalkBack reads it out and keeps its place. */
         void say(String text) {
             news.setText(text);
@@ -541,7 +541,10 @@ public final class AppLock implements DefaultLifecycleObserver {
                 box.setGravity(Gravity.CENTER);
                 int width = phone.screenWidthDp >= 408 ? dp(360) : LayoutParams.MATCH_PARENT;
                 // On a phone the button is at the bottom, where the thumb is; on a tablet it stays near the name.
-                box.addView(head, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, large ? 0 : 1));
+                // The name stands high, clear of the phone's own fingerprint box, which covers the lower half.
+                if (!large) box.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 0, 1));
+                box.addView(head, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+                if (!large) box.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 0, 3));
                 box.addView(foot, new LinearLayout.LayoutParams(width, LayoutParams.WRAP_CONTENT));
             }
             // Very large letters on a small phone need more room than there is.

@@ -56,6 +56,8 @@ test("Android: the rules of the lock are unchanged", () => {
   assert.match(code, /cover\.setCancelable\(false\);[\s\S]*?moveTaskToBack\(true\)/);
   // A window of its own covers a picker the page left open.
   assert.match(code, /cover = new ComponentDialog\(activity/);
+  // "That did not match" is about this prompt, not about one that was closed before.
+  assert.equal(code.match(/misses = 0;\n\s*asking = true;/g).length, 2);
   // The sensor is named only after the phone said that a finger is set up.
   assert.match(code, /hasEnrolledFingerprints\(\)\) return Way\.FINGERPRINT;/);
 });
