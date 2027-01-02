@@ -84,7 +84,7 @@ Sign-in: enter the employee number and 6-digit PIN. A forgotten PIN is reset fro
 - Selfie and location clock-in: Home > Clock in. The front camera opens for a selfie, then location is read. Both are needed. Being away from the factory does not stop the clock-in; it is marked for the office.
 - QR scan: Home > SCAN JOB CARD, then point the camera at the attached sample QR: ______________ (scan with this button in the app; the phone's own camera opens a web browser instead).
 - Document: Pay > "Save payslip as PDF" opens this month's payslip (the month marked "now") inside the app.
-- Print: on that payslip tap "Print, save" at the top to open the phone's print sheet.
+- Print: on that payslip tap "Print" at the top (older versions: "Print, save") to open the phone's print sheet.
 - Report a message or person: on Home, open the notice "Welcome to the demo factory"; "Report message" and "Report this person" are under it.
 - App lock: after the first launch, close the app completely and open it again (or leave it for 5 minutes). The phone asks for Face ID, Touch ID, fingerprint or passcode. A phone with no passcode is not locked. The app receives only yes or no.
 - Offline page: turn on airplane mode, close the app and open it again. The app shows its own "Cannot reach the server" page with a Try again button. (If the site has a saved copy on the phone, that may show instead.)

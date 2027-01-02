@@ -21,6 +21,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -72,11 +73,12 @@ public final class AppLock implements DefaultLifecycleObserver {
     private static final String STATE = "com.houzscentury.shell.AppLock";
     private static final String LEFT_AT = "leftAt";
     private static final int DARK = Color.rgb(0x16, 0x18, 0x1c);
-    /** Button and its words on a light phone, then on a dark one. */
-    private static final int[] BRAND = {0x1e6f80, 0xffffff, 0x2b93a8, 0x0b1020}; // sync.mjs puts in each app's own
+    /** Button, its words, the ring around the round one and the words below, on a light phone, then on a dark one. */
+    private static final int[] BRAND = {0x1e6f80, 0xffffff, 0xe0f0f3, 0x1e6f80, 0x2b93a8, 0x0b1020, 0x142c33, 0x3ba6bc}; // sync.mjs puts in each app's own
 
-    private static final String CLOSED = "Still locked. Tap the button to try again.";
-    private static final String NO_MATCH = "That did not match. Tap the button to try again.";
+    private static final String QUIET = "Locked to keep your work private";
+    private static final String CLOSED = "Still locked. Try again.";
+    private static final String NO_MATCH = "That did not match. Try again.";
     private static final String TOO_MANY = "Too many tries. Use your phone's PIN or pattern.";
     private static final String NO_SENSOR = "The sensor is not working now. Use your phone's PIN or pattern.";
 
@@ -259,6 +261,11 @@ public final class AppLock implements DefaultLifecycleObserver {
     }
 
     private void ask() {
+        ask(false);
+    }
+
+    /** With pinFirst the phone goes straight to its PIN, which the other prompt also takes, one step later. */
+    private void ask(boolean pinFirst) {
         if (!locked) return;
         if (!secured()) {
             unlock();
@@ -269,9 +276,9 @@ public final class AppLock implements DefaultLifecycleObserver {
             askPin();
             return;
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            info.setAllowedAuthenticators(tooMany ? BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            info.setAllowedAuthenticators(tooMany || pinFirst ? BiometricManager.Authenticators.DEVICE_CREDENTIAL
                 : BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
-        } else if (!tooMany && BiometricManager.from(activity).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+        } else if (!tooMany && !pinFirst && BiometricManager.from(activity).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
                 == BiometricManager.BIOMETRIC_SUCCESS) {
             // Before Android 11 one prompt cannot offer both reliably, so the PIN has its own button.
             info.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
@@ -337,7 +344,7 @@ public final class AppLock implements DefaultLifecycleObserver {
             return;
         }
 
-        screen = new LockScreen(activity, appName(), v -> ask());
+        screen = new LockScreen(activity, appName());
         screen.refresh();
         cover = new ComponentDialog(activity, android.R.style.Theme_DeviceDefault_NoActionBar);
         cover.setTitle(appName());
@@ -410,19 +417,19 @@ public final class AppLock implements DefaultLifecycleObserver {
             ? Way.FACE : Way.EITHER;
     }
 
-    /** The app's icon and name, one line of news, and one button. Drawn anew when the phone turns, folds or changes its theme. */
+    /** The app's icon and name, one line of news, the large round button and the same in words. Drawn anew when the phone turns, folds or changes its theme. */
     private final class LockScreen extends FrameLayout {
 
         private final CharSequence name;
-        private final OnClickListener open;
         private TextView news;
+        private FrameLayout round;
         private LinearLayout foot;
+        private int roundSize;
         private Way shown;
 
-        LockScreen(Context context, CharSequence name, OnClickListener open) {
+        LockScreen(Context context, CharSequence name) {
             super(context);
             this.name = name;
-            this.open = open;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) setForceDarkAllowed(false);
             ViewCompat.setOnApplyWindowInsetsListener(this, (view, windowInsets) -> {
                 Insets in = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
@@ -466,11 +473,23 @@ public final class AppLock implements DefaultLifecycleObserver {
 
         /** Changes only what is new, so that TalkBack reads it out and keeps its place. */
         void say(String text) {
-            news.setText(text);
-            if (way() == shown) return;
+            news.setText(text.isEmpty() ? QUIET : text);
+            if (way() != shown) fill();
+        }
+
+        private int brand(int which) {
+            return 0xff000000 | BRAND[which + (dark() ? 4 : 0)];
+        }
+
+        /** The buttons, for what this phone can do now. */
+        private void fill() {
             shown = way();
-            foot.removeViewAt(1);
-            foot.addView(button(shown), under(16));
+            round.removeAllViews();
+            round.addView(roundButton(shown), new LayoutParams(dp(roundSize), dp(roundSize), Gravity.CENTER));
+            foot.removeAllViews();
+            foot.addView(button(shown), under(0));
+            // Where the button itself already opens the PIN there is nothing else to offer.
+            if (shown != Way.PIN) foot.addView(pinButton(), under(6));
         }
 
         void refresh() {
@@ -478,7 +497,9 @@ public final class AppLock implements DefaultLifecycleObserver {
             Configuration phone = getResources().getConfiguration();
             boolean side = phone.screenWidthDp > phone.screenHeightDp && phone.screenHeightDp < 480;
             boolean large = Math.min(phone.screenWidthDp, phone.screenHeightDp) >= 600;
-            int ink = dark() ? Color.WHITE : DARK;
+            int ink = dark() ? Color.rgb(0xf4, 0xf5, 0xf6) : Color.rgb(0x14, 0x18, 0x1a);
+            // The drawing is 156 wide; a small phone or one held sideways has less room.
+            roundSize = side ? 104 : phone.screenHeightDp < 600 ? 124 : 156;
 
             ImageView icon = new ImageView(getContext());
             try (InputStream file = getContext().getAssets().open("public/icon.png")) {
@@ -491,12 +512,12 @@ public final class AppLock implements DefaultLifecycleObserver {
             icon.setOutlineProvider(new ViewOutlineProvider() {
                 @Override
                 public void getOutline(View view, Outline outline) {
-                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(20));
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(18));
                 }
             });
             // A hairline, because some of the icons are as white or as black as the page.
             GradientDrawable edge = new GradientDrawable();
-            edge.setCornerRadius(dp(20));
+            edge.setCornerRadius(dp(18));
             edge.setStroke(Math.max(1, dp(1)), dark() ? 0x33ffffff : 0x1f000000);
             FrameLayout framed = new FrameLayout(getContext());
             framed.addView(icon, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
@@ -507,44 +528,51 @@ public final class AppLock implements DefaultLifecycleObserver {
             TextView title = new TextView(getContext());
             title.setText(name);
             title.setTextColor(ink);
-            title.setTextSize(24);
-            title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            title.setTextSize(26);
+            title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
             title.setGravity(Gravity.CENTER);
             ViewCompat.setAccessibilityHeading(title, true);
-
-            LinearLayout head = column();
-            head.addView(framed, new LinearLayout.LayoutParams(dp(88), dp(88)));
-            head.addView(title, under(20));
 
             // Two lines are kept free, so that nothing moves when the news comes.
             news = new TextView(getContext());
             news.setMinLines(2);
-            news.setText(told);
-            news.setTextColor(dark() ? Color.rgb(0xb8, 0xbc, 0xc4) : Color.rgb(0x5b, 0x60, 0x68));
-            news.setTextSize(15);
-            news.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+            news.setText(told.isEmpty() ? QUIET : told);
+            news.setTextColor(dark() ? Color.rgb(0xa9, 0xb0, 0xb8) : Color.rgb(0x56, 0x60, 0x66));
+            news.setTextSize(16);
+            news.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
             news.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
 
+            LinearLayout head = column();
+            head.addView(framed, new LinearLayout.LayoutParams(dp(76), dp(76)));
+            head.addView(title, under(20));
+            head.addView(news, under(2));
+            round = new FrameLayout(getContext());
             foot = column();
-            foot.addView(news, under(0));
-            shown = way();
-            foot.addView(button(shown), under(16));
+            fill();
 
             LinearLayout box = new LinearLayout(getContext());
-            box.setPadding(dp(24), dp(24), dp(24), dp(24));
             if (side) {
+                box.setPadding(dp(24), dp(12), dp(24), dp(12));
                 box.setGravity(Gravity.CENTER);
+                LinearLayout right = column();
+                right.addView(round, under(0));
+                right.addView(foot, under(12));
                 box.addView(head, new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
-                box.addView(foot, new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
+                box.addView(right, new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
             } else {
+                box.setPadding(dp(24), dp(24), dp(24), dp(shown == Way.PIN ? 24 : 12));
                 box.setOrientation(LinearLayout.VERTICAL);
                 box.setGravity(Gravity.CENTER);
                 int width = phone.screenWidthDp >= 408 ? dp(360) : LayoutParams.MATCH_PARENT;
-                // On a phone the button is at the bottom, where the thumb is; on a tablet it stays near the name.
+                // On a phone the button is at the bottom, where the thumb is; on a tablet all stays together.
                 // The name stands high, clear of the phone's own fingerprint box, which covers the lower half.
                 if (!large) box.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 0, 1));
                 box.addView(head, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
-                if (!large) box.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 0, 3));
+                LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(
+                    LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, large ? 0 : 6);
+                middle.topMargin = dp(large ? 28 : 12);
+                middle.bottomMargin = dp(large ? 52 : 20);
+                box.addView(round, middle);
                 box.addView(foot, new LinearLayout.LayoutParams(width, LayoutParams.WRAP_CONTENT));
             }
             // Very large letters on a small phone need more room than there is.
@@ -569,34 +597,53 @@ public final class AppLock implements DefaultLifecycleObserver {
             return place;
         }
 
+        /** TalkBack and a keyboard skip this one: it does the same as the button with words below it. */
+        private View roundButton(Way way) {
+            GradientDrawable ring = new GradientDrawable();
+            ring.setShape(GradientDrawable.OVAL);
+            ring.setColor(brand(2));
+            GradientDrawable disc = new GradientDrawable();
+            disc.setShape(GradientDrawable.OVAL);
+            disc.setColor(brand(0));
+            int edge = dp(roundSize * 22 / 156f);
+            int room = dp(roundSize * 49 / 156f);
+            LayerDrawable all = new LayerDrawable(new Drawable[] {ring, disc, new LineDrawing(way.lines, way == Way.PIN ? 3.5f : 1.5f, brand(1))});
+            all.setLayerInset(1, edge, edge, edge, edge);
+            all.setLayerInset(2, room, room, room, room);
+            View button = new View(getContext());
+            button.setBackground(new RippleDrawable(ColorStateList.valueOf((brand(1) & 0xffffff) | 0x33000000), all, null));
+            button.setOnClickListener(v -> ask());
+            button.setFocusable(false);
+            button.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            return button;
+        }
+
         private View button(Way way) {
-            int fill = 0xff000000 | BRAND[dark() ? 2 : 0];
-            int ink = 0xff000000 | BRAND[dark() ? 3 : 1];
-
-            TextView words = new TextView(getContext());
-            words.setText(way.words);
-            words.setTextColor(ink);
-            words.setTextSize(17);
-            words.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            words.setGravity(Gravity.CENTER);
-            View picture = new View(getContext());
-            picture.setBackground(new LineDrawing(way.lines, way == Way.PIN ? 4 : 2, ink));
-
-            LinearLayout button = new LinearLayout(getContext());
-            button.setGravity(Gravity.CENTER);
-            button.setMinimumHeight(dp(54));
-            button.setPadding(dp(16), dp(12), dp(16), dp(12));
-            LinearLayout.LayoutParams left = new LinearLayout.LayoutParams(dp(22), dp(22));
-            left.setMarginEnd(dp(12));
-            button.addView(picture, left);
-            button.addView(words);
             GradientDrawable shape = new GradientDrawable();
-            shape.setColor(fill);
-            shape.setCornerRadius(dp(14));
-            button.setBackground(new RippleDrawable(ColorStateList.valueOf((ink & 0xffffff) | 0x33000000), shape, null));
-            button.setOnClickListener(open);
+            shape.setColor(brand(0));
+            shape.setCornerRadius(dp(16));
+            return words(way.words, 17, 54, brand(1), shape, v -> ask());
+        }
+
+        private View pinButton() {
+            return words("Use phone PIN", 16, 48, brand(3), null, v -> ask(true));
+        }
+
+        private View words(String text, int size, int height, int ink, Drawable shape, OnClickListener act) {
+            TextView button = new TextView(getContext());
+            button.setText(text);
+            button.setTextColor(ink);
+            button.setTextSize(size);
+            button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            button.setGravity(Gravity.CENTER);
+            button.setMinimumHeight(dp(height));
+            button.setPadding(dp(16), dp(10), dp(16), dp(10));
+            GradientDrawable mask = new GradientDrawable();
+            mask.setColor(Color.WHITE);
+            mask.setCornerRadius(dp(16));
+            button.setBackground(new RippleDrawable(ColorStateList.valueOf((ink & 0xffffff) | 0x33000000), shape, mask));
+            button.setOnClickListener(act);
             button.setFocusable(true);
-            button.setContentDescription(way.words);
             button.setAccessibilityDelegate(new AccessibilityDelegate() {
                 @Override
                 public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {

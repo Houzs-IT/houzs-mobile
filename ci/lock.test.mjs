@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LOCK_COLORS, withLockColors } from "../shared/brand.mjs";
+import { COLORS, withLockColors } from "../shared/brand.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, "utf8");
@@ -22,15 +22,18 @@ function contrast(a, b) {
 }
 
 test("every app's unlock button can be read and stands out, on a light and a dark phone", () => {
-  assert.deepEqual(Object.keys(LOCK_COLORS).sort(), [...apps].sort());
+  assert.deepEqual(Object.keys(COLORS).sort(), [...apps].sort());
   for (const app of apps) {
     for (const [look, page] of [["light", "#ffffff"], ["dark", "#16181c"]]) {
-      const [button, words] = LOCK_COLORS[app][look];
+      const [button, words, pale, link] = COLORS[app][look];
       assert.ok(contrast(button, words) >= 4.5, `${app} ${look}: words on the button`);
       assert.ok(contrast(button, page) >= 3, `${app} ${look}: the button on the page`);
+      assert.ok(contrast(link, page) >= 4.5, `${app} ${look}: links on the page`);
+      assert.ok(contrast(link, look === "light" ? "#f7f8f7" : "#1c1f24") >= 4.5, `${app} ${look}: links on the notice`);
+      assert.ok(contrast(link, pale) >= 3, `${app} ${look}: a picture on its pale square`);
     }
   }
-  for (const [ink, page] of [["#5b6068", "#ffffff"], ["#b8bcc4", "#16181c"]]) assert.ok(contrast(ink, page) >= 4.5);
+  for (const [ink, page] of [["#566066", "#ffffff"], ["#566066", "#f7f8f7"], ["#566066", "#e3e7e6"], ["#a9b0b8", "#16181c"], ["#a9b0b8", "#2c3138"]]) assert.ok(contrast(ink, page) >= 4.5);
 });
 
 test("each app carries its own colours and its own icon", () => {
@@ -58,6 +61,9 @@ test("Android: the rules of the lock are unchanged", () => {
   assert.match(code, /cover = new ComponentDialog\(activity/);
   // "That did not match" is about this prompt, not about one that was closed before.
   assert.equal(code.match(/misses = 0;\n\s*asking = true;/g).length, 2);
+  // The PIN button goes straight to the PIN, and is not there when the main button already does.
+  assert.match(code, /setAllowedAuthenticators\(tooMany \|\| pinFirst \? BiometricManager\.Authenticators\.DEVICE_CREDENTIAL\s*:/);
+  assert.match(code, /if \(shown != Way\.PIN\) foot\.addView\(pinButton\(\)/);
   // The sensor is named only after the phone said that a finger is set up.
   assert.match(code, /hasEnrolledFingerprints\(\)\) return Way\.FINGERPRINT;/);
 });
@@ -71,6 +77,9 @@ test("iPhone: the rules of the lock are unchanged, and Face ID is named only whe
   assert.equal(code.match(/windowLevel = \.alert \+ 1/g).length, 2);
   assert.match(code, /guard context\.canEvaluatePolicy\(\.deviceOwnerAuthenticationWithBiometrics, error: nil\) else \{ return \.passcode \}/);
   assert.match(code, /case \.faceID: return \.face/);
+  // The passcode button asks for the passcode only, and is not there when the main button already does.
+  assert.match(code, /SecAccessControlCreateWithFlags\(nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly, \.devicePasscode, nil\)/);
+  assert.match(code, /passcode\.isHidden = way == \.passcode/);
   // The picture tests find the button by these words.
   assert.equal(code.match(/return "Unlock with [^"]+"/g).length, 3);
   assert.match(read("ci/uitest/Tests/Shots.swift"), /label BEGINSWITH 'Unlock with '/);

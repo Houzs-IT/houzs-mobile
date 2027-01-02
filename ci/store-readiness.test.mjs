@@ -12,11 +12,12 @@ const server = (app) => JSON.parse(read(`apps/${app}/capacitor.config.json`)).se
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
 /** Loads an app's offline page once. `session` survives between loads, as sessionStorage does. */
-async function offlinePage(app, session, { answers = true, at = 0 } = {}) {
+async function offlinePage(app, session, { answers = true, at = 0, onLine = false } = {}) {
   const html = read(`apps/${app}/www/index.html`);
-  const shown = { offline: { hidden: false }, refused: { hidden: true } };
+  const shown = { offline: { hidden: false }, refused: { hidden: true }, what: {} };
   const went = [], waits = [], net = { up: answers };
   vm.runInNewContext(html.split("<script>")[1].split("</script>")[0], {
+    navigator: { onLine },
     fetch: () => (net.up ? Promise.resolve() : Promise.reject(new Error("offline"))),
     location: { replace: (u) => went.push(u) },
     document: { getElementById: (id) => shown[id] },
@@ -40,7 +41,7 @@ test("the offline page returns once by itself, then stops when the server keeps 
     assert.ok(second.html.includes(`<a href="${first.went[0]}">`), `${app}: the button stays`);
     const later = await offlinePage(app, session, { at: 40_000 });
     assert.equal(later.went.length, 1, `${app}: later it tries again`);
-    for (const words of ["Cannot reach the server", "Tidak dapat menghubungi", "连不上网络", "answered with an error", "membalas dengan ralat", "服务器返回错误"]) assert.ok(first.html.includes(words), `${app}: ${words}`);
+    for (const words of ["No internet connection", "opens by itself when you are back online", "answered with an error", ">Try again</a>"]) assert.ok(first.html.includes(words), `${app}: ${words}`);
   }
 });
 
@@ -54,6 +55,13 @@ test("a network that comes back still returns by itself, however soon after the 
   s.waits.shift()();
   await tick();
   assert.equal(s.went.length, 1);
+});
+
+test("the offline page does not say there is no internet when the phone has a network", async () => {
+  const none = await offlinePage("houzs-erp", {}, { answers: false });
+  assert.equal(none.shown.what.textContent, "No internet connection");
+  const other = await offlinePage("houzs-erp", {}, { answers: false, onLine: true });
+  assert.equal(other.shown.what.textContent, "Cannot reach Houzs ERP");
 });
 
 test("the Face ID text says what the lock does", () => {

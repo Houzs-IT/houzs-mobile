@@ -11,6 +11,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.print.PrintManager;
+import android.provider.Settings;
 import android.webkit.URLUtil;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -196,6 +197,18 @@ public class ShellPlugin extends Plugin {
         boolean tell = only && !toldApproximate;
         if (tell) toldApproximate = true;
         call.resolve(new JSObject().put("tell", tell));
+    }
+
+    /** This app's own page in the phone's settings. */
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        Uri app = Uri.fromParts("package", getContext().getPackageName(), null);
+        try {
+            getActivity().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app));
+            call.resolve();
+        } catch (ActivityNotFoundException e) {
+            call.reject("no settings page");
+        }
     }
 
     private boolean allowed(String permission) {

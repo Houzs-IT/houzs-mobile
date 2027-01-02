@@ -25,6 +25,163 @@ const TRIP = {
   zh: "以及在指派给您的送货行程中、应用打开时大约每 25 秒一次",
 };
 
+// The short rows of the first page: [picture, name, what]. The full text below them is opened in place.
+// Each row only shortens what the full text or the app's privacy page says.
+const OPEN_ONLY = { en: "Location, only while the app is open", ms: "Lokasi, hanya semasa aplikasi dibuka", zh: "位置，仅在应用打开时" };
+const ACCOUNT = { en: "Your work account", ms: "Akaun kerja anda", zh: "您的工作账户" };
+const PERSONAL = { en: "Pay and personal details", ms: "Gaji dan butiran peribadi", zh: "薪资和个人资料" };
+const FILMS = { en: "Camera and microphone", ms: "Kamera dan mikrofon", zh: "相机和麦克风" };
+const AI_ROW = {
+  en: ["ai", "AI help", "Some documents, messages and questions are processed by Anthropic in the United States."],
+  ms: ["ai", "Bantuan AI", "Sesetengah dokumen, mesej dan soalan diproses oleh Anthropic di Amerika Syarikat."],
+  zh: ["ai", "AI 协助", "部分文件、信息和提问由美国的 Anthropic 处理。"],
+};
+const ROWS = {
+  "hookka-worker": {
+    en: [
+      ["person", ACCOUNT.en, "Sign-in details, phone number and work records."],
+      ["card", "Pay and leave", "Payslips with your bank account, leave and its reasons, medical leave too."],
+      ["camera", "Camera", "Clock-in selfie, photos of work problems and quality checks, job card QR codes."],
+      ["pin", OPEN_ONLY.en, "When you clock in or out."],
+      ["ai", "AI help", "Company announcements may be translated by Anthropic in the United States."],
+    ],
+    ms: [
+      ["person", ACCOUNT.ms, "Butiran log masuk, nombor telefon dan rekod kerja."],
+      ["card", "Gaji dan cuti", "Slip gaji berserta akaun bank, permohonan cuti dan sebabnya, termasuk cuti sakit."],
+      ["camera", "Kamera", "Swafoto daftar masuk, gambar masalah kerja dan pemeriksaan kualiti, kod QR kad kerja."],
+      ["pin", OPEN_ONLY.ms, "Apabila anda daftar masuk atau keluar kerja."],
+      ["ai", "Bantuan AI", "Pengumuman syarikat mungkin diterjemahkan oleh Anthropic di Amerika Syarikat."],
+    ],
+    zh: [
+      ["person", ACCOUNT.zh, "登录资料、电话号码和工作记录。"],
+      ["card", "薪资和请假", "包含银行账户的工资单、请假申请和原因（包括病假）。"],
+      ["camera", "相机", "打卡自拍、工作问题和质量检查照片、工卡二维码。"],
+      ["pin", OPEN_ONLY.zh, "上下班打卡时。"],
+      ["ai", "AI 协助", "公司公告可能由美国的 Anthropic 翻译。"],
+    ],
+  },
+  "hookka-erp": {
+    en: [
+      ["person", ACCOUNT.en, "Sign-in details and work records, with customer and supplier contacts."],
+      ["mail", "Email", "Email in the mail screen."],
+      ["card", PERSONAL.en, "Pay records, IC or passport numbers and bank accounts your role allows."],
+      ["camera", FILMS.en, "QR codes, photos of quality issues, deliveries and supplier documents, and videos with sound."],
+      AI_ROW.en,
+    ],
+    ms: [
+      ["person", ACCOUNT.ms, "Butiran log masuk dan rekod kerja, termasuk maklumat hubungan pelanggan dan pembekal."],
+      ["mail", "E-mel", "E-mel dalam skrin mel."],
+      ["card", PERSONAL.ms, "Rekod gaji, nombor IC atau pasport dan akaun bank yang dibenarkan oleh peranan anda."],
+      ["camera", FILMS.ms, "Kod QR, gambar isu kualiti, penghantaran dan dokumen pembekal, serta video dengan bunyi."],
+      AI_ROW.ms,
+    ],
+    zh: [
+      ["person", ACCOUNT.zh, "登录资料和工作记录，包括客户和供应商的联系方式。"],
+      ["mail", "电子邮件", "邮件页面中的电子邮件。"],
+      ["card", PERSONAL.zh, "您的职务允许查看的薪资记录、身份证或护照号码和银行账户。"],
+      ["camera", FILMS.zh, "二维码，质量问题、送货和供应商文件的照片，以及有声视频。"],
+      AI_ROW.zh,
+    ],
+  },
+  "houzs-erp": {
+    en: [
+      ["person", ACCOUNT.en, "Sign-in details, work records, contacts, email and the messages you write."],
+      ["card", PERSONAL.en, "Payslips, IC or passport number, bank account and medical papers you send in."],
+      ["camera", FILMS.en, "Clock-in selfies, delivery, service and document photos, QR codes, and videos with sound."],
+      ["pin", OPEN_ONLY.en, "When you clock in or out, arrive at a stop or report a breakdown, and during a delivery trip."],
+      AI_ROW.en,
+    ],
+    ms: [
+      ["person", ACCOUNT.ms, "Butiran log masuk, rekod kerja, maklumat hubungan, e-mel dan mesej yang anda tulis."],
+      ["card", PERSONAL.ms, "Slip gaji, nombor IC atau pasport, akaun bank dan dokumen perubatan yang anda hantar."],
+      ["camera", FILMS.ms, "Swafoto daftar masuk, gambar penghantaran, servis dan dokumen, kod QR, serta video dengan bunyi."],
+      ["pin", OPEN_ONLY.ms, "Apabila daftar masuk atau keluar, tiba di hentian atau melaporkan kerosakan, dan semasa penghantaran."],
+      AI_ROW.ms,
+    ],
+    zh: [
+      ["person", ACCOUNT.zh, "登录资料、工作记录、联系方式、电子邮件和您写的信息。"],
+      ["card", PERSONAL.zh, "工资单、身份证或护照号码、银行账户和您提交的医疗文件。"],
+      ["camera", FILMS.zh, "打卡自拍，送货、服务和文件照片，二维码，以及有声视频。"],
+      ["pin", OPEN_ONLY.zh, "上下班打卡、到达送货点或报告车辆故障时，以及送货行程中。"],
+      AI_ROW.zh,
+    ],
+  },
+  "conts-erp": {
+    en: [
+      ["person", ACCOUNT.en, "Sign-in details, work records, email, and guest, unit owner and supplier contacts."],
+      ["card", PERSONAL.en, "Payslips, bank account, IC or passport numbers (guests' too), and leave reasons, medical too."],
+      ["camera", FILMS.en, "Clock-in selfie, photos and files of jobs, deliveries, receipts and documents, and videos with sound."],
+      ["pin", OPEN_ONLY.en, "Field staff only, when you clock in or out with a selfie."],
+      AI_ROW.en,
+    ],
+    ms: [
+      ["person", ACCOUNT.ms, "Butiran log masuk, rekod kerja, e-mel, serta maklumat hubungan tetamu, pemilik unit dan pembekal."],
+      ["card", PERSONAL.ms, "Slip gaji, akaun bank, nombor IC atau pasport (tetamu juga), dan sebab cuti, termasuk cuti sakit."],
+      ["camera", FILMS.ms, "Swafoto daftar masuk, gambar dan fail kerja, penghantaran, resit dan dokumen, serta video dengan bunyi."],
+      ["pin", OPEN_ONLY.ms, "Kakitangan lapangan sahaja, apabila daftar masuk atau keluar dengan swafoto."],
+      AI_ROW.ms,
+    ],
+    zh: [
+      ["person", ACCOUNT.zh, "登录资料、工作记录、电子邮件，以及住客、单位业主和供应商的联系方式。"],
+      ["card", PERSONAL.zh, "工资单、银行账户、身份证或护照号码（包括住客的），以及请假原因（包括病假）。"],
+      ["camera", FILMS.zh, "打卡自拍，工作、送货、收据和文件的照片和文件，以及有声视频。"],
+      ["pin", OPEN_ONLY.zh, "仅限外勤员工，自拍打卡上下班时。"],
+      AI_ROW.zh,
+    ],
+  },
+  "houzs-hr": {
+    en: [
+      ["person", ACCOUNT.en, "Sign-in details and your employment details."],
+      ["card", PERSONAL.en, "Payslips, bank account, IC or passport number, and medical papers you send in."],
+      ["camera", FILMS.en, "Clock-in selfie, claim receipts, leave documents and other files, and videos with sound."],
+      ["pin", OPEN_ONLY.en, "When you clock in or out."],
+      ["ai", "AI help", "When authorised staff ask an AI assistant about records, those go to Anthropic in the United States."],
+    ],
+    ms: [
+      ["person", ACCOUNT.ms, "Butiran log masuk dan butiran pekerjaan anda."],
+      ["card", PERSONAL.ms, "Slip gaji, akaun bank, nombor IC atau pasport, dan dokumen perubatan yang anda hantar."],
+      ["camera", FILMS.ms, "Swafoto daftar masuk, resit tuntutan, dokumen cuti dan fail lain, serta video dengan bunyi."],
+      ["pin", OPEN_ONLY.ms, "Apabila anda daftar masuk atau keluar kerja."],
+      ["ai", "Bantuan AI", "Apabila kakitangan yang diberi kuasa bertanya kepada AI tentang rekod, rekod itu dihantar kepada Anthropic di Amerika Syarikat."],
+    ],
+    zh: [
+      ["person", ACCOUNT.zh, "登录资料和您的雇佣资料。"],
+      ["card", PERSONAL.zh, "工资单、银行账户、身份证或护照号码，以及您提交的医疗文件。"],
+      ["camera", FILMS.zh, "打卡自拍、报销收据、请假文件和其他文件，以及有声视频。"],
+      ["pin", OPEN_ONLY.zh, "上下班打卡时。"],
+      ["ai", "AI 协助", "获授权的员工向 AI 助手询问记录时，相关记录会发送给美国的 Anthropic。"],
+    ],
+  },
+  connects: {
+    en: [
+      ["person", ACCOUNT.en, "Sign-in details, and your profile photo if you add one."],
+      ["eye", "What colleagues can see", "When you are online, when you were last seen and which page you are on."],
+      ["chat", "Customer chats", "Contacts, delivery addresses, conversations, attachments and payment slips."],
+      ["camera", FILMS.en, "Photos and files you attach, and voice messages you record."],
+      AI_ROW.en,
+    ],
+    ms: [
+      ["person", ACCOUNT.ms, "Butiran log masuk, dan gambar profil jika anda menambahnya."],
+      ["eye", "Yang boleh dilihat rakan sekerja", "Bila anda dalam talian, bila kali terakhir anda dilihat dan halaman yang anda buka."],
+      ["chat", "Sembang pelanggan", "Maklumat hubungan, alamat penghantaran, perbualan, lampiran dan slip bayaran."],
+      ["camera", FILMS.ms, "Gambar dan fail yang anda lampirkan, serta mesej suara yang anda rakam."],
+      AI_ROW.ms,
+    ],
+    zh: [
+      ["person", ACCOUNT.zh, "登录资料，以及您添加的头像。"],
+      ["eye", "同事可以看到", "您是否在线、最后上线时间和您正在查看的页面。"],
+      ["chat", "客户对话", "联系方式、送货地址、对话、附件和付款单。"],
+      ["camera", FILMS.zh, "您添加的照片和文件，以及您录制的语音信息。"],
+      AI_ROW.zh,
+    ],
+  },
+};
+const WORDS = {
+  en: { name: "English", title: "Before you start", intro: "Here is what it uses.", all: "Read everything", less: "Show less", privacy: "Privacy policy", agree: "I agree" },
+  ms: { name: "Melayu", title: "Sebelum anda bermula", intro: "Ini yang digunakan.", all: "Baca semuanya", less: "Ringkaskan", privacy: "Dasar privasi", agree: "Saya setuju" },
+  zh: { name: "中文", title: "开始之前", intro: "以下是应用会使用的资料。", all: "阅读全文", less: "收起", privacy: "隐私政策", agree: "同意" },
+};
+
 const APPS = {
   "hookka-worker": {
     data: {
@@ -88,6 +245,8 @@ export function consentFor(app, server) {
     version: VERSION,
     host: new URL(server).hostname,
     privacy: `https://houzs-it.github.io/houzs-mobile/privacy/${app}.html`,
-    parts: ["en", "ms", "zh"].map((l) => ({ lang: l === "zh" ? "zh-Hans" : l, staff: STAFF[l], data: a.data[l], ai: a.ai[l] })),
+    parts: ["en", "ms", "zh"].map((l) => ({
+      lang: l === "zh" ? "zh-Hans" : l, words: WORDS[l], rows: ROWS[app][l], staff: STAFF[l], data: a.data[l], ai: a.ai[l],
+    })),
   };
 }

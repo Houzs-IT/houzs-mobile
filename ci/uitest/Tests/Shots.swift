@@ -78,6 +78,12 @@ final class Shots: XCTestCase {
         XCTAssertTrue(agree.waitForExistence(timeout: 60), "no first-launch notice")
         wait(3)
         shot("notice")
+        app.webViews.buttons["Melayu"].tap()
+        app.webViews.buttons["Baca semuanya"].tap()
+        wait(1)
+        shot("notice-malay-full")
+        app.webViews.buttons["Ringkaskan"].tap()
+        app.webViews.buttons["English"].tap()
         agree.tap()
         wait(8)
         XCTAssertFalse(agree.exists, "the notice stayed")
@@ -115,6 +121,17 @@ final class Shots: XCTestCase {
         // The sheet after a wrong face offers Cancel; the cover's button asks again.
         cancelSheet()
         shot("lock-cancelled")
+        // Straight to the passcode, with no face asked for first.
+        let passcode = app.buttons["Use passcode"].firstMatch
+        XCTAssertTrue(passcode.waitForExistence(timeout: 5), "no passcode button")
+        passcode.tap()
+        wait(3)
+        shot("lock-passcode")
+        host("match")
+        wait(3)
+        XCTAssertTrue(unlock.exists, "a face answered the passcode question")
+        cancelSheet()
+        shot("lock-passcode-cancelled")
         if unlock.waitForExistence(timeout: 5) { unlock.tap() }
         wait(2)
         host("match")
@@ -177,7 +194,7 @@ final class Shots: XCTestCase {
     }
 
     /// Precise switched off in Settings (this simulator's question has no switch for it), then the
-    /// app's own message in three languages.
+    /// app's own message, and its way to the settings.
     func testApproximateLocation() {
         open()
         let allow = alertButton(["Allow While Using App"])
@@ -213,6 +230,12 @@ final class Shots: XCTestCase {
         ask.tap()
         wait(8)
         shot("message", countWindows: false)
+        let open = app.webViews.buttons["Open phone settings"]
+        XCTAssertTrue(open.exists, "no button to the settings")
+        open.tap()
+        wait(5)
+        shot("message-settings", countWindows: false)
+        XCTAssertEqual(settings.state, .runningForeground, "the settings did not open")
         app.terminate()
     }
 
