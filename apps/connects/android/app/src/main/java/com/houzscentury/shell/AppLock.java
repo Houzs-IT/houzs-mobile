@@ -56,6 +56,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import java.io.IOException;
 import java.io.InputStream;
@@ -213,10 +214,14 @@ public final class AppLock implements DefaultLifecycleObserver {
 
     @Override
     public void onResume(@NonNull LifecycleOwner owner) {
-        if (locked && askOnResume) {
+        if (!locked || !askOnResume || screen == null) return;
+        // Two frames later, when the unlock screen is drawn: the prompt dims what is behind it.
+        LockScreen behind = screen;
+        behind.postOnAnimation(() -> behind.postOnAnimation(() -> {
+            if (!askOnResume || !activity.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) return;
             askOnResume = false;
             ask();
-        }
+        }));
     }
 
     @Override
