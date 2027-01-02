@@ -12,13 +12,12 @@ const server = (app) => JSON.parse(read(`apps/${app}/capacitor.config.json`)).se
 const tick = () => new Promise((r) => setTimeout(r, 5));
 
 /** Loads an app's offline page once. `session` survives between loads, as sessionStorage does. */
-async function offlinePage(app, session, { answers = true, at = 0, onLine = false } = {}) {
+async function offlinePage(app, session, { answers = true, at = 0, internet = false } = {}) {
   const html = read(`apps/${app}/www/index.html`);
-  const shown = { offline: { hidden: false }, refused: { hidden: true }, what: {} };
+  const shown = { offline: { hidden: false }, away: { hidden: true }, refused: { hidden: true } };
   const went = [], waits = [], net = { up: answers };
   vm.runInNewContext(html.split("<script>")[1].split("</script>")[0], {
-    navigator: { onLine },
-    fetch: () => (net.up ? Promise.resolve() : Promise.reject(new Error("offline"))),
+    fetch: (url) => ((url.includes("github.io") ? internet : net.up) ? Promise.resolve() : Promise.reject(new Error("offline"))),
     location: { replace: (u) => went.push(u) },
     document: { getElementById: (id) => shown[id] },
     sessionStorage: { getItem: (k) => session[k] ?? null, setItem: (k, v) => void (session[k] = v) },
@@ -57,11 +56,12 @@ test("a network that comes back still returns by itself, however soon after the 
   assert.equal(s.went.length, 1);
 });
 
-test("the offline page does not say there is no internet when the phone has a network", async () => {
+test("the offline page does not say there is no internet when only the system is away", async () => {
   const none = await offlinePage("houzs-erp", {}, { answers: false });
-  assert.equal(none.shown.what.textContent, "No internet connection");
-  const other = await offlinePage("houzs-erp", {}, { answers: false, onLine: true });
-  assert.equal(other.shown.what.textContent, "Cannot reach Houzs ERP");
+  assert.deepEqual([none.shown.offline.hidden, none.shown.away.hidden], [false, true]);
+  const other = await offlinePage("houzs-erp", {}, { answers: false, internet: true });
+  assert.deepEqual([other.shown.offline.hidden, other.shown.away.hidden], [true, false]);
+  assert.match(other.html, /Cannot reach Houzs ERP/);
 });
 
 test("the Face ID text says what the lock does", () => {
