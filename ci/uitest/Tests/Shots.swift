@@ -44,7 +44,9 @@ final class Shots: XCTestCase {
     }
 
     private var agree: XCUIElement { app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'I agree'")).firstMatch }
-    private var unlock: XCUIElement { app.buttons["Unlock / 解锁"] }
+    private var unlock: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Unlock with '")).firstMatch
+    }
 
     /// The simulator counts as having a passcode, so every launch after the first is locked.
     private func passLock() {
